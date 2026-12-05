@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neil's Maths Match</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: matchday excitement for a lively Year 7 boy; short bursts, movement breaks, instant feedback
+   IDEA: a 26-kick penalty match in two halves against a rival team's score
+   PICTURE: the goalmouth with keeper and ball, and a cup path strip showing which half of the match he is in
+   COLOUR and TYPE: pitch green fields, chalk white, kit orange accent, gold for the trophy; Bungee + Rubik
+   LAYOUT: cup path, scoreboard, goal scene, one question card with five SEAG-style A to E answers */
+:root{color-scheme:light dark;
+--bg:light-dark(#e9f2e4,#0c1a0f);--ink:light-dark(#0f230f,#e8f3e4);--card:light-dark(#ffffff,#14281a);
+--line:light-dark(#cbdcc4,#2b4631);--soft:light-dark(#f3f8f0,#1a3220);--mut:light-dark(#4b6450,#a6bfa9);
+--p1:light-dark(#2f8c3f,#1b5a27);--p2:light-dark(#37a049,#21682f);--board:#0f3b1c;--gold:#f2b705;
+--acc:#ff5a1f;--acc2:light-dark(#c73d0b,#ff8a5c);--good:light-dark(#178a3e,#4fd27a);--bad:light-dark(#c62828,#ff7070)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:12px max(3vw,12px) 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+h1{font:400 clamp(22px,4.4vw,34px)/1.05 Bungee,Rubik,sans-serif;margin:0;text-wrap:balance}
+.sub{color:var(--mut);font-size:14px;margin:2px 0 0}
+.icon{min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Rubik,sans-serif;cursor:pointer}
+.path{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.path span{padding:6px 10px;border-radius:999px;font-size:13px;font-weight:500;background:var(--soft);border:2px solid var(--line);color:var(--mut);white-space:nowrap}
+.path span.done{background:var(--good);border-color:var(--good);color:#fff}
+.path span.now{background:var(--acc);border-color:var(--acc);color:#fff}
+.path .clock{margin-left:auto;background:none;border:0;color:var(--ink);font-weight:700}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--board);color:#fff;border-radius:16px 16px 0 0;overflow:hidden}
+.board div{padding:8px 6px;text-align:center;border-right:1px solid #ffffff22}
+.board div:last-child{border:0}
+.board small{display:block;font-size:12px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board b{font:400 clamp(18px,4vw,26px)/1.1 Bungee,sans-serif;white-space:nowrap}
+.tbar{height:6px;background:#ffffff22}.tbar i{display:block;height:100%;width:100%;background:var(--acc);transition:width 1s linear}
+.scene{display:block;width:100%;height:auto;background:var(--p1);border-radius:0 0 16px 16px}
+#ball{transition:transform .6s cubic-bezier(.2,.75,.3,1)}
+#keeper{transform-box:fill-box;transform-origin:50% 80%;transition:transform .5s cubic-bezier(.3,.8,.3,1)}
+#msg{font:400 50px Bungee,sans-serif;opacity:0;transition:opacity .2s,transform .35s;transform-box:fill-box;transform-origin:center;transform:scale(.6)}
+#msg.on{opacity:1;transform:scale(1)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);margin-top:14px}
+.q{font-size:clamp(18px,3.4vw,22px);font-weight:500;text-align:center;margin:0 0 6px;text-wrap:balance}
+.big{font-size:clamp(38px,8.5vw,56px);font-weight:700;text-align:center;margin:4px 0 14px;line-height:1;display:flex;justify-content:center;align-items:center;gap:.25em;flex-wrap:wrap}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-weight:700}
+.fr b:first-child{border-bottom:.09em solid currentColor;padding:0 .14em}
+.mx{display:inline-flex;align-items:center;gap:.08em;white-space:nowrap;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.opts.wide{grid-template-columns:minmax(0,1fr)}.opts.wide .opt{min-height:64px;flex-direction:row;justify-content:flex-start;gap:16px;padding:6px 16px;font-size:22px}
+.ol{display:inline-flex;align-items:center;gap:.3em;flex-wrap:wrap}.ol i{font-style:normal;opacity:.6}
+.q.wp{text-align:left;font-size:clamp(19px,3.6vw,23px);line-height:1.5;margin-bottom:14px}.q.wp .fr{font-size:1.05em;margin:0 .1em}
+.arow{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}.arow .name{flex:1;min-width:160px;font-size:22px;font-weight:700}.ta{width:100%;min-height:96px;padding:10px 14px;font-size:17px;resize:vertical;margin:6px 0}.ans{margin-top:6px}
+.key{padding-left:24px;display:grid;gap:10px}.key li{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.key b{white-space:nowrap}.miss li b{font-weight:700}
+.ob{display:grid;grid-template-columns:4.5em minmax(0,1fr);align-items:center;gap:10px;font-size:18px}.tr{height:18px;border:2px solid var(--ink);border-radius:5px;overflow:hidden;background:var(--card)}.tr i{display:block;height:100%;background:var(--acc)}
+.opt{min-height:96px;border-radius:14px;border:2px solid var(--line);background:var(--soft);color:var(--ink);font:700 24px Rubik,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .12s,border-color .12s}
+.opt:hover:not(:disabled){border-color:var(--acc);transform:translateY(-2px)}
+.opt .L{font:400 13px Bungee,sans-serif;color:var(--acc2)}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--card))}
+.opt:disabled{cursor:default}
+button:focus-visible,.chip:focus-within,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.go{min-height:52px;padding:0 24px;border:0;border-radius:14px;background:var(--acc);color:#fff;font:400 17px Bungee,sans-serif;cursor:pointer;box-shadow:0 4px 0 #b53a0c}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #b53a0c}
+.ghost{min-height:52px;padding:0 18px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);font:500 16px Rubik,sans-serif;cursor:pointer}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--soft);border-left:6px solid var(--good)}
+.fb.bad{border-color:var(--bad)}
+.fb h3{margin:0 0 6px;font:400 20px Bungee,sans-serif}
+.fb ol{margin:6px 0 0;padding-left:22px}.fb li{margin:4px 0}
+.why{font-weight:500}
+.vis{margin-top:10px;display:grid;gap:6px}
+.bar{display:flex;height:22px;border:2px solid var(--ink);border-radius:5px;overflow:hidden;background:var(--card)}
+.bar i{flex:1;border-right:1px solid var(--ink)}.bar i:last-child{border:0}.bar i.s{background:var(--acc)}
+.area{display:grid;gap:2px;width:min(100%,280px);padding:2px;background:var(--ink);border-radius:4px}
+.area i{aspect-ratio:1;background:var(--card)}.area i.l{background:color-mix(in srgb,var(--acc) 35%,var(--card))}.area i.d{background:var(--acc)}
+.grp{display:flex;flex-wrap:wrap;gap:6px}.grp span{min-width:44px;padding:6px 8px;text-align:center;border:2px solid var(--ink);border-radius:8px;font-weight:700}.grp span.s{background:var(--acc);color:#fff;border-color:var(--acc)}
+.bl{font-size:13px;color:var(--mut)}
+.hint{margin-top:12px;text-align:center;color:var(--mut);font-size:15px}
+h2{font:400 clamp(22px,4vw,30px)/1.1 Bungee,sans-serif;margin:0 0 12px;text-align:center;text-wrap:balance}
+.lab{font-weight:700;margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0}
+.chip span{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--soft);cursor:pointer;font-weight:500}
+.chip input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff}
+.name{min-height:48px;width:min(100%,280px);padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--soft);color:var(--ink);font:500 18px Rubik,sans-serif}
+.res{text-align:center;font:400 clamp(40px,9vw,60px)/1 Bungee,sans-serif;margin:6px 0}
+.miss{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.miss li{padding:10px 12px;border-radius:12px;background:var(--soft);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:18px}
+.task{font:700 clamp(22px,4.5vw,30px)/1.25 Rubik,sans-serif;text-align:center;margin:8px 0;text-wrap:balance}
+.count{text-align:center;font:400 54px/1 Bungee,sans-serif;color:var(--acc2)}
+.trophy{display:block;width:min(60%,200px);margin:0 auto 6px}
+.note{font-size:13px;color:var(--mut);text-align:center;margin-top:14px}
+@media(max-width:600px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.opt:last-child{grid-column:1/-1}.opt{min-height:84px}.path .clock{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1 id="title">Neil's Maths Match</h1><p class="sub">Place value, ×, ÷, HCF, LCM, prime factors and fractions: multiple choice, write-in and explain questions.</p></div>
+  <button class="icon" id="snd" aria-pressed="true">Sound on</button>
+</header>
+<div class="path" id="path"></div>
+<div class="board" aria-live="polite">
+  <div><small id="lS">Score</small><b id="sG">0–0</b></div>
+  <div><small>Kick</small><b id="sK">0/8</b></div>
+  <div><small>Streak</small><b id="sS">0</b></div>
+  <div><small>Shot clock</small><b id="sT">–</b></div>
+</div>
+<div class="tbar"><i id="tb"></i></div>
+<svg class="scene" viewBox="0 0 600 260" role="img" aria-label="Goal with a goalkeeper and a ball on the penalty spot">
+  <defs>
+    <pattern id="net" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 0L14 14M14 0L0 14" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/></pattern>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123b20"/><stop offset="1" stop-color="#1d5a2c"/></linearGradient>
+  </defs>
+  <rect width="600" height="62" fill="url(#sky)"/>
+  <g id="crowd"></g><g id="stripes"></g>
+  <path d="M60 255 L130 178 L470 178 L540 255" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3"/>
+  <line x1="0" y1="178" x2="600" y2="178" stroke="#fff" stroke-opacity=".8" stroke-width="3"/>
+  <ellipse cx="300" cy="238" rx="5" ry="2.5" fill="#fff"/>
+  <rect x="150" y="40" width="300" height="138" fill="#0b2a13" fill-opacity=".35"/>
+  <rect x="150" y="40" width="300" height="138" fill="url(#net)"/>
+  <path d="M150 178 V40 H450 V178" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M154 178 V44 H446 V178" fill="none" stroke="#c9d6cc" stroke-width="2"/>
+  <g id="keeper">
+    <ellipse cx="300" cy="176" rx="26" ry="4" fill="#000" fill-opacity=".25"/>
+    <rect x="288" y="146" width="10" height="30" rx="4" fill="#1b1b1b"/><rect x="302" y="146" width="10" height="30" rx="4" fill="#1b1b1b"/>
+    <path id="kj" d="M270 112 L284 100 L316 100 L330 112 L322 120 L316 116 L316 150 L284 150 L284 116 L278 120 Z" fill="#7a3cff"/>
+    <path d="M284 100 L316 100 L316 108 L284 108Z" fill="#fff" fill-opacity=".35"/>
+    <text x="300" y="138" text-anchor="middle" font-family="Bungee" font-size="16" fill="#fff">1</text>
+    <rect x="288" y="76" width="24" height="24" rx="6" fill="#c4ccd4"/><rect x="292" y="84" width="16" height="6" rx="3" fill="#18e0ff"/><line x1="300" y1="76" x2="300" y2="68" stroke="#c4ccd4" stroke-width="3"/><circle cx="300" cy="67" r="3" fill="#ff5a1f"/>
+    <circle cx="266" cy="112" r="7" fill="#ffe14d"/><circle cx="334" cy="112" r="7" fill="#ffe14d"/>
+  </g>
+  <g id="ball">
+    <ellipse cx="300" cy="248" rx="11" ry="3" fill="#000" fill-opacity=".25"/>
+    <circle cx="300" cy="236" r="11" fill="#fff" stroke="#222" stroke-width="1.5"/>
+    <path d="M300 231l4 3-1.5 4.5h-5L296 234z" fill="#222"/>
+  </g>
+  <text id="msg" x="300" y="122" text-anchor="middle" fill="#fff" stroke="#0f3b1c" stroke-width="3" paint-order="stroke">GOAL!</text>
+</svg>
+
+<main class="card" id="card"></main>
+<p class="note">Questions are written in the style of the SEAG transfer test; they are not taken from real past papers. Write-in answers are marked automatically; explain questions are marked by the teacher.</p>
+</div>
+<script>
+{
+const SETS=[
+{name:'Set 1',rival:'Place Value Pirates',kit:'#7a3cff',target:16,qs:[
+{k:'in',ans:{num:70000},t:'What is the value of the digit <b>7</b> in 274,519?',s:['2 is hundred-thousands, 7 is ten-thousands.','So the 7 is worth 70,000.'],hint:'Say the place of each digit from the right: ones, tens, hundreds, thousands…'},
+{k:'mc',t:'Which number is <i>four hundred and six thousand and fifty</i>?',o:['406,050','460,050','406,500','4,060,050','46,050'],a:0,s:['406 thousand → 406,000','and fifty → 406,050'],w:{1:'That is four hundred and sixty thousand.',2:'That is four hundred and six thousand <b>five hundred</b>.'}},
+{k:'in',ans:{num:38000},t:'Round 38,462 to the nearest thousand.',s:['Look at the hundreds digit: 4.','4 is less than 5, so round down: 38,000.']},
+{k:'mc',t:'Which of these decimals is the <b>largest</b>?',o:['0.7','0.68','0.709','0.07','0.69'],a:2,s:['Write them all with 3 decimal places: 0.700, 0.680, 0.709, 0.070, 0.690','The largest is 0.709'],w:{0:'0.7 = 0.700, which is less than 0.709.'}},
+{k:'ex',t:'Ben says <b>0.45 is bigger than 0.5</b> because 45 is bigger than 5. Explain why Ben is wrong.',m:'0.5 is the same as 0.50. Compare the tenths first: 0.5 has 5 tenths and 0.45 has only 4 tenths. So 0.5 is bigger.',s:['Look for: comparing tenths, or writing 0.5 as 0.50.']},
+{k:'in',ans:{num:1058},b:'46 × 23',t:'Work out.',s:['46 × 3 = 138','46 × 20 = 920','138 + 920 = 1,058']},
+{k:'in',ans:{num:4860},b:'324 × 15',t:'Work out.',s:['324 × 5 = 1,620','324 × 10 = 3,240','1,620 + 3,240 = 4,860']},
+{k:'mc',b:'128 × 34',t:'Work out.',o:['4,252','3,352','4,362','4,352','896'],a:3,s:['128 × 4 = 512','128 × 30 = 3,840','512 + 3,840 = 4,352'],w:{4:'That is only 128 × 7. Multiply by 30 and 4.'}},
+{k:'ex',t:'Neil worked out 27 × 14 like this:<br><i>27 × 4 = 108, 27 × 1 = 27, 108 + 27 = 135</i><br>Explain his mistake and give the correct answer.',m:'The 1 in 14 is worth 1 <b>ten</b>, so he should do 27 × 10 = 270, not 27 × 1. Correct answer: 108 + 270 = 378.',s:['Look for: the 1 means 10, and the answer 378.']},
+{k:'in',ans:{num:144},b:'864 ÷ 6',t:'Work out.',s:['8 ÷ 6 = 1 r2 → 26 ÷ 6 = 4 r2 → 24 ÷ 6 = 4','Answer: 144']},
+{k:'in',ans:{num:115},b:'1,035 ÷ 9',t:'Work out.',s:['10 ÷ 9 = 1 r1 → 13 ÷ 9 = 1 r4 → 45 ÷ 9 = 5','Answer: 115']},
+{k:'mc',b:'158 ÷ 7',t:'Work out.',o:['22 r2','22 r4','21 r11','23','22 r5'],a:1,s:['7 × 22 = 154','158 − 154 = 4, so 22 r4'],w:{2:'A remainder can’t be bigger than 7.',3:'7 × 23 = 161, which is too big.'}},
+{k:'in',ans:{num:10},t:'A minibus holds 16 pupils. How many minibuses are needed to take 150 pupils on a trip?',s:['150 ÷ 16 = 9 remainder 6','9 buses would leave 6 pupils behind, so 10 buses are needed.'],hint:'Think about what to do with the remainder.'},
+{k:'in',ans:{pf:[2,2,3,5]},t:'Write 60 as a product of its prime factors.',s:['60 = 2 × 30 = 2 × 2 × 15 = 2 × 2 × 3 × 5','So 60 = 2 × 2 × 3 × 5 (or 2² × 3 × 5)'],hint:'Draw a factor tree. Type it like 2x2x3x5.'},
+{k:'in',ans:{num:12},t:'What is the <b>highest common factor</b> (HCF) of 24 and 36?',s:['Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24','Factors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36','The highest in both lists is 12.']},
+{k:'in',ans:{num:24},t:'What is the <b>lowest common multiple</b> (LCM) of 6 and 8?',s:['Multiples of 6: 6, 12, 18, 24…','Multiples of 8: 8, 16, 24…','The first one in both lists is 24.']},
+{k:'in',ans:{txt:['9:36','09:36','9.36','936','0936']},t:'A red bus leaves the station every 12 minutes. A blue bus leaves every 18 minutes. Both leave together at 9:00. At what time do they next leave together?',s:['Find the LCM of 12 and 18.','12, 24, <b>36</b> … and 18, <b>36</b> … LCM = 36','9:00 + 36 minutes = 9:36'],hint:'This is an LCM question. Type the time like 9:36.'},
+{k:'mc',t:'Which of these is a <b>prime</b> number?',o:['21','27','33','39','29'],a:4,s:['A prime has exactly two factors: 1 and itself.','21 = 3×7, 27 = 3×9, 33 = 3×11, 39 = 3×13. Only 29 is prime.']},
+{k:'ex',t:'Is <b>1</b> a prime number? Explain your answer.',m:'No. A prime number has exactly two different factors (1 and itself). 1 has only one factor, so it is not prime.',s:['Look for: “exactly two factors” and “1 has only one factor”.']},
+{k:'in',ans:{frac:[3,4]},t:'Write {36/48} in its simplest form.',s:['HCF of 36 and 48 is 12.','36 ÷ 12 = 3, 48 ÷ 12 = 4 → {3/4}'],hint:'Type a fraction like 3/4.'},
+{k:'in',ans:{num:36},t:'What is {2/3} of 54?',s:['54 ÷ 3 = 18','18 × 2 = 36']},
+{k:'in',ans:{frac:[29,8]},t:'Write {3 5/8} as an improper fraction.',s:['3 × 8 = 24','24 + 5 = 29 → {29/8}']},
+{k:'mc',wide:1,t:'Put these in <b>ascending</b> order: {3/5}, {1/2}, {7/10}, {2/3}',o:['{7/10}, {2/3}, {3/5}, {1/2}','{1/2}, {3/5}, {7/10}, {2/3}','{1/2}, {2/3}, {3/5}, {7/10}','{1/2}, {3/5}, {2/3}, {7/10}','{3/5}, {1/2}, {2/3}, {7/10}'],a:3,s:['As decimals: {1/2} = 0.5, {3/5} = 0.6, {2/3} ≈ 0.67, {7/10} = 0.7'],w:{0:'That is descending.',1:'{2/3} ≈ 0.67 is smaller than {7/10} = 0.7.'}},
+{k:'in',ans:{frac:[3,10]},b:'{3/4} × {2/5}',t:'Work out. Give your answer in its simplest form.',s:['3 × 2 = 6, 4 × 5 = 20 → {6/20}','Simplify: {3/10}']},
+{k:'ex',t:'Aoife ate {3/8} of a pizza. Neil ate {1/3} of the same size pizza. Who ate more? Explain how you know.',m:'Aoife. Change both to 24ths: {3/8} = {9/24} and {1/3} = {8/24}. 9/24 is more than 8/24.',s:['Look for: a common denominator (24) or decimals (0.375 vs 0.33).']},
+{k:'in',ans:{num:60},t:'A shop had 240 cakes. It sold {5/8} of them in the morning, then {1/3} of the <b>rest</b> in the afternoon. How many cakes were left?',s:['Morning: 240 ÷ 8 × 5 = 150. Rest: 240 − 150 = 90','Afternoon: 90 ÷ 3 = 30','Left: 90 − 30 = 60'],hint:'Work out “the rest” before the afternoon.'}]},
+{name:'Set 2',rival:'Factor Forest FC',kit:'#111111',target:16,qs:[
+{k:'in',ans:{num:40000},t:'What is the value of the digit <b>4</b> in 1,842,603?',s:['1 million, 8 hundred-thousands, 4 ten-thousands.','So the 4 is worth 40,000.']},
+{k:'mc',t:'Which digit is in the <b>hundredths</b> place in 352.947?',o:['3','5','9','4','7'],a:3,s:['After the decimal point: tenths (9), hundredths (4), thousandths (7).'],w:{2:'9 is in the tenths place.',4:'7 is in the thousandths place.'}},
+{k:'in',ans:{num:6700000},t:'Round 6,749,512 to the nearest <b>hundred thousand</b>.',s:['The hundred-thousands digit is 7; the next digit is 4.','4 rounds down: 6,700,000.']},
+{k:'in',ans:{num:50560},t:'What number is 1,000 more than 49,560?',s:['49,560 + 1,000 = 50,560','The thousands go from 9 to 10, so carry into the ten-thousands.']},
+{k:'ex',t:'Explain why 3.40 and 3.4 are the <b>same</b> number.',m:'Both have 3 ones and 4 tenths. The 0 in 3.40 means 0 hundredths, which adds nothing, so they are equal.',s:['Look for: tenths and hundredths, “the zero adds nothing”.']},
+{k:'in',ans:{num:2166},b:'57 × 38',t:'Work out.',s:['57 × 8 = 456','57 × 30 = 1,710','456 + 1,710 = 2,166']},
+{k:'in',ans:{num:6370},b:'245 × 26',t:'Work out.',s:['245 × 6 = 1,470','245 × 20 = 4,900','1,470 + 4,900 = 6,370']},
+{k:'mc',b:'409 × 23',t:'Work out.',o:['9,307','9,407','8,407','9,417','1,227'],a:1,s:['409 × 3 = 1,227','409 × 20 = 8,180','1,227 + 8,180 = 9,407'],w:{4:'That is only 409 × 3.'}},
+{k:'ex',t:'<b>Estimate</b> 398 × 21 by rounding. Show how you did it.',m:'Round 398 to 400 and 21 to 20. 400 × 20 = 8,000. (The exact answer is 8,358.)',s:['Look for: sensible rounding and an answer close to 8,000.']},
+{k:'in',ans:{num:135},b:'945 ÷ 7',t:'Work out.',s:['9 ÷ 7 = 1 r2 → 24 ÷ 7 = 3 r3 → 35 ÷ 7 = 5','Answer: 135']},
+{k:'in',ans:{num:321},b:'2,568 ÷ 8',t:'Work out.',s:['25 ÷ 8 = 3 r1 → 16 ÷ 8 = 2 → 8 ÷ 8 = 1','Answer: 321']},
+{k:'mc',t:'Eggs are packed in boxes of 6. How many <b>full</b> boxes can be filled with 200 eggs?',o:['34','32','33','30','35'],a:2,s:['200 ÷ 6 = 33 remainder 2','Only 33 boxes are full; 2 eggs are left over.'],w:{0:'The 34th box would only have 2 eggs, so it isn’t full.'}},
+{k:'ex',t:'Without dividing, explain how you know that <b>4,326</b> can be divided exactly by 3.',m:'Add the digits: 4 + 3 + 2 + 6 = 15. 15 is in the 3 times table, so 4,326 is divisible by 3.',s:['Look for: adding the digits and checking the total is a multiple of 3.']},
+{k:'in',ans:{pf:[2,2,3,7]},t:'Write 84 as a product of its prime factors.',s:['84 = 2 × 42 = 2 × 2 × 21 = 2 × 2 × 3 × 7','So 84 = 2 × 2 × 3 × 7 (or 2² × 3 × 7)'],hint:'Draw a factor tree. Type it like 2x2x3x7.'},
+{k:'in',ans:{num:15},t:'What is the <b>HCF</b> of 45 and 60?',s:['Factors of 45: 1, 3, 5, 9, 15, 45','Factors of 60: 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60','Highest common: 15']},
+{k:'in',ans:{num:36},t:'What is the <b>LCM</b> of 9 and 12?',s:['Multiples of 9: 9, 18, 27, 36…','Multiples of 12: 12, 24, 36…','LCM = 36']},
+{k:'in',ans:{num:24},t:'Pencils come in packs of 8 and rubbers in packs of 12. What is the smallest number of pencils Neil can buy so he has the <b>same number</b> of pencils and rubbers?',s:['This is the LCM of 8 and 12.','8, 16, <b>24</b> and 12, <b>24</b> → 24 (3 packs of pencils, 2 packs of rubbers).']},
+{k:'mc',t:'Which of these is <b>NOT</b> a factor of 72?',o:['8','9','12','16','18'],a:3,s:['72 = 8 × 9 = 6 × 12 = 4 × 18','72 ÷ 16 = 4.5, so 16 is not a factor.']},
+{k:'ex',t:'Explain the difference between a <b>factor</b> and a <b>multiple</b>. Use the number 12 in your answer.',m:'A factor divides into a number exactly: 3 is a factor of 12. A multiple is in the number’s times table: 24 is a multiple of 12.',s:['Look for: a correct example of each.']},
+{k:'in',ans:{frac:[5,12]},t:'Write {30/72} in its simplest form.',s:['HCF of 30 and 72 is 6.','30 ÷ 6 = 5, 72 ÷ 6 = 12 → {5/12}']},
+{k:'in',ans:{num:51},t:'What is {3/5} of £85?',s:['£85 ÷ 5 = £17','£17 × 3 = £51']},
+{k:'in',ans:{mixed:[7,5,6]},t:'Write {47/6} as a mixed number.',s:['6 × 7 = 42, so 7 wholes','47 − 42 = 5 → {7 5/6}'],hint:'Type a mixed number like 7 5/6 (with a space).'},
+{k:'mc',wide:1,t:'Put these in <b>descending</b> order: {5/6}, {3/4}, {7/12}, {2/3}',o:['{7/12}, {2/3}, {3/4}, {5/6}','{5/6}, {3/4}, {7/12}, {2/3}','{3/4}, {5/6}, {2/3}, {7/12}','{5/6}, {2/3}, {3/4}, {7/12}','{5/6}, {3/4}, {2/3}, {7/12}'],a:4,s:['In twelfths: {10/12}, {9/12}, {7/12}, {8/12}','Largest first: 10, 9, 8, 7'],w:{0:'That is ascending.',1:'{2/3} = {8/12}, bigger than {7/12}.'}},
+{k:'in',ans:{num:2},b:'{2 1/2} × {4/5}',t:'Work out. Give your answer in its simplest form.',s:['{2 1/2} = {5/2}','{5/2} × {4/5} = {20/10} = 2']},
+{k:'ex',t:'Ryan says <b>{2/5} of 40</b> is more than <b>{3/8} of 40</b>. Is he right? Show your working.',m:'Yes. {2/5} of 40 = 40 ÷ 5 × 2 = 16. {3/8} of 40 = 40 ÷ 8 × 3 = 15. 16 is more than 15.',s:['Look for: both amounts worked out (16 and 15).']},
+{k:'in',ans:{num:27},t:'{N} had £60. He spent {1/4} of it on a game, then {2/5} of what was <b>left</b> on a T-shirt. How much money does he have now?',s:['Game: £60 ÷ 4 = £15. Left: £45','T-shirt: £45 ÷ 5 × 2 = £18','Now: £45 − £18 = £27'],hint:'Work out what was left after the game first.'}]}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const fr=(n,d)=>`<span class="fr"><b>${n}</b><b>${d}</b></span>`;
+let S={name:'Neil',set:0,timer:0},sound=true;
+try{Object.assign(S,JSON.parse(localStorage.getItem('nmaths')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('nmaths',JSON.stringify({name:S.name,set:S.set,timer:S.timer,best:S.best}))}catch(e){}};
+const N=()=>esc(S.name||'Neil');
+const F=s=>String(s).replace(/\{N\}/g,N()).replace(/\{(\d+) (\d+)\/(\d+)\}/g,(_,w,n,d)=>`<span class="mx">${w}${fr(n,d)}</span>`).replace(/\{([\d?]+)\/([\d?]+)\}/g,(_,n,d)=>fr(n,d));
+const BREAKS=['10 star jumps!','Jog on the spot for 20 seconds','Do your best goal celebration','Touch your toes 10 times','Hold a goalkeeper crouch for 15 seconds','Dribble an imaginary ball round your chair 3 times'];
+const HALF=13;
+let ac=null;
+function beep(f,t=.12,type='square',delay=0){if(!sound)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.06,ac.currentTime+delay);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+delay+t);o.connect(g).connect(ac.destination);o.start(ac.currentTime+delay);o.stop(ac.currentTime+delay+t)}catch(e){}}
+const cheer=()=>{beep(523,.1,'square',0);beep(659,.1,'square',.1);beep(784,.25,'square',.2)};
+const groan=()=>{beep(220,.25,'sawtooth',0);beep(165,.35,'sawtooth',.2)};
+$('#snd').onclick=e=>{sound=!sound;e.target.textContent=sound?'Sound on':'Sound off';e.target.setAttribute('aria-pressed',sound)};
+$('#crowd').innerHTML=Array.from({length:150},(_,i)=>{const c=['#ff5a1f','#fff','#ffe14d','#7fd3ff','#ff9ad0','#c8f7a6'][i%6];return `<circle cx="${(i%50)*12+6+(Math.floor(i/50)%2)*6}" cy="${14+Math.floor(i/50)*16}" r="4.5" fill="${c}" fill-opacity=".8"/>`}).join('');
+$('#stripes').innerHTML=Array.from({length:6},(_,i)=>`<rect x="${i*100}" y="62" width="100" height="198" fill="var(--${i%2?'p1':'p2'})"/>`).join('');
+
+const card=$('#card');
+const SET=()=>SETS[S.set];
+function path(){const c=S.t0?Math.floor((Date.now()-S.t0)/1000):0,h=S.i==null?-1:S.i<HALF?0:1;
+  $('#path').innerHTML=`<span class="${S.t0?(h>0||S.ft?'done':'now'):''}">First half</span><span class="${S.ft?'done':h>0&&S.t0?'now':''}">Second half</span><span class="${S.ft?'done':''}">Full time</span><span class="clock">${S.t0?`Session ${Math.floor(c/60)}:${String(c%60).padStart(2,'0')}`:''}</span>`}
+setInterval(path,1000);
+function upd(){const st=SET();$('#lS').textContent=`${S.name} – ${st.rival}`;$('#sG').textContent=S.t0?`${S.goals}–${st.target}`:`0–${st.target}`;$('#sK').textContent=`${S.t0?S.i:0}/26`;$('#sS').textContent=S.t0?S.streak:0}
+function setup(){
+  stopTimer();resetScene();S.t0=0;S.ft=0;S.i=null;path();
+  card.innerHTML=`<h2>Choose your match</h2>
+  <div class="lab"><label for="nm">Player's name</label></div><input class="name" id="nm" maxlength="20" value="${N()}">
+  <div class="lab">Question set</div><div class="chips">${SETS.map((s,i)=>`<label class="chip"><input type="radio" name="set" value="${i}" ${S.set===i?'checked':''}><span>${s.name}: vs ${s.rival}</span></label>`).join('')}</div>
+  <div class="lab">Shot clock</div><div class="chips">${[[0,'No timer'],[90,'90 seconds'],[60,'60 seconds']].map(([v,l])=>`<label class="chip"><input type="radio" name="timer" value="${v}" ${S.timer===v?'checked':''}><span>${l}</span></label>`).join('')}</div>
+  <p class="hint" id="bl"></p>
+  <div class="row"><button class="go" id="kick">Kick off</button><button class="ghost" id="key">Answer key</button></div>`;
+  const bl=()=>{const b=(S.best||{})[S.set];$('#bl').textContent=`26 questions, with a stretch break at half-time. ${SET().rival} scored ${SET().target}: beat it!`+(b!=null?` Best so far: ${b}/26.`:'');upd()};bl();
+  card.querySelectorAll('input[type=radio]').forEach(i=>i.onchange=()=>{S[i.name]=+i.value;save();bl()});
+  $('#nm').oninput=e=>{S.name=e.target.value.trim()||'Neil';title();save();upd()};
+  $('#kick').onclick=()=>{Object.assign(S,{t0:Date.now(),i:0,goals:0,streak:0,top:0,misses:[]});$('#kj').setAttribute('fill',SET().kit);beep(880,.08);next()};
+  $('#key').onclick=keyView;
+}
+function keyView(){
+  card.innerHTML=`<h2>${SET().name} answer key</h2><ol class="key">${SET().qs.map(q=>`<li><span>${F(q.b?q.b+' · '+q.t:q.t)}</span><b>${'ABCDE'[q.a]}: ${ansText(q)}</b></li>`).join('')}</ol><div class="row"><button class="go" id="bk">Back</button></div>`;
+  $('#bk').onclick=setup;window.scrollTo({top:card.offsetTop-10});
+}
+function ansText(q){const A=q.ans;if(q.k==='mc')return `${'ABCDE'[q.a]}: ${F(q.o[q.a])}`;if(q.k==='ex')return F(q.m);
+  if(A.num!=null)return A.num.toLocaleString('en-GB');if(A.frac)return fr(...A.frac);if(A.mixed)return `<span class="mx">${A.mixed[0]}${fr(A.mixed[1],A.mixed[2])}</span>`;if(A.pf)return A.pf.join(' × ');return A.txt[0]}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function check(raw,A){
+  let s=raw.trim().toLowerCase().replace(/£|cm|pence|minibuses|buses|cakes|pupils|boxes|pencils/g,'').trim();
+  if(A.num!=null){const n=parseFloat(s.replace(/[,\s]/g,''));return n===A.num?true:(/\//.test(s)&&!/\d+\/\d+.*\//.test(s)&&(()=>{const m=s.replace(/\s/g,'').match(/^(\d+)\/(\d+)$/);return m&&m[1]/m[2]===A.num})()?'Right value! Now write it as a whole number.':false)}
+  if(A.frac){const m=s.replace(/\s/g,'').match(/^(\d+)\/(\d+)$/);if(!m)return false;const n=+m[1],d=+m[2];if(n===A.frac[0]&&d===A.frac[1])return true;if(n*A.frac[1]===d*A.frac[0])return 'Right value, but it is not in its simplest form yet.';return false}
+  if(A.mixed){const[w,n,d]=A.mixed,m=s.match(/^(\d+)\s+(\d+)\/(\d+)$/);if(m&&+m[1]===w&&+m[2]===n&&+m[3]===d)return true;const f=s.replace(/\s/g,'').match(/^(\d+)\/(\d+)$/);if(f&&f[1]*d===f[2]*(w*d+n))return 'Right value, but the question asks for a mixed number.';return false}
+  if(A.pf){const t=s.replace(/\s/g,'').replace(/²/g,'^2').replace(/³/g,'^3').split(/[x×*·.]/).filter(Boolean),out=[];for(const p of t){const m=p.match(/^(\d+)(?:\^(\d+))?$/);if(!m)return false;for(let i=0;i<(+m[2]||1);i++)out.push(+m[1])}
+    out.sort((a,b)=>a-b);if(out.join()===A.pf.join())return true;if(out.reduce((a,b)=>a*b,1)===A.pf.reduce((a,b)=>a*b,1))return 'Those multiply to the right number, but they must all be <b>prime</b> numbers.';return false}
+  if(A.txt)return A.txt.includes(s.replace(/\s|am/g,''));
+  return false;
+}
+function next(){
+  if(S.i===HALF&&!S.ht){S.ht=1;return brk()}
+  if(S.i>=26)return full();
+  const q=SET().qs[S.i];S.q=q;S.locked=false;resetScene();upd();path();
+  const tag=q.k==='mc'?'Multiple choice':q.k==='in'?'Write your answer':'Explain your thinking';
+  let body='';
+  if(q.k==='mc')body=`<div class="opts${q.wide?' wide':''}">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="L">${'ABCDE'[i]}</span>${F(o)}</button>`).join('')}</div>`;
+  else if(q.k==='in')body=`<form class="ans" id="af"><label for="ai" class="bl">Your answer</label><div class="arow"><input id="ai" class="name" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="go" type="submit">Shoot</button></div><p class="bl">Fractions like 3/4 · mixed numbers like 2 1/2 · use x for times</p></form>${q.hint?`<div class="hint" id="hintbox"><button class="ghost" type="button" id="hintb">Need a hint?</button></div>`:''}`;
+  else body=`<label for="ai" class="bl">Write or say your explanation</label><textarea id="ai" class="name ta" rows="3"></textarea><div class="row"><button class="go" id="reveal">Show model answer</button></div><div id="model"></div>`;
+  card.innerHTML=`<p class="hint" style="margin:0 0 6px">Question ${S.i+1} of 26 · <b>${tag}</b></p><p class="q${q.b?'':' wp'}">${F(q.t)}</p>${q.b?`<div class="big">${F(q.b)}</div>`:''}${body}<div id="fbk"></div>`;
+  if(q.k==='mc'){card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;card.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('ok');else if(j===i)x.classList.add('no')});resolve(i===q.a,i!==q.a?((q.w&&q.w[i])||''):'')})}
+  if(q.k==='in'){$('#af').onsubmit=e=>{e.preventDefault();const v=$('#ai').value;if(!v.trim())return;const r=check(v,q.ans);$('#ai').disabled=true;$('#af').querySelector('button').disabled=true;resolve(r===true,r===true?'':typeof r==='string'?r:`You wrote <b>${esc(v)}</b>. The answer is <b>${ansText(q)}</b>.`)};if($('#hintb'))$('#hintb').onclick=()=>{$('#hintbox').textContent=q.hint};$('#ai').focus({preventScroll:true})}
+  if(q.k==='ex'){$('#reveal').onclick=()=>{stopTimer();$('#reveal').remove();$('#model').innerHTML=`<div class="fb"><h3>Model answer</h3><p>${F(q.m)}</p><p class="bl">${F(q.s[0])}</p></div><p class="q" style="margin-top:12px">Teacher: did ${N()} explain it well?</p><div class="row"><button class="go" id="yes">Goal: yes</button><button class="ghost" id="no">Saved: not yet</button></div>`;$('#yes').onclick=()=>{$('#model').innerHTML='';resolve(true,'',1)};$('#no').onclick=()=>{$('#model').innerHTML='';resolve(false,'Read the model answer again, then try explaining it in your own words.',1)}}}
+  startTimer();
+}
+function answer(i){if(S.locked)return;const q=S.q;if(q.k==='mc'){const b=card.querySelectorAll('.opt')[i];if(b)b.click()}else if(i==null){if(q.k==='in'){$('#ai').disabled=true;resolve(false,`Time's up. The answer is <b>${ansText(q)}</b>.`)}else $('#reveal')&&$('#reveal').click()}}
+function resolve(good,why,isEx){
+  if(S.locked)return;S.locked=true;stopTimer();const q=S.q;S.i++;
+  if(good){S.goals++;S.streak++;S.top=Math.max(S.top,S.streak);cheer()}else{S.streak=0;groan();S.misses.push(q)}
+  shoot(good);upd();
+  $('#fbk').innerHTML=`<div class="fb ${good?'':'bad'}"><h3>${good?pick([`${N()} scores!`,'Back of the net!','Top corner!','What a strike!'])+(S.streak>2?` ${S.streak} in a row!`:''):'Saved!'}</h3>
+  ${why?`<p class="why">${F(why)}</p>`:''}${isEx?`<p><b>Model answer:</b> ${F(q.m)}</p>`:`<ol>${q.s.map(s=>`<li>${F(s)}</li>`).join('')}</ol>`}</div>
+  <div class="row"><button class="go" id="nx">${S.i>=26?'Final whistle':S.i===HALF?'Half-time':'Next kick'}</button></div>`;
+  if($('#hintbox'))$('#hintbox').remove();
+  $('#nx').onclick=next;$('#nx').focus({preventScroll:true});
+}
+let bt=null;
+function brk(){
+  stopTimer();resetScene();let left=60;
+  card.innerHTML=`<h2>Half-time: ${S.goals}–${SET().target}</h2><p class="q">${N()} needs ${Math.max(0,SET().target+1-S.goals)} more goals in the second half to win.</p><p class="task">${pick(BREAKS)}</p><div class="count" id="ct">60</div>
+  <div class="row"><button class="go" id="nx">Start the second half</button></div>`;
+  clearInterval(bt);bt=setInterval(()=>{left--;const c=$('#ct');if(!c){clearInterval(bt);return}c.textContent=left;if(left<=0){clearInterval(bt);c.textContent='Go!';beep(880,.2)}},1000);
+  $('#nx').onclick=()=>{clearInterval(bt);next()};$('#nx').focus({preventScroll:true});
+}
+function full(){
+  stopTimer();resetScene();S.ft=1;S.ht=0;path();const st=SET(),win=S.goals>st.target,draw=S.goals===st.target;
+  S.best=S.best||{};const prev=S.best[S.set];if(prev==null||S.goals>prev)S.best[S.set]=S.goals;save();
+  if(win){cheer();setTimeout(cheer,450)}
+  card.innerHTML=`${win?`<svg class="trophy" viewBox="0 0 200 200" aria-hidden="true"><path d="M55 30h90v40a45 45 0 0 1-90 0z" fill="var(--gold)"/><path d="M55 42H32a24 24 0 0 0 28 34M145 42h23a24 24 0 0 1-28 34" fill="none" stroke="var(--gold)" stroke-width="10"/><rect x="90" y="112" width="20" height="30" fill="#c99400"/><rect x="62" y="142" width="76" height="16" rx="4" fill="#c99400"/><rect x="50" y="158" width="100" height="24" rx="6" fill="#5b3a10"/></svg>`:''}
+  <h2>${win?`${N()} beats ${st.rival}!`:draw?`A draw with ${st.rival}!`:`${st.rival} win this time`}</h2><div class="res">${S.goals}/26</div>
+  <p class="hint">Longest streak: ${S.top} · ${Math.round((Date.now()-S.t0)/60000)} minutes${prev!=null&&S.goals>prev?' · New best!':''}</p>
+  ${S.misses.length?`<div class="lab">Practise these again</div><ul class="miss">${S.misses.map(q=>`<li><span>${F(q.b?q.b+' · '+q.t:q.t)}</span><b>→ ${ansText(q)}</b></li>`).join('')}</ul>`:''}
+  <div class="row"><button class="go" id="again">Play ${SETS[1-S.set].name}</button><button class="ghost" id="re">Replay ${st.name}</button><button class="ghost" id="hm">Menu</button></div>`;
+  $('#again').onclick=()=>{S.set=1-S.set;save();setup()};$('#re').onclick=setup;$('#hm').onclick=setup;
+}
+let tm=null,left=0;
+function startTimer(){if(!S.timer){$('#sT').textContent='–';$('#tb').style.width='100%';return}left=S.timer;tick();tm=setInterval(()=>{left--;tick();if(left<=5&&left>0)beep(440,.05);if(left<=0)answer(null)},1000)}
+function tick(){$('#sT').textContent=left+'s';$('#tb').style.width=left/S.timer*100+'%'}
+function stopTimer(){clearInterval(tm);tm=null;if(!S.timer)$('#sT').textContent='–'}
+function resetScene(){const b=$('#ball'),k=$('#keeper');b.style.transition=k.style.transition='none';b.style.transform=k.style.transform='';$('#msg').classList.remove('on');b.getBoundingClientRect();b.style.transition=k.style.transition=''}
+function shoot(good){
+  const c=pick([[-110,-160],[110,-160],[-115,-85],[115,-85]]),b=$('#ball'),k=$('#keeper'),m=$('#msg');
+  if(good){b.style.transform=`translate(${c[0]}px,${c[1]}px) scale(.7)`;k.style.transform=`translate(${c[0]>0?-60:60}px,8px) rotate(${c[0]>0?-70:70}deg)`;m.textContent='GOAL!'}
+  else{b.style.transform='translate(0px,-120px) scale(.75)';k.style.transform='translateY(-6px)';m.textContent='SAVED!'}
+  setTimeout(()=>m.classList.add('on'),350);
+}
+function title(){$('#title').textContent=`${S.name||'Neil'}'s Maths Match`}
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'&&e.key!=='Enter')return;if(e.target.tagName==='INPUT')return;
+  const n='abcde'.indexOf(e.key.toLowerCase()),d='12345'.indexOf(e.key),i=n>=0?n:d;
+  if(i>=0&&S.q&&!S.locked&&card.querySelector('.opt')){answer(i);return}
+  if(e.target.tagName==='TEXTAREA')return;
+  if(e.key==='Enter'){const b=$('#nx');if(b&&document.activeElement!==b){e.preventDefault();b.click()}}
+});
+title();setup();
+}
+</script>
+<script src="../../assets/results.js" defer></script>
+</body>
+</html>
