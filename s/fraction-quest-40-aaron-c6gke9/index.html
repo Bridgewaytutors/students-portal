@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraction Quest 40</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiz-show board for a bright Year 7, run by the tutor over screen-share
+   IDEA: a TV game board of 40 numbered tiles in bronze, silver and gold tiers
+   PICTURE: the tile board itself; each tile opens a big question card
+   COLOUR and TYPE: deep teal studio, metal-tier tiles, coral question card, gold accents; Baloo 2 + Nunito
+   LAYOUT: title and score strip, then the board or the open question, controls under the card */
+:root{color-scheme:light dark;--bg:light-dark(#0e4c5c,#082a33);--panel:light-dark(#0a3a47,#05202a);--tile:#fff8e8;--tink:#14303a;--gold:#f2c14e;--coral:#ff6b4a;--ink:#eef7f6;--mute:light-dark(#a9d2d3,#8fb8ba);--ok:#3fbf75;--bad:#e5533a;--br:#d9905a;--sv:#c9d3da;--gd:#f2c14e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,rgba(242,193,78,.18),transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.band{padding:clamp(16px,3vw,36px) max(4vw,14px);max-width:1000px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
+h1{font:800 clamp(30px,5vw,46px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0}
+.stats{display:flex;gap:18px;font-weight:800;color:var(--mute);font-size:14px;flex-wrap:wrap}
+.stats b{font:800 24px "Baloo 2",sans-serif;color:var(--ink);margin-left:5px}
+button{font:800 16px Nunito,system-ui,sans-serif;min-height:44px;border-radius:12px;border:0;cursor:pointer;padding:0 16px;color:var(--tink);background:var(--tile);transition:transform .08s}
+button:active{transform:translateY(2px)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.board{margin-top:16px;background:var(--panel);border-radius:24px;padding:clamp(14px,3vw,26px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-weight:700;font-size:14px;margin-bottom:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.t{min-height:74px;border-radius:14px;font:800 26px/1 "Baloo 2",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px}
+.t small{font:800 12px Nunito,sans-serif;opacity:.75}
+.t.b{background:var(--br);box-shadow:0 5px 0 #a4643a}.t.s{background:var(--sv);box-shadow:0 5px 0 #8e9aa3}.t.g{background:var(--gd);box-shadow:0 5px 0 #b88b22}
+.t.done{opacity:.4;box-shadow:none;transform:translateY(5px)}
+.t.done.y{background:var(--ok);color:#fff;opacity:.85}.t.done.n{background:var(--bad);color:#fff;opacity:.75}
+.bar{height:10px;background:rgba(255,255,255,.12);border-radius:6px;margin:16px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.under{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center;color:var(--mute);font-weight:700;font-size:14px}
+.ghost{background:transparent;color:var(--ink);border:2px solid rgba(255,255,255,.3)}
+.go{background:var(--gold)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tag{font-weight:800;font-size:14px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1)}
+.tag.b{background:var(--br);color:var(--tink)}.tag.s{background:var(--sv);color:var(--tink)}.tag.g{background:var(--gd);color:var(--tink)}
+.clock{margin-left:auto;font:800 22px "Baloo 2",sans-serif;color:var(--gold)}
+.q{background:var(--coral);color:#fff;border-radius:20px;padding:clamp(18px,3vw,30px);font:700 clamp(21px,3.2vw,30px)/1.45 Nunito,sans-serif;box-shadow:0 8px 0 #c94a2f;text-wrap:pretty}
+.q .num{font:800 18px "Baloo 2",sans-serif;opacity:.85;display:block;margin-bottom:4px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;font-weight:800;font-size:.95em;margin:0 .1em}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .12em .07em}
+.fr>span:last-child{padding-top:.07em}
+.mx{white-space:nowrap;font-weight:800}
+.hint,.sol{margin-top:16px;border-radius:16px;padding:14px 18px;font-size:18px}
+.hint{background:rgba(242,193,78,.14);border-left:6px solid var(--gold)}
+.sol{background:rgba(63,191,117,.14);border-left:6px solid var(--ok)}
+.sol b.big{display:block;font:800 30px/1.2 "Baloo 2",sans-serif;color:var(--ink);margin-bottom:6px}
+.sol ol{margin:4px 0 0;padding-left:22px;color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.acts .y{background:var(--ok);color:#fff}.acts .n{background:var(--bad);color:#fff}
+.end{text-align:center;padding:10px 0}
+.end .big{font:800 clamp(56px,12vw,90px)/1 "Baloo 2",sans-serif;color:var(--gold);margin:6px 0}
+.end p{color:var(--mute);font-weight:700}
+.rev{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}
+.modal>div{background:var(--panel);border-radius:18px;padding:22px;max-width:380px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.97);opacity:.6}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}button,.bar i{transition:none}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.t{min-height:64px;font-size:22px}}
+</style>
+</head>
+<body>
+<main class="band">
+  <div class="top">
+    <h1>Fraction Quest 40</h1>
+    <div class="stats"><div>Score<b id="score">0</b></div><div>Done<b id="done">0/40</b></div><div>Correct<b id="right">0</b></div></div>
+  </div>
+  <section class="board" id="board" aria-live="polite"></section>
+</main>
+
+<script>
+{
+/* Mixed numbers are written as 2_1/3 so they render as 2⅓; plain fractions as 3/4. */
+const Q=[
+// BRONZE — 10 points
+{l:'b',t:'Simplifying',q:'Simplify 24/30 fully.',h:'Find the HCF of 24 and 30.',a:'4/5',w:['The HCF of 24 and 30 is 6.','24 ÷ 6 = 4 and 30 ÷ 6 = 5.','So 24/30 = 4/5.']},
+{l:'b',t:'Simplifying',q:'Mia ate 6 of the 16 slices of a large pizza. What fraction of the pizza did she eat? Give your answer in its simplest form.',h:'Write it as a fraction first, then simplify.',a:'3/8',w:['She ate 6/16 of the pizza.','The HCF of 6 and 16 is 2.','6/16 = 3/8.']},
+{l:'b',t:'Mixed and improper',q:'A baker has 3_3/4 cakes left. Each cake is cut into quarters. How many quarter-pieces are there? Write the answer as an improper fraction too.',h:'Each whole cake has 4 quarters.',a:'15 quarters = 15/4',w:['3 whole cakes = 3 × 4 = 12 quarters.','Add the 3 extra quarters: 12 + 3 = 15.','So 3_3/4 = 15/4.']},
+{l:'b',t:'Mixed and improper',q:'A ribbon is 17/5 metres long. Write its length as a mixed number.',h:'How many times does 5 go into 17, and what is left over?',a:'3_2/5 m',w:['17 ÷ 5 = 3 remainder 2.','So 17/5 = 3_2/5 metres.']},
+{l:'b',t:'Adding',q:'Riya drank 2/5 of a bottle of water in the morning and 1/5 in the afternoon. What fraction of the bottle did she drink altogether?',h:'The bottoms are already the same.',a:'3/5',w:['2/5 + 1/5 = 3/5.','When the denominators match, just add the tops.']},
+{l:'b',t:'Subtracting',q:'Tom walks 3/4 km to school. Sam walks 5/6 km to school. Who walks further, and by how much?',h:'Use 12 as the common denominator.',a:'Sam, by 1/12 km',w:['3/4 = 9/12 and 5/6 = 10/12.','10/12 − 9/12 = 1/12.','Sam walks 1/12 km further.']},
+{l:'b',t:'Fraction of an amount',q:'There are 30 pupils in a class, and 2/5 of them are girls. How many girls are in the class?',h:'Divide by the bottom, then multiply by the top.',a:'12 girls',w:['30 ÷ 5 = 6, so 1/5 of the class is 6.','2/5 is 6 × 2 = 12.']},
+{l:'b',t:'Subtracting',q:'A jug is full of juice. Leo pours out 3/8 of it. What fraction of the juice is left in the jug?',h:'A full jug is 8/8.',a:'5/8',w:['Full jug = 8/8.','8/8 − 3/8 = 5/8.']},
+{l:'b',t:'Comparing',q:'Team A won 4 of its 7 games. Team B won 5 of its 9 games. Which team won the bigger fraction of its games?',h:'Compare 4/7 and 5/9. Cross-multiply.',a:'Team A',w:['Compare 4/7 and 5/9.','4 × 9 = 36 and 5 × 7 = 35.','36 > 35, so 4/7 is bigger. Team A did better.']},
+{l:'b',t:'Adding',q:'Ali paints 1/2 of a fence on Monday and 1/3 of it on Tuesday. What fraction has he painted? What fraction is still left to paint?',h:'Use 6 as the common denominator.',a:'5/6 painted, 1/6 left',w:['1/2 = 3/6 and 1/3 = 2/6.','3/6 + 2/6 = 5/6 painted.','6/6 − 5/6 = 1/6 left.']},
+{l:'b',t:'Multiplying',q:'A recipe needs 3/4 of a cup of sugar for one cake. How many cups of sugar are needed for 4 cakes?',h:'Work out 4 × 3/4.',a:'3 cups',w:['4 × 3/4 = 12/4.','12/4 = 3 cups.']},
+{l:'b',t:'Dividing',q:'Six friends share 3/4 of a pizza equally. What fraction of the whole pizza does each friend get?',h:'Work out 3/4 ÷ 6. Dividing by 6 is the same as multiplying by 1/6.',a:'1/8',w:['3/4 ÷ 6 = 3/4 × 1/6.','= 3/24.','= 1/8 of the pizza each.']},
+{l:'b',t:'Fractions, decimals and %',q:'In a test, Aaron got 0.6 of the marks. Write this as a fraction in its simplest form, and as a percentage.',h:'0.6 means 6 tenths.',a:'3/5 and 60%',w:['0.6 = 6/10 = 3/5.','0.6 × 100 = 60%.']},
+{l:'b',t:'Fraction of an amount',q:'A video game costs £48. In a sale it has 1/4 off. How much money do you save, and what is the sale price?',h:'Find 1/4 of £48 first.',a:'Save £12, pay £36',w:['1/4 of £48 = £48 ÷ 4 = £12 saved.','£48 − £12 = £36 sale price.']},
+// SILVER — 20 points
+{l:'s',t:'Mixed numbers',q:'Ben ran 2_1/3 km on Saturday and 1_3/4 km on Sunday. How far did he run altogether?',h:'Add the wholes, then add the fractions using 12 as the common denominator.',a:'4_1/12 km',w:['Wholes: 2 + 1 = 3.','Fractions: 1/3 + 3/4 = 4/12 + 9/12 = 13/12 = 1_1/12.','3 + 1_1/12 = 4_1/12 km.']},
+{l:'s',t:'Mixed numbers',q:'A plank of wood is 5_1/4 m long. A carpenter cuts off 2_5/6 m. How long is the piece that is left?',h:'Change both to improper fractions, then use 12 as the common denominator.',a:'2_5/12 m',w:['5_1/4 = 21/4 and 2_5/6 = 17/6.','21/4 = 63/12 and 17/6 = 34/12.','63/12 − 34/12 = 29/12 = 2_5/12 m.']},
+{l:'s',t:'Multiplying',q:'One tin holds 2_1/2 kg of rice. How much rice is there in 3 tins?',h:'Work out 3 × 5/2.',a:'7_1/2 kg',w:['2_1/2 = 5/2.','3 × 5/2 = 15/2.','15/2 = 7_1/2 kg.']},
+{l:'s',t:'Dividing',q:'A ribbon is 7_1/2 m long. How many pieces 3/4 m long can be cut from it?',h:'Work out 7_1/2 ÷ 3/4. Keep, change, flip.',a:'10 pieces',w:['7_1/2 = 15/2.','15/2 ÷ 3/4 = 15/2 × 4/3.','= 60/6 = 10 pieces.']},
+{l:'s',t:'Comparing',q:'Four friends each have the same size of chocolate bar. Ann eats 2/3 of hers, Ben eats 5/8, Cara eats 3/4 and Dev eats 7/12. Put them in order from who ate the least to who ate the most.',h:'Change all four fractions so their denominator is 24.',a:'Dev, Ben, Ann, Cara',w:['2/3 = 16/24, 5/8 = 15/24, 3/4 = 18/24, 7/12 = 14/24.','Smallest to largest: 14, 15, 16, 18.','Dev (7/12), Ben (5/8), Ann (2/3), Cara (3/4).']},
+{l:'s',t:'Finding the whole',q:'Aaron has read 3/4 of his book. That is 135 pages. How many pages does the whole book have?',h:'Find 1/4 of the book first.',a:'180 pages',w:['3/4 = 135 pages.','1/4 = 135 ÷ 3 = 45 pages.','The whole book is 45 × 4 = 180 pages.']},
+{l:'s',t:'Finding the whole',q:'A car\'s fuel tank is 2/5 full. After 18 litres are added, it is 7/10 full. How many litres does the tank hold when it is full?',h:'What fraction of the tank do the 18 litres fill?',a:'60 litres',w:['7/10 − 2/5 = 7/10 − 4/10 = 3/10.','So 3/10 of the tank = 18 litres.','1/10 = 6 litres, and the full tank = 60 litres.']},
+{l:'s',t:'Fraction of an amount',q:'A school has 840 pupils. 3/7 of them travel by bus. 1/4 of the rest walk to school. How many pupils walk?',h:'First find how many take the bus, then how many are left.',a:'120 pupils',w:['Bus: 840 ÷ 7 × 3 = 360.','Rest: 840 − 360 = 480.','Walk: 1/4 of 480 = 120.']},
+{l:'s',t:'Finding the whole',q:'Sam spent 2/7 of his pocket money and has £35 left. How much did he have at the start?',h:'If he spent 2/7, what fraction is left?',a:'£49',w:['He has 5/7 of his money left.','5/7 = £35, so 1/7 = £7.','He started with 7 × £7 = £49.']},
+{l:'s',t:'Multiplying',q:'A cake recipe for 6 people uses 2_1/4 cups of flour. How much flour is needed to make the cake for 9 people?',h:'9 people is 1_1/2 times as many as 6 people.',a:'3_3/8 cups',w:['9 ÷ 6 = 1_1/2 = 3/2.','2_1/4 × 3/2 = 9/4 × 3/2 = 27/8.','27/8 = 3_3/8 cups.']},
+{l:'s',t:'Multiplying',q:'A rectangular rug is 2_2/3 m long and 1_1/2 m wide. What is its area?',h:'Area = length × width. Change to improper fractions first.',a:'4 m²',w:['2_2/3 = 8/3 and 1_1/2 = 3/2.','8/3 × 3/2 = 24/6.','= 4 m².']},
+{l:'s',t:'Dividing',q:'A bottle holds 4_1/2 litres of lemonade. How many cups holding 3/8 of a litre each can be filled from it?',h:'Work out 9/2 ÷ 3/8.',a:'12 cups',w:['4_1/2 = 9/2.','9/2 ÷ 3/8 = 9/2 × 8/3 = 72/6.','= 12 cups.']},
+{l:'s',t:'Fraction of an amount',q:'A coat costs £80. In a sale, the price is reduced by 3/8. What is the new price?',h:'Find 3/8 of £80, then take it away.',a:'£50',w:['1/8 of £80 = £10, so 3/8 = £30.','£80 − £30 = £50.']},
+{l:'s',t:'Fraction of a fraction',q:'There is 3/4 of a pizza left. Aaron eats 1/2 of what is left. What fraction of the whole pizza did he eat?',h:'"Half of" means × 1/2.',a:'3/8',w:['1/2 of 3/4 = 1/2 × 3/4.','= 3/8 of the whole pizza.']},
+// GOLD — 30 points
+{l:'g',t:'Finding the whole',q:'Lena spent 1/3 of her money on a book and 1/4 of it on lunch. She has £15 left. How much money did she start with?',h:'Add 1/3 and 1/4 to find what fraction she spent. What fraction is left?',a:'£36',w:['Spent: 1/3 + 1/4 = 4/12 + 3/12 = 7/12.','Left: 5/12 = £15, so 1/12 = £3.','She started with 12 × £3 = £36.']},
+{l:'g',t:'Fraction of a fraction',q:'In a class of 30, 3/5 of the pupils are boys. 1/3 of the boys wear glasses. What fraction of the whole class are boys who wear glasses? How many pupils is that?',h:'Find 1/3 of 3/5.',a:'1/5 of the class, which is 6 pupils',w:['1/3 × 3/5 = 3/15 = 1/5.','1/5 of 30 = 6 pupils.','Check: 18 boys, and 1/3 of 18 = 6.']},
+{l:'g',t:'Dividing',q:'A cyclist rides 3_3/4 km in 1/4 of an hour. At this speed, how many kilometres would she ride in 1 hour?',h:'Work out 3_3/4 ÷ 1/4, or think "4 lots of a quarter hour".',a:'15 km',w:['3_3/4 = 15/4.','15/4 ÷ 1/4 = 15/4 × 4/1 = 15.','She would ride 15 km in an hour.']},
+{l:'g',t:'BIDMAS',q:'Work out (1_1/2 + 2/3) × 6/13. Remember BIDMAS!',h:'Do the bracket first.',a:'1',w:['Bracket: 3/2 + 2/3 = 9/6 + 4/6 = 13/6.','13/6 × 6/13 = 78/78.','= 1.']},
+{l:'g',t:'Dividing',q:'1_1/2 litres of juice is shared equally between 4 children. Each child drinks 2/3 of their share. How much juice does each child drink?',h:'First find one share: 3/2 ÷ 4.',a:'1/4 litre',w:['One share: 3/2 ÷ 4 = 3/8 litre.','2/3 of 3/8 = 2/3 × 3/8 = 6/24.','= 1/4 litre.']},
+{l:'g',t:'Finding the whole',q:'A farmer plants 2/5 of a field with wheat and 1/3 with corn. The remaining 12 acres are grass. How big is the whole field?',h:'What fraction is grass? Use 15 as the common denominator.',a:'45 acres',w:['Wheat and corn: 2/5 + 1/3 = 6/15 + 5/15 = 11/15.','Grass: 4/15 = 12 acres, so 1/15 = 3 acres.','The whole field is 15 × 3 = 45 acres.']},
+{l:'g',t:'Finding the whole',q:'When a tank is 3/4 full, it holds 48 litres. How much water does it hold when it is 5/8 full?',h:'Find the full capacity first.',a:'40 litres',w:['3/4 = 48 L, so 1/4 = 16 L and the full tank = 64 L.','5/8 of 64 = 64 ÷ 8 × 5.','= 40 litres.']},
+{l:'g',t:'Fractions, decimals and %',q:'Aaron scored 17/20 in Maths and 21/25 in Science. Which is the better score? Change both to percentages to decide.',h:'Make each denominator 100.',a:'Maths (85% vs 84%)',w:['17/20 = 85/100 = 85%.','21/25 = 84/100 = 84%.','Maths is better, by 1%.']},
+{l:'g',t:'Finding the whole',q:'The price of a bike went up by 1/5. It now costs £72. What was the price before it went up?',h:'The new price is 6/5 of the old price.',a:'£60',w:['Old price = 5/5, and the new price = 5/5 + 1/5 = 6/5.','6/5 = £72, so 1/5 = £12.','The old price was 5 × £12 = £60.']},
+{l:'g',t:'Comparing',q:'Find the fraction exactly halfway between 1/3 and 1/2.',h:'Add the two fractions, then halve the answer.',a:'5/12',w:['1/3 + 1/2 = 2/6 + 3/6 = 5/6.','Half of 5/6 = 5/12.','Check: 1/3 = 4/12, 5/12, 1/2 = 6/12.']},
+{l:'g',t:'Finding the whole',q:'A rope is cut into three pieces. The first piece is 1/4 of the rope. The second piece is 2/3 of what is left after that. The third piece is 5 m long. How long was the whole rope?',h:'After the first cut, 3/4 is left. What is 2/3 of 3/4?',a:'20 m',w:['After the first piece, 3/4 is left.','Second piece: 2/3 of 3/4 = 1/2 of the rope.','Third piece: 3/4 − 1/2 = 1/4 of the rope = 5 m.','Whole rope = 4 × 5 = 20 m.']},
+{l:'g',t:'BIDMAS',q:'Final boss! Work out 2_2/3 ÷ 1_1/9 − 2/5.',h:'BIDMAS: do the division before the subtraction.',a:'2',w:['2_2/3 = 8/3 and 1_1/9 = 10/9.','8/3 ÷ 10/9 = 8/3 × 9/10 = 72/30 = 12/5.','12/5 − 2/5 = 10/5 = 2.']}
+];
+const PTS={b:10,s:20,g:30},LVL={b:'Bronze',s:'Silver',g:'Gold'};
+const KEY='fq40-progress';
+let res={};try{res=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){res={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(res))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const rich=s=>esc(s).replace(/(\d+)_(\d+)\/(\d+)/g,(m,w,n,d)=>`<span class="mx">${w}${fr(n,d)}</span>`).replace(/(\d+)\/(\d+)/g,(m,n,d)=>fr(n,d));
+let timer=null,secs=0;
+
+function stats(){
+  const ks=Object.keys(res);let sc=0,ok=0;
+  ks.forEach(k=>{if(res[k]){ok++;sc+=PTS[Q[k].l]}});
+  $('score').textContent=sc;$('done').textContent=`${ks.length}/40`;$('right').textContent=ok;
+  return{sc,ok,n:ks.length};
+}
+
+function showBoard(){
+  clearInterval(timer);const s=stats();
+  if(s.n===40)return showEnd(s);
+  $('board').innerHTML=`<div class="legend"><span><i style="background:var(--br)"></i>Bronze, 10 points</span><span><i style="background:var(--sv)"></i>Silver, 20 points</span><span><i style="background:var(--gd)"></i>Gold, 30 points</span></div>
+  <div class="grid">${Q.map((q,i)=>{const d=i in res;return `<button class="t ${q.l}${d?` done ${res[i]?'y':'n'}`:''}" data-i="${i}" aria-label="Question ${i+1}, ${LVL[q.l]}${d?(res[i]?', correct':', missed'):''}">${i+1}<small>${d?(res[i]?'✓':'✗'):PTS[q.l]}</small></button>`}).join('')}</div>
+  <div class="bar"><i style="width:${s.n/40*100}%"></i></div>
+  <div class="under"><span>Tap any tile to open its question. Progress is saved on this device.</span><button class="ghost" id="reset">Reset board</button></div>`;
+  document.querySelector('.grid').addEventListener('click',e=>{const b=e.target.closest('.t');if(b)openQ(+b.dataset.i)});
+  $('reset').addEventListener('click',confirmReset);
+}
+
+function openQ(i){
+  const q=Q[i],done=i in res;secs=0;clearInterval(timer);
+  $('board').innerHTML=`<div class="meta"><span class="tag ${q.l}">${LVL[q.l]} · ${PTS[q.l]} points</span><span class="tag">${q.t}</span><span class="clock" id="clk">0:00</span></div>
+  <div class="q pop"><span class="num">Question ${i+1}</span>${rich(q.q)}</div>
+  <div id="extra"></div>
+  <div class="acts" id="acts">
+    <button class="ghost" id="hint">Show hint</button>
+    <button class="go" id="reveal">Reveal answer</button>
+    <button class="ghost" id="back">Back to board</button>
+  </div>`;
+  timer=setInterval(()=>{secs++;const c=$('clk');if(c)c.textContent=`${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}`},1000);
+  $('hint').addEventListener('click',()=>{if(!$('hbox'))$('extra').insertAdjacentHTML('afterbegin',`<div class="hint pop" id="hbox"><b>Hint:</b> ${rich(q.h)}</div>`)});
+  $('back').addEventListener('click',showBoard);
+  $('reveal').addEventListener('click',()=>{
+    clearInterval(timer);
+    if(!$('sbox'))$('extra').insertAdjacentHTML('beforeend',`<div class="sol pop" id="sbox"><b class="big">${rich(q.a)}</b><ol>${q.w.map(x=>`<li>${rich(x)}</li>`).join('')}</ol></div>`);
+    $('acts').innerHTML=done?`<button class="go" id="back2">Back to board</button>`:`<button class="y" id="yes">Got it right (+${PTS[q.l]})</button><button class="n" id="no">Not this time</button><button class="ghost" id="back2">Back without marking</button>`;
+    if(!done){
+      $('yes').addEventListener('click',()=>{res[i]=true;save();showBoard()});
+      $('no').addEventListener('click',()=>{res[i]=false;save();showBoard()});
+    }
+    $('back2').addEventListener('click',showBoard);
+  });
+}
+
+function showEnd(s){
+  const miss=Object.keys(res).filter(k=>!res[k]).map(Number).sort((a,b)=>a-b);
+  const topics=[...new Set(miss.map(k=>Q[k].t))];
+  const pct=s.ok/40,msg=pct>=.85?'Fraction champion!':pct>=.65?'Great work!':pct>=.45?'Good effort!':'Keep practising. You\'ll get there!';
+  $('board').innerHTML=`<div class="end"><div>Final score</div><div class="big pop">${s.sc}</div>
+  <p>${s.ok} out of 40 correct. ${msg}</p>
+  ${miss.length?`<p>Topics to practise again: ${topics.join(', ')}.</p><p>Tap a question below to try it again:</p><div class="rev">${miss.map(k=>`<button class="ghost" data-i="${k}">Q${k+1}</button>`).join('')}</div>`:'<p>Every question correct!</p>'}
+  <button class="go" id="reset">Play again</button></div>`;
+  document.querySelectorAll('.rev button').forEach(b=>b.addEventListener('click',()=>openQ(+b.dataset.i)));
+  $('reset').addEventListener('click',confirmReset);
+}
+
+function confirmReset(){
+  const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<div><h2 style="margin:0 0 8px;font-family:'Baloo 2'">Reset the board?</h2><p style="color:var(--mute);margin:0 0 14px">This clears every answer and the score.</p><div class="acts" style="margin:0"><button class="n" id="ry">Reset</button><button class="ghost" id="rn">Cancel</button></div></div>`;
+  document.body.appendChild(m);
+  m.querySelector('#rn').addEventListener('click',()=>m.remove());
+  m.querySelector('#ry').addEventListener('click',()=>{res={};save();m.remove();showBoard()});
+}
+
+showBoard();
+}
+</script>
+<script src="../../assets/results.js" defer></script>
+</body>
+</html>
