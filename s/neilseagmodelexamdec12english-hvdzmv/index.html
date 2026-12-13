@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Cup</title>
+<meta name="claude:search" content="Word Cup is a penalty shoot-out English quiz for upper primary pupils preparing for a transfer test. Pupils read a story and an information passage, then answer A to E multiple-choice questions on comprehension, word meaning, verbs, adjectives, adverbs, -ing and -ed endings, spelling and punctuation. A right answer scores a goal; each kick shows a worked explanation, with a topic breakdown and answer key at the end.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g1:light-dark(#2f9e44,#13512a);--g2:light-dark(#278a3a,#0f4322);--g3:light-dark(#145c27,#082a14);
+--card:light-dark(#ffffff,#10291a);--ink:light-dark(#122318,#e7f5ec);--mut:light-dark(#4e6656,#9dbca8);--line:light-dark(#d6e6da,#24503a);
+--gold:#ffd23f;--goldD:#c99a00;--red:light-dark(#d62839,#ff7b86);--redb:light-dark(#fde7e9,#4a1a20);--ok:light-dark(#157a3c,#5fe08f);--okb:light-dark(#e2f6e8,#123c24);--hl:light-dark(#fff4c7,#4a3d10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--g3);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fd{font-family:Bungee,Nunito,sans-serif;font-weight:400;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pitch{min-height:100vh;background:repeating-linear-gradient(90deg,var(--g1) 0 90px,var(--g2) 90px 180px);position:relative}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(16px,4vw) 60px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:20px 0 10px;color:#fff}
+header svg{width:54px;flex:none}
+header h1{font-size:clamp(28px,4.4vw,44px);flex:1 1 260px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.chip{background:rgba(0,0,0,.28);border-radius:99px;padding:6px 14px;color:#fff;font-weight:800;white-space:nowrap}
+.chip b{color:var(--gold)}
+.card{background:var(--card);border-radius:20px;padding:clamp(18px,3vw,28px);box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.hero{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;margin-top:6px;color:#fff}
+.hero h2{font-size:clamp(30px,4vw,44px)}
+.hero p{font-size:19px;max-width:52ch;margin:10px 0 0;color:#eafbe9}
+.pick{color:#fff;font-size:clamp(24px,3vw,32px);margin:26px 0 12px;text-align:center}
+.sets{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.set{display:flex;flex-direction:column;gap:12px;color:var(--ink);border-top:10px solid var(--gold)}
+.set+.set{border-top-color:#ff5d6c}
+.sh{display:flex;gap:16px;align-items:center}
+.badge{flex:none;width:78px;height:78px;border-radius:50%;background:var(--g3);color:var(--gold);display:grid;place-items:center;font-family:Bungee;font-size:34px}
+.set h3{font-size:26px;color:var(--ink)}
+.set p{margin:0;color:var(--mut)}
+.set ul{margin:0;padding-left:20px;color:var(--ink);columns:2;column-gap:20px;font-size:15px}
+.best{font-weight:800;color:var(--ok)}
+.set .go{font-size:20px;min-height:56px;flex:1 1 200px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.go{background:var(--gold);color:#1d1600;border:0;border-radius:14px;padding:10px 22px;min-height:48px;font-family:Bungee;font-size:17px;box-shadow:0 4px 0 var(--goldD)}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 var(--goldD)}
+.sec{background:transparent;border:2px solid var(--line);border-radius:14px;padding:8px 18px;min-height:48px;font-weight:800}
+.ghost{background:rgba(0,0,0,.25);color:#fff;border:0;border-radius:12px;padding:8px 16px;min-height:44px;font-weight:800}
+.goal{display:block;width:100%;height:auto;border-radius:20px;background:light-dark(#9fd3ff,#0c1b33);box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.goal .net{stroke:light-dark(#ffffff,#c9d8e8);stroke-width:1.4;opacity:.7}
+.goal .post{fill:#fff;stroke:#c8c8c8;stroke-width:2}
+.goal .grass{fill:var(--g1)}.goal .grass2{fill:var(--g2)}
+.goal .crowd circle{opacity:.9}
+.goal .tg circle{fill:rgba(255,255,255,.75);stroke:#fff;stroke-width:3}
+.goal .tg text{font:22px Bungee,sans-serif;fill:#0d3b1c;text-anchor:middle;dominant-baseline:central}
+.goal .tg.hit circle{fill:var(--gold)}
+.mv{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#fff;margin:6px 0 12px}
+.bar h2{font-size:20px;flex:1 1 160px}
+.dots{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:4px;flex:1 1 100%}
+.dots i{height:12px;border-radius:6px;background:rgba(255,255,255,.28)}
+.dots i.g{background:var(--gold)}.dots i.s{background:#ff5d6c}.dots i.c{outline:2px solid #fff;outline-offset:1px}
+.play{display:grid;gap:18px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+.qn{margin:0 0 6px;color:var(--mut);font-weight:800;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tag{background:var(--hl);color:var(--ink);border-radius:99px;padding:2px 10px;font-size:14px}
+.q{font-family:Nunito;font-weight:800;font-size:clamp(21px,2.4vw,26px);line-height:1.35;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.op{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:54px;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px;font-size:20px;font-weight:800}
+.op:hover:not(:disabled){border-color:var(--g1)}
+.op b{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--g3);color:#fff;font-family:Bungee;font-weight:400;font-size:16px}
+.op.ok{border-color:var(--ok);background:var(--okb)}.op.ok b{background:var(--ok)}
+.op.no{border-color:var(--red);background:var(--redb)}.op.no b{background:var(--red)}
+.op.dim{opacity:.55}
+.op:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:14px;padding:16px 18px;background:var(--okb)}
+.fb.no{background:var(--redb)}
+.fb h3{font-size:26px;color:var(--ok);margin-bottom:6px}.fb.no h3{color:var(--red)}
+.fb p{margin:6px 0}
+pre{font:16px/1.35 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;overflow-x:auto;margin:8px 0;width:max-content;max-width:100%}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-size:.92em;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.side .goal{margin-bottom:14px}
+.hint{color:#eafbe9;font-size:15px;margin:0}
+.done{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.big{font-family:Bungee;font-size:clamp(54px,9vw,92px);line-height:1;color:var(--g2)}
+:root[data-theme=dark] .big{color:var(--gold)}
+.rows{display:grid;gap:10px;margin:10px 0 0}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-weight:800;font-size:15px}
+.trk{height:16px;border-radius:8px;background:var(--line);overflow:hidden}
+.trk span{display:block;height:100%;background:var(--g1)}
+.row em{font-style:normal;text-align:right;color:var(--mut)}
+.rev{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.rev li{border-left:6px solid var(--ok)}
+.rev li.x{border-left-color:var(--red)}
+.rev .ans{font-weight:800;margin:6px 0}
+.rev .ans .bad{color:var(--red)}.rev .ans .good{color:var(--ok)}
+.ttl{color:#fff;margin:22px 0 4px;font-size:24px}
+label.tg2{display:inline-flex;gap:8px;align-items:center;color:#fff;font-weight:800;min-height:44px}
+label.tg2 input{width:20px;height:20px}
+@media(max-width:820px){.hero,.sets,.play,.done{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:7.5em minmax(0,1fr) 2.6em}}
+@media(prefers-reduced-motion:reduce){.mv{transition:none}}
+.play{grid-template-areas:"q p" "q g"}
+.play.np{grid-template-areas:"q g"}
+.qc{grid-area:q}.pass{grid-area:p}.side{grid-area:g}
+.pass{overflow:auto;position:relative;padding-top:0}
+.ptop{position:sticky;top:0;background:var(--card);padding:16px 0 8px;margin-bottom:4px;border-bottom:2px solid var(--line);z-index:1}
+.ptop h3{font-size:24px;margin-top:6px}
+.pass p,.pk p{margin:10px 0;padding:6px 8px;border-radius:10px;font-size:17px;line-height:1.6}
+.pass p.on{background:var(--hl);box-shadow:inset 4px 0 0 var(--goldD)}
+.pn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--g3);color:#fff;font-size:13px;font-weight:800;margin-right:8px;vertical-align:1px}
+.t2{background:var(--line)}
+.line{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:12px;border:2px dashed var(--line);border-radius:14px;font-size:20px;font-weight:600}
+.line span{display:inline-flex;gap:6px;align-items:baseline;padding:2px 8px;border-radius:8px;background:var(--hl)}
+.line i{font-style:normal;font-family:Bungee;font-size:13px;color:var(--mut)}
+.pk{border-left:6px solid var(--gold)}
+.pk summary{font-weight:800;cursor:pointer;min-height:32px}
+.op span{font-size:18px}
+@media(max-width:820px){.play,.play.np{grid-template-areas:"p" "q" "g"}.pass{max-height:46vh}}
+@media(min-width:821px){.play:not(.np) .pass{max-height:max(320px,calc(100vh - 480px))}.play:not(.np) .side .goal{max-width:360px;margin-inline:auto}.play:not(.np) .hint{display:none}}
+</style>
+</head>
+<body>
+<div class="pitch"><div class="wrap">
+<header>
+<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#222" stroke-width="4"/><path d="M50 30l16 12-6 19H40l-6-19z" fill="#222"/><path d="M50 30V8M66 42l20-7M60 61l12 18M40 61L28 79M34 42l-20-7" stroke="#222" stroke-width="4"/></svg>
+<h1>Word Cup</h1>
+<span class="chip" id="hud"></span>
+</header>
+<main id="app"><p class="hint">Loading the match…</p></main>
+</div></div>
+<script>
+{
+const SETS=[
+{id:'A',name:'Set A',sub:'A storm story, a Giant’s Causeway fact file, then grammar, spelling and punctuation.',
+P:{1:{title:'The Storm Pup',kind:'Story',paras:[
+'Rory had been staying at his gran’s cottage on the County Down coast for three days, and for three days the sea had behaved itself. On the fourth morning it changed its mind. Grey clouds came tumbling over the Mournes, the wind began to moan in the chimney, and by lunchtime the waves were throwing themselves at the harbour wall like angry dogs.',
+'“Nobody goes near the shore today,” Gran said firmly, setting down a mug of tea. “That sea would swallow a grown man and still be hungry.”',
+'Rory nodded, but his eyes kept drifting to the window. Down on the shingle, half hidden by a tangle of seaweed, something small and grey was moving. At first he thought it was a rock rolling in the surf. Then it lifted its head and gave a thin, wobbly cry, like a baby that had been left alone for too long.',
+'“Gran,” he whispered. “There’s a seal down there. A tiny one.”',
+'Gran reached for the binoculars she kept on the windowsill for watching birds. She looked for a long moment, and her face softened. “A pup,” she said. “Born this autumn, by the size of him. The storm has carried him away from his mother.” She lowered the glasses. “We won’t touch him. If a mother seal smells people on her pup, she may not take him back. But we can make sure nobody else bothers him.” She picked up the phone and rang the seal rescue volunteers in the next village.',
+'All afternoon Rory kept watch, his nose pressed so close to the glass that it left a misty circle. The pup lay still for long stretches, and each time Rory’s heart sank. Then, just as the light was fading, a sleek dark head rose out of the waves beyond the rocks. The pup squirmed forward, flopping clumsily across the stones, and slid into the water beside it.',
+'Rory let out a breath he had not known he was holding. Gran squeezed his shoulder. “Some things,” she said quietly, “only need us to be patient.”']},
+2:{title:'The Giant’s Causeway',kind:'Information',paras:[
+'On the north coast of County Antrim lies one of the most famous landscapes in Ireland. The Giant’s Causeway is made up of around 40,000 stone columns, packed tightly together like the cells of a honeycomb. Most of the columns have six sides, although some have four, five, seven or even eight. Some rise higher than a house, while others are no taller than a stepping stone.',
+'How did such a strange place come to exist? Geologists explain that, roughly 50 to 60 million years ago, this part of the world was full of volcanic activity. Melted rock called lava poured out through cracks in the ground and spread across the land in a thick layer. As the lava cooled and hardened into a rock called basalt, it shrank. Just as mud cracks when a puddle dries up in the sun, the cooling rock split into columns.',
+'Local legend tells a far more exciting story. According to the tale, the giant Finn McCool built the causeway as a path across the sea so that he could fight a rival giant in Scotland called Benandonner. When Finn saw how enormous his enemy really was, he hurried home. His quick-thinking wife dressed him as a baby and tucked him into a cradle. When Benandonner arrived and saw the size of the “baby”, he fled in terror, imagining how huge the father must be. He tore up the causeway behind him as he ran.',
+'Interestingly, columns of the same kind can be seen across the sea on the Scottish island of Staffa, which may be how the legend began.',
+'In 1986 the Giant’s Causeway was named a World Heritage Site, which means it is protected as a place of importance to the whole world. Today hundreds of thousands of people visit every year. Visitors are asked to keep to the paths in some areas, both to keep themselves safe on the slippery rocks and to protect the site for the future.']}},
+q:[
+{p:1,r:1,t:'Finding information',q:'Where is Gran’s cottage?',o:['On top of the Mourne Mountains','On the County Down coast','In the next village','Beside a lake in Fermanagh','On an island off Scotland'],a:1,w:'Paragraph 1 says Rory was staying at his gran’s cottage <b>“on the County Down coast”</b>. The Mournes are only where the clouds came from.'},
+{p:1,r:1,t:'Writer’s language',q:'“The waves were throwing themselves at the harbour wall like angry dogs.” What kind of language is this?',o:['A metaphor','A simile','Onomatopoeia','Alliteration','A question'],a:1,w:'It compares the waves to something else using the word <b>“like”</b>, so it is a <b>simile</b>. A metaphor would say the waves <i>were</i> angry dogs.'},
+{p:1,r:1,t:'Reading between the lines',q:'“For three days the sea had behaved itself.” What does this tell us?',o:['The sea had been calm','The sea had been very polite','Rory had been well behaved','The sea had frozen over','There had been no tide'],a:0,w:'A sea cannot really behave, so this is a way of saying it had been <b>calm and gentle</b>. Then “it changed its mind” and became stormy.'},
+{p:1,r:3,t:'Word meaning',q:'In paragraph 3, “half hidden by a <b>tangle</b> of seaweed”. What is a tangle?',o:['A neat row','A twisted mass','A deep hole','A bright colour','A sharp edge'],a:1,w:'A tangle is a <b>twisted, knotted mass</b>, like tangled hair or tangled string. Seaweed washed up by a storm is all twisted together.'},
+{p:1,r:3,t:'Finding information',q:'What did Rory first think the seal was?',o:['A dog','A piece of seaweed','A rock rolling in the waves','A baby','A bird'],a:2,w:'Paragraph 3: “At first he thought it was <b>a rock rolling in the surf</b>.” The surf is the waves breaking on the shore. The baby is only what its cry sounded like.'},
+{p:1,r:5,t:'Finding information',q:'Why did Gran say they would not touch the pup?',o:['Seals bite when they are frightened','The rescue volunteers had told her not to','The pup was too heavy to lift','Its mother might not take it back if it smelt of people','The sea was too rough to reach it'],a:3,w:'Gran explains: “If a mother seal <b>smells people on her pup, she may not take him back</b>.” She phones the volunteers <i>after</i> saying this, so they had not told her yet.'},
+{p:1,r:6,t:'Reading between the lines',q:'“The pup lay still for long stretches, and each time Rory’s heart sank.” How did Rory feel?',o:['Bored of watching','Worried the pup was ill or dying','Cross with Gran','Sleepy','Excited about the rescue'],a:1,w:'When your heart <b>sinks</b> you feel a sudden worry or disappointment. The pup lying still made Rory <b>worried</b> it might not survive.'},
+{p:1,r:7,t:'Reading between the lines',q:'What does Gran mean when she says, “Some things only need us to be patient”?',o:['Rory should learn to sit still','The rescue volunteers were too slow','Sometimes the best way to help is to wait and watch','Seals are very slow animals','They should have gone to the beach'],a:2,w:'They did not touch the pup; they kept watch, and the mother came back for him. Gran means that sometimes <b>waiting patiently</b> is the best help you can give.'},
+{p:2,r:1,t:'Finding information',q:'About how many columns make up the Giant’s Causeway?',o:['400','4,000','6,000','40,000','60,000'],a:3,w:'Paragraph 1: “made up of around <b>40,000</b> stone columns”. 50 to 60 million is the number of years, not columns.'},
+{p:2,r:1,t:'Finding information',q:'How many sides do most of the columns have?',o:['Four','Five','Six','Seven','Eight'],a:2,w:'“Most of the columns have <b>six sides</b>, although some have four, five, seven or even eight.” The word <i>most</i> is the key.'},
+{p:2,r:2,t:'Writer’s language',q:'In paragraph 2, what does the writer compare the cooling lava to?',o:['A honeycomb','Mud cracking as a puddle dries','A stepping stone','Water boiling in a pot','Ice melting in the sun'],a:1,w:'“Just as <b>mud cracks when a puddle dries up</b> in the sun, the cooling rock split into columns.” The honeycomb comparison is in paragraph 1 and describes the shape, not the cooling.'},
+{p:2,t:'Reading between the lines',q:'Which of these is a <b>fact</b>, not part of the legend?',o:['Finn McCool built the causeway','Benandonner tore up the path','The columns are made of a rock called basalt','Finn’s wife dressed him as a baby','A giant lived in Scotland'],a:2,w:'A fact can be checked and proved. Geologists explain that the lava hardened into <b>basalt</b>. Everything about the giants comes from the legend in paragraph 3.'},
+{p:2,r:3,t:'Finding information',q:'Why did Benandonner run away?',o:['Finn chased him with a club','The causeway was falling into the sea','He thought the baby’s father must be enormous','He was frightened of Finn’s wife','He heard the sea getting rougher'],a:2,w:'He saw the size of the “baby” and fled, <b>“imagining how huge the father must be”</b>. Of course, the baby really was Finn!'},
+{p:2,r:3,t:'Word meaning',q:'In paragraph 3, “a <b>rival</b> giant”. Which word is closest in meaning to rival?',o:['Friend','Cousin','Opponent','Servant','Neighbour'],a:2,w:'A rival is someone you compete or fight against: an <b>opponent</b>. Finn wanted to fight him, so he was not a friend.'},
+{p:2,r:5,t:'Finding information',q:'Why are visitors asked to keep to the paths in some areas?',o:['Only to keep them safe','Only to protect the site','To keep them safe and to protect the site','So that they pay to get in','So that they do not frighten the seals'],a:2,w:'The last sentence gives <b>two</b> reasons: “<b>both</b> to keep themselves safe on the slippery rocks <b>and</b> to protect the site for the future”.'},
+{p:2,t:'Reading between the lines',q:'What is the main purpose of this passage?',o:['To persuade people to buy tickets','To tell a made-up adventure story','To give instructions for climbing the rocks','To inform readers about how the Causeway formed and the legend behind it','To complain about tourists'],a:3,w:'It is an <b>information</b> text. It explains the science, retells the legend and gives facts about the site today. The legend is only one part of it.'},
+{t:'Verbs',q:'Which word in this sentence is a <b>verb</b>?<br>“The tired children trudged slowly up the steep hill.”',o:['tired','children','trudged','slowly','steep'],a:2,w:'A verb is a doing or being word. <b>Trudged</b> is what the children did. <i>Tired</i> and <i>steep</i> are adjectives, <i>children</i> is a noun and <i>slowly</i> is an adverb.'},
+{t:'Verbs',q:'Choose the word that completes the sentence correctly.<br>“Yesterday, Mia ______ her bike to school.”',o:['rides','riding','ridden','rode','rided'],a:3,w:'“Yesterday” tells us it is in the past, so we need the simple past tense: <b>rode</b>. <i>Ridden</i> needs a helper (has ridden), and <i>rided</i> is not a word.'},
+{t:'Adjectives',q:'Which word in this sentence is an <b>adjective</b>?<br>“The fox crept silently through the frosty field.”',o:['fox','crept','silently','through','frosty'],a:4,w:'An adjective describes a noun. <b>Frosty</b> describes the field. <i>Silently</i> describes how the fox crept, so it is an adverb.'},
+{t:'Adverbs',q:'Choose the word that completes the sentence correctly.<br>“The librarian spoke ______ so she would not disturb the readers.”',o:['quiet','quietly','quieter','quietness','quietest'],a:1,w:'We need a word that tells us <b>how</b> she spoke, so we need an adverb. Many adverbs end in <b>-ly</b>: <b>quietly</b>.'},
+{t:'Adverbs',q:'Which word in this sentence is an <b>adverb</b>?<br>“Tom carefully carried the full jug across the busy kitchen.”',o:['Tom','carefully','carried','full','busy'],a:1,w:'<b>Carefully</b> tells us <b>how</b> Tom carried the jug, so it is an adverb. <i>Full</i> and <i>busy</i> are adjectives describing nouns.'},
+{t:'-ing and -ed',q:'Choose the correct word.<br>“Rory was ______ out of the window when he saw the seal.”',o:['stare','stared','staring','stares','stareing'],a:2,w:'After “was” we need the <b>-ing</b> form. When a word ends in <b>e</b>, drop the e before adding -ing: stare → <b>staring</b>.'},
+{t:'-ing and -ed',q:'Choose the correctly spelt word.<br>“Yesterday the frog ______ from one lily pad to the next.”',o:['hoped','hopped','hopeed','hoping','hopt'],a:1,w:'The frog jumped, so the verb is <b>hop</b>. Short vowel + one consonant: double the consonant before -ed: hop → <b>hopped</b>. <i>Hoped</i> comes from <i>hope</i>, which means wishing for something.'},
+{t:'-ing and -ed',q:'Choose the correct word.<br>“The film was so ______ that I fell asleep.”',o:['bored','bore','boring','boredly','boringed'],a:2,w:'The <b>-ing</b> word describes the thing that causes the feeling: the film was <b>boring</b>. The <b>-ed</b> word describes how a person feels: <i>I was bored</i>.'},
+{t:'Spelling',q:'Which part of this sentence has a <b>spelling</b> mistake? If there is no mistake, choose E.',s:['The children were','very exited when','the school trip','finally arrived.'],a:1,w:'<b>Exited</b> means went out of a place. The word needed is <b>excited</b>, with a c after the x.'},
+{t:'Spelling',q:'Which part of this sentence has a <b>spelling</b> mistake? If there is no mistake, choose E.',s:['We could hear the','thunder rumbling','in the distance','all through the night.'],a:4,w:'Every word is spelt correctly, so the answer is <b>E, no mistake</b>. Real papers include some lines with no mistake, so do not guess one just because it feels like there should be one.'},
+{t:'Punctuation',q:'Which part of this sentence has a <b>punctuation</b> mistake? If there is no mistake, choose E.',s:['my brother and I','went to the park','on Saturday','afternoon.'],a:0,w:'Every sentence must start with a <b>capital letter</b>: “<b>M</b>y brother and I”. Saturday already has its capital.'},
+{t:'Punctuation',q:'Which part of this sentence has a <b>punctuation</b> mistake? If there is no mistake, choose E.',s:['The dogs bowl','was empty, so','Gran filled it','with fresh water.'],a:0,w:'The bowl belongs to the dog, so it needs an <b>apostrophe</b> for possession: “The <b>dog’s</b> bowl”.'}
+]},
+{id:'B',name:'Set B',sub:'A cross-country race story, a honeybee fact file, then grammar, spelling and punctuation.',
+P:{1:{title:'The Last Stretch',kind:'Story',paras:[
+'The starting whistle shrieked, and forty pairs of trainers thundered across the wet grass of the school field. Aoife was swallowed up in the crowd at once. Elbows jostled her, mud spattered her socks, and somebody’s ponytail swished across her face. She had trained for this race for six weeks, but now that it had begun, her legs felt as though they belonged to someone else.',
+'By the time the runners reached the wood, the pack had stretched out like a long piece of elastic. Aoife found her rhythm on the narrow path, her breath puffing out in little white clouds. She passed one girl, then two boys who had set off far too fast and were now holding their sides.',
+'Then she saw Mei. Mei was the fastest runner in P7, and everyone expected her to win. But she was not running now. She was sitting at the side of the path, clutching her ankle, her face crumpled with pain.',
+'Aoife slowed down. Ahead, the path curved towards the finish, and she could hear the faint cheering of parents. If she kept going, she might even finish in the top five. Behind her, footsteps were pounding closer.',
+'She stopped. “Can you stand?” she asked, holding out her hand. Mei gritted her teeth and nodded. Together they hobbled along the last stretch of the course, Mei’s arm draped over Aoife’s shoulder, while runner after runner streamed past them.',
+'They crossed the line in thirty-first and thirty-second place. Aoife expected nobody to notice. Instead, the whole crowd broke into applause, and Mr Doherty, who never smiled during PE, was grinning from ear to ear.',
+'“There are races you win with your legs,” he said, handing them each a bottle of water, “and races you win with your heart. You two have just won the second kind.”']},
+2:{title:'The Secret Life of Honeybees',kind:'Information',paras:[
+'On a warm summer’s day, a single beehive can be home to as many as 50,000 honeybees. Each bee has a job to do, and together they work like a well-organised factory.',
+'At the centre of the colony is the queen. She is the largest bee in the hive, and her main task is to lay eggs: up to 2,000 in a single day at the busiest time of year. The male bees, called drones, have no stings and do not collect food. Almost all of the other bees are female workers.',
+'A worker bee’s job changes as she grows older. Young workers stay inside the hive, cleaning the cells, feeding the larvae and building wax honeycomb. Later, they guard the entrance against wasps and other intruders. Only in the last few weeks of their lives do they become foragers, flying out to gather nectar and pollen from flowers.',
+'When a forager discovers a good patch of flowers, she returns to the hive and performs a remarkable “waggle dance”. By waggling her body and moving in a figure-of-eight pattern, she tells the other workers which direction to fly in and roughly how far away the flowers are.',
+'Honeybees matter to people as well as to each other. As they travel from flower to flower, they carry pollen that helps plants to produce fruit and seeds. Many crops, including apples and strawberries, depend on insects such as bees. Sadly, bee numbers have fallen in many places, partly because there are fewer wild flowers than there used to be. Planting flowers such as lavender in a garden or window box is one simple way to help.']}},
+q:[
+{p:1,r:1,t:'Finding information',q:'How long had Aoife trained for the race?',o:['Six days','Two weeks','Six weeks','Six months','All year'],a:2,w:'Paragraph 1: “She had trained for this race for <b>six weeks</b>.”'},
+{p:1,r:1,t:'Writer’s language',q:'“Forty pairs of trainers <b>thundered</b> across the wet grass.” Why did the writer choose the word “thundered”?',o:['To show it was about to rain','To show the runners were loud and heavy as they set off together','To show the runners were walking slowly','To show the grass was dry','To show that Aoife was frightened of storms'],a:1,w:'Thunder is a deep, rumbling noise. Using it for forty pairs of feet makes us <b>hear</b> how loud and powerful the start of the race was.'},
+{p:1,r:1,t:'Reading between the lines',q:'“Her legs felt as though they belonged to someone else.” What does this suggest?',o:['She was wearing borrowed trainers','She had hurt both legs','She was nervous and her legs felt strange and hard to control','She was ready to run faster than ever','Someone had pushed her over'],a:2,w:'Her legs did not really belong to anyone else. The writer means that, with nerves at the start of a big race, her legs <b>did not feel like her own</b>.'},
+{p:1,r:2,t:'Reading between the lines',q:'“The pack had stretched out like a long piece of elastic.” What does this tell us about the runners?',o:['They were all running in a tight bunch','They were spread out in a long line','They were all wearing stretchy clothes','They were jumping up and down','They had stopped running'],a:1,w:'When elastic stretches, it becomes long and thin. The runners had <b>spread out in a long line</b>, with fast runners at the front and slower ones behind.'},
+{p:1,r:2,t:'Finding information',q:'Why were the two boys holding their sides?',o:['They had fallen over','They had been elbowed','They had set off far too fast and were worn out','They were laughing at Aoife','They had hurt their ankles'],a:2,w:'Paragraph 2: the boys “had <b>set off far too fast</b> and were now holding their sides”. Running too fast too early gives you a stitch.'},
+{p:1,r:3,t:'Reading between the lines',q:'Why was it surprising to find Mei sitting at the side of the path?',o:['She did not like running','She was the fastest runner and everyone expected her to win','She was in a different class','She had not trained for the race','She was supposed to be at the finish line'],a:1,w:'Mei was “the fastest runner in P7, and <b>everyone expected her to win</b>”, so you would expect her to be far ahead, not sitting down.'},
+{p:1,r:5,t:'Word meaning',q:'In paragraph 5, “they <b>hobbled</b> along the last stretch”. Which word is closest in meaning to hobbled?',o:['Sprinted','Limped','Skipped','Crawled','Marched'],a:1,w:'To hobble is to walk unsteadily because you are hurt: to <b>limp</b>. Mei had an injured ankle and needed Aoife’s shoulder.'},
+{p:1,t:'Reading between the lines',q:'Which word best describes Aoife in this story?',o:['Selfish','Boastful','Kind','Lazy','Careless'],a:2,w:'Aoife gave up her chance of a top five place to help Mei finish. That shows she is <b>kind</b> and puts others first.'},
+{p:2,r:2,t:'Finding information',q:'How many eggs can the queen lay in a single day?',o:['Up to 200','Up to 500','Up to 2,000','Up to 20,000','Up to 50,000'],a:2,w:'Paragraph 2: “up to <b>2,000</b> in a single day”. 50,000 is the number of bees in the hive, not eggs.'},
+{p:2,r:2,t:'Finding information',q:'Which of these is true about drones?',o:['They are female and lay eggs','They guard the entrance','They are male and have no stings','They do the waggle dance','They collect most of the nectar'],a:2,w:'“The male bees, called drones, <b>have no stings</b> and do not collect food.”'},
+{p:2,r:3,t:'Finding information',q:'In what order does a worker bee do her jobs?',o:['Foraging, guarding, cleaning','Guarding, cleaning, foraging','Cleaning, foraging, guarding','Cleaning and feeding, then guarding, then foraging','Foraging, cleaning, guarding'],a:3,w:'Paragraph 3: young workers <b>clean and feed</b> inside the hive; <b>later</b> they <b>guard</b>; only in the <b>last few weeks</b> do they <b>forage</b>. Time words like <i>later</i> and <i>only in the last</i> show the order.'},
+{p:2,r:4,t:'Finding information',q:'What is the waggle dance for?',o:['To scare away wasps','To tell other bees which way and how far to fly to the flowers','To choose a new queen','To keep the hive warm','To show off to the drones'],a:1,w:'Paragraph 4: the dance tells the others “<b>which direction to fly in and roughly how far away</b> the flowers are”.'},
+{p:2,r:3,t:'Word meaning',q:'In paragraph 3, “wasps and other <b>intruders</b>”. What are intruders?',o:['Workers','Unwelcome visitors','Flowers','Baby bees','Honey makers'],a:1,w:'An intruder is someone who goes where they are <b>not welcome</b>. The guards keep them out of the hive.'},
+{p:2,r:1,t:'Writer’s language',q:'The writer says the bees “work like a well-organised factory”. What does this suggest?',o:['Bees make things out of metal','Every bee has a job, and they all work together efficiently','The hive is noisy and dirty','Bees only work during the day','Bees are paid for their work'],a:1,w:'In a well-run factory, everyone has a job and the work gets done smoothly. The simile shows <b>each bee has its own job and they work together</b>.'},
+{p:2,r:5,t:'Finding information',q:'Why do honeybees matter to people?',o:['They make wax for candles','They carry pollen that helps plants make fruit and seeds','They eat wild flowers','They keep wasps away from gardens','They grow lavender'],a:1,w:'Paragraph 5: “they <b>carry pollen that helps plants to produce fruit and seeds</b>”, and crops such as apples and strawberries depend on them.'},
+{p:2,r:5,t:'Writer’s language',q:'In paragraph 5, the writer uses the word “<b>Sadly</b>”. What does this show?',o:['The writer is worried that bee numbers have fallen','The writer does not like bees','The writer thinks bees are sad','The writer is telling a sad story','The writer wants people to stop planting flowers'],a:0,w:'“Sadly” shows the writer’s <b>feeling</b> about the fact that follows. The writer is <b>concerned</b> about the fall in bee numbers, and then suggests a way to help.'},
+{t:'Verbs',q:'Which word in this sentence is a <b>verb</b>?<br>“Every morning, my grandad reads the newspaper in his armchair.”',o:['morning','grandad','reads','newspaper','armchair'],a:2,w:'<b>Reads</b> is the action Grandad does, so it is the verb. All the other options are nouns.'},
+{t:'Verbs',q:'Choose the word that completes the sentence correctly.<br>“The children in my class ______ going to the zoo tomorrow.”',o:['is','are','was','be','am'],a:1,w:'The subject is <b>the children</b>, which is plural, so we use <b>are</b>. Do not be tricked by “my class” just before the gap. “Tomorrow” means it is not <i>was</i>.'},
+{t:'Adjectives',q:'Choose the correct adjective.<br>“Of all the mountains in Northern Ireland, Slieve Donard is the ______.”',o:['high','higher','highest','more high','most highest'],a:2,w:'When we compare <b>more than two</b> things we use the <b>-est</b> form (superlative): <b>highest</b>. <i>Higher</i> compares two things. Never use “most” and “-est” together.'},
+{t:'Adverbs',q:'Which word in this sentence is an <b>adverb</b>?<br>“The owl hooted softly in the dark wood.”',o:['owl','hooted','softly','dark','wood'],a:2,w:'<b>Softly</b> tells us <b>how</b> the owl hooted, so it is an adverb. <i>Dark</i> is an adjective describing the wood.'},
+{t:'Adverbs',q:'Which is the correct adverb made from <b>happy</b>?',o:['happyly','happily','happiley','happly','happiely'],a:1,w:'When an adjective ends in <b>consonant + y</b>, change the y to <b>i</b> before adding -ly: happy → <b>happily</b>. The same happens with easy → easily.'},
+{t:'-ing and -ed',q:'Choose the correctly spelt word.<br>“We are ______ in the sea this afternoon.”',o:['swiming','swimming','swimeing','swimmming','swam'],a:1,w:'Swim has a short vowel and ends in one consonant, so <b>double the m</b> before -ing: <b>swimming</b>.'},
+{t:'-ing and -ed',q:'Choose the correctly spelt word.<br>“The baby ______ all night long.”',o:['cryed','cried','crys','cryd','criyed'],a:1,w:'Cry ends in <b>consonant + y</b>, so change the y to <b>i</b> before adding -ed: <b>cried</b>. (But a vowel + y stays: play → played.)'},
+{t:'-ing and -ed',q:'Choose the correct word.<br>“After the long walk, Dad felt very ______.”',o:['tiring','tired','tire','tiredly','tiringly'],a:1,w:'The <b>-ed</b> word describes how a person <b>feels</b>: Dad felt <b>tired</b>. The <b>-ing</b> word describes the thing that causes it: the walk was <i>tiring</i>.'},
+{t:'Spelling',q:'Which part of this sentence has a <b>spelling</b> mistake? If there is no mistake, choose E.',s:['My freind and I','built a den','at the bottom','of the garden.'],a:0,w:'<b>Friend</b> is spelt <b>i before e</b>: f-r-i-e-n-d. A good trick: you are friends to the <b>end</b>.'},
+{t:'Spelling',q:'Which part of this sentence has a <b>spelling</b> mistake? If there is no mistake, choose E.',s:['The scientist made','an amazing','discovery about','the ocean flor.'],a:3,w:'<b>Floor</b> has a double o: f-l-o-o-r. The tricky words <i>scientist</i> and <i>discovery</i> are spelt correctly.'},
+{t:'Punctuation',q:'Which part of this sentence has a <b>punctuation</b> mistake? If there is no mistake, choose E.',s:['On Friday we','drove to belfast','to visit my','aunt and uncle.'],a:1,w:'<b>Belfast</b> is the name of a place, so it is a proper noun and needs a <b>capital letter</b>.'},
+{t:'Punctuation',q:'Which part of this sentence has a <b>punctuation</b> mistake? If there is no mistake, choose E.',s:['We need eggs','flour, sugar','and butter','for the cake.'],a:0,w:'In a list, a <b>comma</b> separates each item: “We need eggs<b>,</b> flour, sugar and butter”. The comma after <i>eggs</i> is missing.'}
+]}];
+
+// options for spelling/punctuation lines are the four parts plus "No mistake", kept in order
+SETS.forEach((s,si)=>s.q.forEach((q,i)=>{if(q.s){q.o=[...q.s,'No mistake'];return}
+ const k=(i*3+si*2+1)%5;q.o=[...q.o.slice(k),...q.o.slice(0,k)];q.a=(q.a-k+5)%5}));
+const L='ABCDE',$=s=>document.querySelector(s),app=$('#app');
+const F=s=>String(s);
+let best={};try{best=JSON.parse(localStorage.getItem('wc-best')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('wc-best',JSON.stringify(best))}catch(e){}};
+let S={v:'home'};
+const SP=[[150,105],[155,205],[300,95],[445,205],[450,105]];
+function goal(i,shot){const sp=SP.map(([x,y],j)=>`<g class="tg ${shot&&shot.pick==j?'hit':''}"><circle cx="${x}" cy="${y}" r="20"/><text x="${x}" y="${y+1}">${L[j]}</text></g>`).join('');
+ let net='';for(let x=96;x<=504;x+=24)net+=`<line class="net" x1="${x}" y1="66" x2="${x}" y2="252"/>`;for(let y=72;y<=252;y+=22)net+=`<line class="net" x1="96" y1="${y}" x2="504" y2="${y}"/>`;
+ const crowd=Array.from({length:44},(_,k)=>`<circle cx="${8+k*14}" cy="${20+(k%3)*9}" r="7" fill="${['#e63946','#ffd23f','#ffffff','#1d3557'][k%4]}"/>`).join('');
+ return`<svg class="goal" viewBox="0 0 600 380" role="img" aria-label="${shot?(shot.ok?'Goal scored':'Penalty saved'):'A goal with five target spots, A to E'}">
+ <rect width="600" height="48" fill="#2b2d42"/><g class="crowd">${crowd}</g>
+ <rect y="252" width="600" height="128" class="grass"/><rect y="290" width="600" height="38" class="grass2"/>
+ <path d="M60 252h480M180 252l-40 128M420 252l40 128" stroke="#fff" stroke-width="4" opacity=".85"/>
+ ${net}<rect x="84" y="56" width="12" height="198" class="post"/><rect x="504" y="56" width="12" height="198" class="post"/><rect x="84" y="56" width="432" height="12" class="post"/>
+ ${sp}
+ <g id="keeper" class="mv"><rect x="272" y="150" width="56" height="70" rx="14" fill="#ff8c1a"/><circle cx="300" cy="132" r="18" fill="#f1c27d"/><rect x="230" y="156" width="44" height="14" rx="7" fill="#ff8c1a"/><rect x="326" y="156" width="44" height="14" rx="7" fill="#ff8c1a"/><circle cx="228" cy="163" r="10" fill="#2a9d8f"/><circle cx="372" cy="163" r="10" fill="#2a9d8f"/><rect x="278" y="218" width="16" height="36" fill="#1d3557"/><rect x="306" y="218" width="16" height="36" fill="#1d3557"/></g>
+ <ellipse cx="300" cy="352" rx="24" ry="6" fill="#000" opacity=".2"/>
+ <g id="ball" class="mv"><circle cx="300" cy="334" r="18" fill="#fff" stroke="#222" stroke-width="2.5"/><path d="M300 324l8 6-3 9h-10l-3-9z" fill="#222"/></g>
+ ${shot?`<text x="300" y="${shot.ok?236:236}" text-anchor="middle" font-family="Bungee" font-size="46" fill="${shot.ok?'#ffd23f':'#ff5d6c'}" stroke="#0b1d10" stroke-width="2" id="shout" opacity="0">${shot.ok?'GOAL!':'SAVED!'}</text>`:''}
+ </svg>`}
+function kick(pick,ok){const b=$('#ball'),k=$('#keeper'),sh=$('#shout');if(!b)return;const[x,y]=SP[pick];
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transform=`translate(${x-300}px,${y-334}px) scale(.62)`;
+  let kx=0,ky=0,r=0;if(ok){const o=SP[pick][0]<300?SP[3]:pick==2?SP[0]:SP[1];kx=o[0]-300;ky=o[1]-185;r=kx<0?-70:70}else{kx=x-300;ky=y-185;r=kx<0?-70:kx>0?70:0}
+  k.style.transform=`translate(${kx*.85}px,${ky*.6}px) rotate(${r}deg)`;if(sh)setTimeout(()=>sh.setAttribute('opacity','1'),550)}))}
+
+const N=s=>s.q.length;
+function hud(){const h=$('#hud');if(S.v=='play'||S.v=='done'){const g=S.p.filter((p,i)=>p==SETS[S.s].q[i].a).length;h.innerHTML=`Goals <b>${g}</b> · Saved <b>${S.p.length-g}</b>`}else h.innerHTML='SEAG-style English practice'}
+function passage(s,n,hl){const P=s.P[n];return`<div class="ptop"><span class="tag">Passage ${n} · ${P.kind}</span><h3>${P.title}</h3></div>${P.paras.map((t,k)=>`<p id="pp${k+1}" class="${hl==k+1?'on':''}"><span class="pn">${k+1}</span>${t}</p>`).join('')}`}
+function line(q){return q.s?`<div class="line">${q.s.map((x,j)=>`<span><i>${L[j]}</i>${x}</span>`).join('')}</div>`:''}
+function vHome(){return`<div class="hero"><div><h2>English penalty shoot-out</h2>
+ <p>Read the passage, then take your penalties. Pick A, B, C, D or E: the right answer is a goal, a wrong one gets saved. After each kick you see why the answer is right.</p>
+ <p>Each set has two reading passages (a story and an information text), then grammar, spelling and punctuation, just like the SEAG English paper.</p></div>
+ <div>${goal()}</div></div>
+ <h2 class="pick">Choose your set</h2>
+ <div class="sets">${SETS.map((s,i)=>{const tp=[...new Set(s.q.map(q=>q.t))];return`<div class="card set"><div class="sh"><span class="badge">${s.id}</span><div><h3>${s.name}</h3><p>${N(s)} questions · answers A to E</p></div></div>
+ <p>${s.sub}</p>
+ <ul>${tp.map(t=>`<li>${t}</li>`).join('')}</ul>
+ ${best[s.id]!=null?`<p class="best">Best score so far: ${best[s.id]} out of ${N(s)}</p>`:'<p>Not played yet</p>'}
+ <div class="btns"><button class="go" data-a="start" data-s="${i}">Play ${s.name}</button><button class="sec" data-a="key" data-s="${i}">Answer key</button></div></div>`}).join('')}</div>`}
+function vPlay(){const s=SETS[S.s],q=s.q[S.i],n=N(s),done=S.p.length>S.i,pick=S.p[S.i],ok=pick==q.a;
+ const dots=s.q.map((qq,i)=>`<i class="${i<S.p.length?(S.p[i]==qq.a?'g':'s'):''} ${i==S.i?'c':''}"></i>`).join('');
+ const opts=q.o.map((o,j)=>{let c='';if(done)c=j==q.a?'ok':j==pick?'no':'dim';return`<button class="op ${c}" data-a="ans" data-j="${j}" ${done?'disabled':''}><b>${L[j]}</b><span>${o}</span></button>`}).join('');
+ const fb=done?`<div class="fb ${ok?'':'no'}" role="status"><h3>${ok?'Goal!':'Saved!'}</h3>${ok?'':`<p><b>The answer is ${L[q.a]}: ${q.o[q.a]}</b></p>`}<p>${q.w}</p><div class="btns" style="margin-top:12px"><button class="go" data-a="next" id="nx">${S.i==n-1?'Final whistle':'Next penalty'}</button></div></div>`:'';
+ return`<div class="bar"><button class="ghost" data-a="home">Back to sets</button><h2>${s.name} · penalty ${S.i+1} of ${n}</h2><div class="dots" style="grid-template-columns:repeat(${n},minmax(0,1fr))" aria-hidden="true">${dots}</div></div>
+ <div class="play ${q.p?'':'np'}">${q.p?`<div class="card pass" id="pass">${passage(s,q.p,q.r)}</div>`:''}
+ <div class="card qc"><p class="qn">Question ${S.i+1} <span class="tag">${q.t}</span>${q.p?`<span class="tag t2">Passage ${q.p}${q.r?` · paragraph ${q.r}`:''}</span>`:''}</p><h2 class="q">${q.q}</h2>${line(q)}<div class="opts">${opts}</div>${fb}</div>
+ <div class="side">${goal(S.i,done?{pick,ok}:null)}<p class="hint">Tip: press A to E on the keyboard to shoot, and Enter for the next penalty.</p></div></div>`}
+function review(s,picks,onlyWrong){let seen={};return`<ol class="rev">${s.q.map((q,i)=>{const p=picks?picks[i]:null,ok=!picks||p==q.a;
+ let pre='';if(q.p&&!seen[q.p]){seen[q.p]=1;pre=`<li class="card pk"><details ${picks?'':'open'}><summary>Passage ${q.p}: ${s.P[q.p].title}</summary>${passage(s,q.p)}</details></li>`}
+ if(onlyWrong&&ok)return pre;
+ return pre+`<li class="card ${ok?'':'x'}"><p class="qn">Question ${i+1} <span class="tag">${q.t}</span></p><div style="font-weight:800">${q.q}</div>${line(q)}
+ <p class="ans">${picks&&!ok?`<span class="bad">You said ${L[p]}: ${q.o[p]}</span> · `:''}<span class="good">Answer ${L[q.a]}: ${q.o[q.a]}</span></p>
+ ${picks?'':`<p style="margin:4px 0;color:var(--mut)">${q.o.map((o,j)=>`${L[j]} ${o}`).join(' &nbsp; ')}</p>`}
+ <p style="margin:4px 0">${q.w}</p></li>`}).join('')}</ol>`}
+function vDone(){const s=SETS[S.s],n=N(s),g=S.p.filter((p,i)=>p==s.q[i].a).length,mins=Math.max(1,Math.round((S.t1-S.t0)/60000)),pc=g/n;
+ const msg=pc>=.9?'World class!':pc>=.75?'Premier League form':pc>=.55?'Solid performance':pc>=.35?'Good effort, keep training':'Back to the training ground';
+ const tp={};s.q.forEach((q,i)=>{const k=q.t;tp[k]=tp[k]||[0,0];tp[k][1]++;if(S.p[i]==q.a)tp[k][0]++});
+ return`<div class="done"><div class="card"><p class="qn">${s.name} · full time</p><div class="big">${g} – ${n-g}</div><h2 style="margin:10px 0 6px">${msg}</h2>
+ <p>You scored <b>${g} goal${g==1?"":"s"} out of ${n}</b> (${Math.round(pc*100)}%) in about ${mins} minute${mins==1?'':'s'}.${best[s.id]!=null?` Best for this set: <b>${best[s.id]}/${n}</b>.`:''}</p>
+ <div class="btns"><button class="go" data-a="start" data-s="${S.s}">Play again</button><button class="sec" data-a="start" data-s="${1-S.s}">Try ${SETS[1-S.s].name}</button><button class="sec" data-a="home">Back to sets</button></div></div>
+ <div class="card"><h3 style="font-size:20px">By topic</h3><div class="rows">${Object.entries(tp).map(([k,[a,m]])=>`<div class="row"><span>${k}</span><span class="trk"><span style="width:${a/m*100}%"></span></span><em>${a}/${m}</em></div>`).join('')}</div></div></div>
+ <h2 class="ttl">Match review</h2><label class="tg2"><input type="checkbox" id="ow" ${S.ow?'checked':''}> Show only the ones that were saved</label>${review(s,S.p,S.ow)}`}
+function vKey(){const s=SETS[S.s];return`<div class="bar"><button class="ghost" data-a="home">Back to sets</button><h2>${s.name} answer key</h2></div>
+ <p class="hint">Answers: ${s.q.map((q,i)=>`${i+1} ${L[q.a]}`).join(' · ')}</p>${review(s,null)}`}
+function render(){app.innerHTML={home:vHome,play:vPlay,done:vDone,key:vKey}[S.v]();hud();
+ const ps=$('#pass'),on=ps&&ps.querySelector('p.on');if(ps)ps.scrollTop=on?on.offsetTop-ps.offsetTop-70:0;
+ if(S.v=='play'&&S.p.length>S.i&&!S.anim){S.anim=1;kick(S.p[S.i],S.p[S.i]==SETS[S.s].q[S.i].a);const n=$('#nx');n&&n.focus({preventScroll:true})}}
+function act(a,d){if(a=='home'){S={v:'home'};render();scrollTo(0,0)}
+ else if(a=='key'){S={v:'key',s:+d.s};render();scrollTo(0,0)}
+ else if(a=='start'){S={v:'play',s:+d.s,i:0,p:[],t0:Date.now()};render();scrollTo(0,0)}
+ else if(a=='ans'&&S.v=='play'&&S.p.length==S.i){S.p.push(+d.j);S.anim=0;render()}
+ else if(a=='next'&&S.v=='play'){const s=SETS[S.s];if(S.i==N(s)-1){S.t1=Date.now();const g=S.p.filter((p,i)=>p==s.q[i].a).length;if(best[s.id]==null||g>best[s.id])best[s.id]=g;save();S.v='done';render();scrollTo(0,0)}else{const was=s.q[S.i].p;S.i++;S.anim=0;render();if(innerWidth<820||was!=s.q[S.i].p)scrollTo(0,0)}}}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,b.dataset)});
+app.addEventListener('change',e=>{if(e.target.id=='ow'){S.ow=e.target.checked;render()}});
+addEventListener('keydown',e=>{if(S.v!='play'||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toUpperCase(),j=L.indexOf(k);
+ if(j>=0&&k.length==1&&S.p.length==S.i){act('ans',{j})}else if(e.key=='Enter'&&S.p.length>S.i&&document.activeElement?.id!='nx'){e.preventDefault();act('next',{})}});
+render();
+
+}
+</script>
+<script src="../../assets/results.js" defer></script>
+</body>
+</html>
