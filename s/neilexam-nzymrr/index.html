@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraction Football</title>
+<meta name="claude:search" content="Fraction Football is a penalty shoot-out maths quiz for upper primary pupils. Each A to E multiple-choice question is a penalty: a right answer scores a goal, a wrong one is saved by the keeper. Two fixed sets of 26 transfer-test-style questions cover place value, fractions, decimals, long multiplication, long division, prime factors, HCF and LCM, with worked answers, a topic breakdown and an answer key.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g1:light-dark(#2f9e44,#13512a);--g2:light-dark(#278a3a,#0f4322);--g3:light-dark(#145c27,#082a14);
+--card:light-dark(#ffffff,#10291a);--ink:light-dark(#122318,#e7f5ec);--mut:light-dark(#4e6656,#9dbca8);--line:light-dark(#d6e6da,#24503a);
+--gold:#ffd23f;--goldD:#c99a00;--red:light-dark(#d62839,#ff7b86);--redb:light-dark(#fde7e9,#4a1a20);--ok:light-dark(#157a3c,#5fe08f);--okb:light-dark(#e2f6e8,#123c24);--hl:light-dark(#fff4c7,#4a3d10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--g3);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fd{font-family:Bungee,Nunito,sans-serif;font-weight:400;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pitch{min-height:100vh;background:repeating-linear-gradient(90deg,var(--g1) 0 90px,var(--g2) 90px 180px);position:relative}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(16px,4vw) 60px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:20px 0 10px;color:#fff}
+header svg{width:54px;flex:none}
+header h1{font-size:clamp(28px,4.4vw,44px);flex:1 1 260px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.chip{background:rgba(0,0,0,.28);border-radius:99px;padding:6px 14px;color:#fff;font-weight:800;white-space:nowrap}
+.chip b{color:var(--gold)}
+.card{background:var(--card);border-radius:20px;padding:clamp(18px,3vw,28px);box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.hero{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;margin-top:6px;color:#fff}
+.hero h2{font-size:clamp(30px,4vw,44px)}
+.hero p{font-size:19px;max-width:52ch;margin:10px 0 0;color:#eafbe9}
+.pick{color:#fff;font-size:clamp(24px,3vw,32px);margin:26px 0 12px;text-align:center}
+.sets{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.set{display:flex;flex-direction:column;gap:12px;color:var(--ink);border-top:10px solid var(--gold)}
+.set+.set{border-top-color:#ff5d6c}
+.sh{display:flex;gap:16px;align-items:center}
+.badge{flex:none;width:78px;height:78px;border-radius:50%;background:var(--g3);color:var(--gold);display:grid;place-items:center;font-family:Bungee;font-size:34px}
+.set h3{font-size:26px;color:var(--ink)}
+.set p{margin:0;color:var(--mut)}
+.set ul{margin:0;padding-left:20px;color:var(--ink);columns:2;column-gap:20px;font-size:15px}
+.best{font-weight:800;color:var(--ok)}
+.set .go{font-size:20px;min-height:56px;flex:1 1 200px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.go{background:var(--gold);color:#1d1600;border:0;border-radius:14px;padding:10px 22px;min-height:48px;font-family:Bungee;font-size:17px;box-shadow:0 4px 0 var(--goldD)}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 var(--goldD)}
+.sec{background:transparent;border:2px solid var(--line);border-radius:14px;padding:8px 18px;min-height:48px;font-weight:800}
+.ghost{background:rgba(0,0,0,.25);color:#fff;border:0;border-radius:12px;padding:8px 16px;min-height:44px;font-weight:800}
+.goal{display:block;width:100%;height:auto;border-radius:20px;background:light-dark(#9fd3ff,#0c1b33);box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.goal .net{stroke:light-dark(#ffffff,#c9d8e8);stroke-width:1.4;opacity:.7}
+.goal .post{fill:#fff;stroke:#c8c8c8;stroke-width:2}
+.goal .grass{fill:var(--g1)}.goal .grass2{fill:var(--g2)}
+.goal .crowd circle{opacity:.9}
+.goal .tg circle{fill:rgba(255,255,255,.75);stroke:#fff;stroke-width:3}
+.goal .tg text{font:22px Bungee,sans-serif;fill:#0d3b1c;text-anchor:middle;dominant-baseline:central}
+.goal .tg.hit circle{fill:var(--gold)}
+.mv{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#fff;margin:6px 0 12px}
+.bar h2{font-size:20px;flex:1 1 160px}
+.dots{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:4px;flex:1 1 100%}
+.dots i{height:12px;border-radius:6px;background:rgba(255,255,255,.28)}
+.dots i.g{background:var(--gold)}.dots i.s{background:#ff5d6c}.dots i.c{outline:2px solid #fff;outline-offset:1px}
+.play{display:grid;gap:18px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+.qn{margin:0 0 6px;color:var(--mut);font-weight:800;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tag{background:var(--hl);color:var(--ink);border-radius:99px;padding:2px 10px;font-size:14px}
+.q{font-family:Nunito;font-weight:800;font-size:clamp(21px,2.4vw,26px);line-height:1.35;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.op{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:54px;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px;font-size:20px;font-weight:800}
+.op:hover:not(:disabled){border-color:var(--g1)}
+.op b{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--g3);color:#fff;font-family:Bungee;font-weight:400;font-size:16px}
+.op.ok{border-color:var(--ok);background:var(--okb)}.op.ok b{background:var(--ok)}
+.op.no{border-color:var(--red);background:var(--redb)}.op.no b{background:var(--red)}
+.op.dim{opacity:.55}
+.op:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:14px;padding:16px 18px;background:var(--okb)}
+.fb.no{background:var(--redb)}
+.fb h3{font-size:26px;color:var(--ok);margin-bottom:6px}.fb.no h3{color:var(--red)}
+.fb p{margin:6px 0}
+pre{font:16px/1.35 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;overflow-x:auto;margin:8px 0;width:max-content;max-width:100%}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-size:.92em;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.side .goal{margin-bottom:14px}
+.hint{color:#eafbe9;font-size:15px;margin:0}
+.done{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.big{font-family:Bungee;font-size:clamp(54px,9vw,92px);line-height:1;color:var(--g2)}
+:root[data-theme=dark] .big{color:var(--gold)}
+.rows{display:grid;gap:10px;margin:10px 0 0}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-weight:800;font-size:15px}
+.trk{height:16px;border-radius:8px;background:var(--line);overflow:hidden}
+.trk span{display:block;height:100%;background:var(--g1)}
+.row em{font-style:normal;text-align:right;color:var(--mut)}
+.rev{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.rev li{border-left:6px solid var(--ok)}
+.rev li.x{border-left-color:var(--red)}
+.rev .ans{font-weight:800;margin:6px 0}
+.rev .ans .bad{color:var(--red)}.rev .ans .good{color:var(--ok)}
+.ttl{color:#fff;margin:22px 0 4px;font-size:24px}
+label.tg2{display:inline-flex;gap:8px;align-items:center;color:#fff;font-weight:800;min-height:44px}
+label.tg2 input{width:20px;height:20px}
+@media(max-width:820px){.hero,.sets,.play,.done{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:7.5em minmax(0,1fr) 2.6em}}
+@media(prefers-reduced-motion:reduce){.mv{transition:none}}
+</style>
+</head>
+<body>
+<div class="pitch"><div class="wrap">
+<header>
+<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#222" stroke-width="4"/><path d="M50 30l16 12-6 19H40l-6-19z" fill="#222"/><path d="M50 30V8M66 42l20-7M60 61l12 18M40 61L28 79M34 42l-20-7" stroke="#222" stroke-width="4"/></svg>
+<h1>Fraction Football</h1>
+<span class="chip" id="hud"></span>
+</header>
+<main id="app"><p class="hint">Loading the match…</p></main>
+</div></div>
+<script>
+{
+const SETS=[
+{id:'A',name:'Set A',sub:'26 penalties. Place value, fractions, decimals, long multiplication and division, primes, HCF and LCM.',q:[
+{t:'Place value',q:'What is the value of the 8 in 3,482,615?',o:['8','800','8,000','80,000','800,000'],a:3,w:'Read the places from the right: 5 ones, 1 ten, 6 hundreds, 2 thousands, <b>8 ten thousands</b>. So the 8 is worth 80,000.'},
+{t:'Place value',q:'What is the value of the 8 in 47.385?',o:['8','0.8','0.08','0.008','80'],a:2,w:'After the decimal point the places are tenths, hundredths, thousandths. 3 is tenths, <b>8 is hundredths</b>, 5 is thousandths. 8 hundredths = 0.08.'},
+{t:'Place value',q:'Which number is 40,000 + 600 + 7 + 0.3?',o:['46,007.3','40,607.3','40,670.3','4,607.3','40,067.3'],a:1,w:'4 ten thousands, 0 thousands, 6 hundreds, 0 tens, 7 ones and 3 tenths. Put a 0 in each empty place: <b>40,607.3</b>.'},
+{t:'Multiplication',q:'Work out 324 × 6',o:['1,824','1,844','1,904','1,944','2,044'],a:3,w:'Split 324 into 300 + 20 + 4. 300 × 6 = 1800, 20 × 6 = 120, 4 × 6 = 24. Add: 1800 + 120 + 24 = <b>1944</b>.',c:'    324\n ×    6\n ──────\n   1944'},
+{t:'Multiplication',q:'Work out 213 × 14',o:['2,130','2,882','2,982','2,992','3,082'],a:2,w:'Long multiplication: multiply by the 4, then by the 10 (put a 0 down first), then add the two rows.',c:'    213\n ×   14\n ──────\n    852   ← 213 × 4\n   2130   ← 213 × 10\n ──────\n   2982'},
+{t:'Multiplication',q:'A football club sells 168 match tickets at £15 each. How much money does it take?',o:['£840','£1,680','£2,420','£2,520','£2,620'],a:3,w:'168 × 15 = 168 × 10 + 168 × 5 = 1680 + 840 = <b>£2,520</b>.',c:'    168\n ×   15\n ──────\n    840   ← 168 × 5\n   1680   ← 168 × 10\n ──────\n   2520'},
+{t:'Long division',q:'Work out 864 ÷ 6',o:['124','134','144','154','1,404'],a:2,w:'6 into 8 goes 1, remainder 2. Bring down the 6: 6 into 26 goes 4 (24), remainder 2. Bring down the 4: 6 into 24 goes 4. Answer <b>144</b>. Check: 144 × 6 = 864.',c:'     1 4 4\n   ┌──────\n 6 │ 8 6 4\n     6\n     ─\n     2 6\n     2 4\n     ───\n       2 4\n       2 4\n       ───\n         0'},
+{t:'Long division',q:'What is 1000 ÷ 7? Give the remainder.',o:['140 r 6','141 r 13','142 r 4','142 r 6','143 r 1'],a:3,w:'7 into 10 goes 1 r 3. Bring down 0: 7 into 30 goes 4 r 2. Bring down 0: 7 into 20 goes 2 r 6. So <b>142 r 6</b>. Check: 142 × 7 = 994, and 994 + 6 = 1000. (141 r 13 is wrong because a remainder must be smaller than 7.)'},
+{t:'Long division',q:'756 fans travel to an away match. Each coach holds 52 people. How many coaches are needed so everyone gets a seat?',o:['13','14','14 r 28','15','16'],a:3,w:'756 ÷ 52: 52 × 14 = 728, and 756 − 728 = 28 fans still need a seat. 14 coaches is not enough, so you need <b>15</b>. Always round up when everyone must fit.',c:'      1 4  r 28\n    ┌──────\n 52 │ 7 5 6\n      5 2\n      ───\n      2 3 6\n      2 0 8   ← 52 × 4\n      ─────\n        2 8'},
+{t:'Fractions',q:'Write {18/24} in its simplest form.',o:['{9/12}','{3/4}','{6/8}','{2/3}','{4/5}'],a:1,w:'The HCF of 18 and 24 is 6. Divide top and bottom by 6: 18 ÷ 6 = 3, 24 ÷ 6 = 4, so <b>{3/4}</b>. ({9/12} and {6/8} are equal but not simplest.)'},
+{t:'Fractions',q:'Work out {1/4} + {2/3}',o:['{3/7}','{3/12}','{10/12}','{11/12}','1{1/12}'],a:3,w:'Use a common denominator of 12. {1/4} = {3/12} and {2/3} = {8/12}. {3/12} + {8/12} = <b>{11/12}</b>. Never add the bottom numbers.'},
+{t:'Fractions',q:'Work out 3{1/2} − 1{3/4}',o:['1{1/4}','1{1/2}','1{3/4}','2{1/4}','2{3/4}'],a:2,w:'Change to quarters: 3{1/2} = 3{2/4}. You cannot take {3/4} from {2/4}, so exchange 1 whole: 2{6/4} − 1{3/4} = <b>1{3/4}</b>. Or use improper fractions: {14/4} − {7/4} = {7/4} = 1{3/4}.'},
+{t:'Fractions',q:'Work out {2/3} × {3/5}. Give your answer in its simplest form.',o:['{5/8}','{2/5}','{6/8}','{1/3}','{9/10}'],a:1,w:'Multiply the tops and multiply the bottoms: {2/3} × {3/5} = {6/15}. Simplify by dividing by 3: <b>{2/5}</b>.'},
+{t:'Fractions',q:'Work out {3/4} ÷ {1/8}',o:['{3/32}','{3/8}','2{1/2}','4','6'],a:4,w:'Ask: how many eighths fit into {3/4}? {3/4} = {6/8}, so <b>6</b>. Or keep, change, flip: {3/4} × {8/1} = {24/4} = 6.'},
+{t:'Fractions',q:'A squad has 24 players. {3/8} of them are defenders. How many players are <b>not</b> defenders?',o:['9','12','15','16','21'],a:2,w:'{1/8} of 24 = 24 ÷ 8 = 3, so {3/8} = 9 defenders. Not defenders: 24 − 9 = <b>15</b>. (Or {5/8} of 24 = 5 × 3 = 15.)'},
+{t:'Decimals',q:'Which of these is the largest?',o:['0.7','0.68','0.709','0.07','0.69'],a:2,w:'Give them all 3 decimal places: 0.700, 0.680, <b>0.709</b>, 0.070, 0.690. The biggest is 0.709.'},
+{t:'Decimals',q:'Work out 4.6 + 2.75',o:['6.35','6.81','7.21','7.31','7.35'],a:4,w:'Line up the decimal points and fill the gap with a 0.',c:'   4.60\n + 2.75\n ──────\n   7.35'},
+{t:'Decimals',q:'Work out 452 ÷ 1000',o:['452,000','45.2','4.52','0.452','0.0452'],a:3,w:'Dividing by 1000 moves every digit 3 places to the right (smaller). 452 → 45.2 → 4.52 → <b>0.452</b>.'},
+{t:'Decimals',q:'At the club shop Neil buys a scarf for £7.85 and a hat for £4.60. He pays with a £20 note. How much change does he get?',o:['£7.45','£7.55','£8.45','£8.55','£12.45'],a:1,w:'Total: £7.85 + £4.60 = £12.45. Change: £20.00 − £12.45 = <b>£7.55</b>. Count on: £12.45 → £13 (55p) → £20 (£7) = £7.55.'},
+{t:'Fractions and decimals',q:'Which of these is the largest?',o:['0.62','{5/8}','{3/5}','0.64','{13/20}'],a:4,w:'Change the fractions to decimals: {5/8} = 0.625, {3/5} = 0.6, {13/20} = 0.65. Compare 0.62, 0.625, 0.6, 0.64, 0.65. Largest: <b>{13/20}</b>.'},
+{t:'Prime factors',q:'Which shows 60 as a product of prime factors?',o:['2 × 3 × 10','2 × 2 × 15','2 × 2 × 3 × 5','2 × 3 × 5','4 × 3 × 5'],a:2,w:'Every number must be prime. 60 = 2 × 30 = 2 × 2 × 15 = <b>2 × 2 × 3 × 5</b>. 10, 15 and 4 are not prime, and 2 × 3 × 5 is only 30.',c:'   60\n  /  \\\n 2   30\n    /  \\\n   2   15\n      /  \\\n     3    5'},
+{t:'Prime factors',q:'Which of these is a prime number?',o:['51','57','59','63','91'],a:2,w:'51 = 3 × 17, 57 = 3 × 19, 63 = 7 × 9, 91 = 7 × 13. Only <b>59</b> has exactly two factors, 1 and itself.'},
+{t:'HCF and LCM',q:'What is the highest common factor (HCF) of 36 and 48?',o:['4','6','12','24','144'],a:2,w:'Factors of 36: 1, 2, 3, 4, 6, 9, <b>12</b>, 18, 36. Factors of 48: 1, 2, 3, 4, 6, 8, <b>12</b>, 16, 24, 48. The highest one in both lists is <b>12</b>.'},
+{t:'HCF and LCM',q:'Two players start running laps together. Ali finishes a lap every 6 minutes, Ben every 8 minutes. After how many minutes are they next at the start line together?',o:['2','12','14','24','48'],a:3,w:'This is the lowest common multiple of 6 and 8. Multiples of 6: 6, 12, 18, <b>24</b>. Multiples of 8: 8, 16, <b>24</b>. So <b>24 minutes</b>.'},
+{t:'HCF and LCM',q:'A coach has 24 red bibs and 36 blue bibs. She makes identical bundles using all the bibs, with no bibs left over. What is the greatest number of bundles she can make?',o:['4','6','8','12','60'],a:3,w:'The number of bundles must divide both 24 and 36, and be as big as possible: that is the HCF. HCF of 24 and 36 = <b>12</b>. Each bundle has 2 red and 3 blue bibs.'},
+{t:'Word problem',q:'A stadium has 24 blocks with 125 seats in each block. At one match {2/5} of the seats are empty. How many seats are filled?',o:['1,200','1,500','1,800','2,400','3,000'],a:2,w:'Seats: 125 × 24 = 3000. Empty: {1/5} of 3000 = 600, so {2/5} = 1200. Filled: 3000 − 1200 = <b>1800</b>. (Or {3/5} of 3000 = 1800.)',c:'    125\n ×   24\n ──────\n    500   ← 125 × 4\n   2500   ← 125 × 20\n ──────\n   3000'}
+]},
+{id:'B',name:'Set B',sub:'26 new penalties on the same topics. Try it after Set A, or on a different day.',q:[
+{t:'Place value',q:'What is the value of the 9 in 5,906,213?',o:['900','9,000','90,000','900,000','9,000,000'],a:3,w:'From the right: 3 ones, 1 ten, 2 hundreds, 6 thousands, 0 ten thousands, <b>9 hundred thousands</b>. So the 9 is worth 900,000.'},
+{t:'Place value',q:'In 13.064, what is the 6 worth?',o:['6 ones','6 tenths','6 hundredths','6 thousandths','6 tens'],a:2,w:'After the decimal point: 0 tenths, <b>6 hundredths</b>, 4 thousandths. So the 6 is worth 0.06.'},
+{t:'Place value',q:'What is 10,000 more than 295,640?',o:['296,640','305,640','306,640','395,640','295,740'],a:1,w:'Add 1 to the ten thousands digit. 295,640 has 9 ten thousands; 9 + 1 = 10, so exchange into the hundred thousands: <b>305,640</b>.'},
+{t:'Multiplication',q:'Work out 437 × 8',o:['3,296','3,416','3,456','3,496','3,596'],a:3,w:'Split it: 400 × 8 = 3200, 30 × 8 = 240, 7 × 8 = 56. Add: 3200 + 240 + 56 = <b>3496</b>.'},
+{t:'Multiplication',q:'Work out 256 × 37',o:['2,560','8,472','9,372','9,462','9,472'],a:4,w:'Multiply by 7, then by 30 (put a 0 down first), then add.',c:'     256\n ×    37\n ───────\n    1792   ← 256 × 7\n    7680   ← 256 × 30\n ───────\n    9472'},
+{t:'Multiplication',q:'A season ticket costs £245. A supporters’ club buys 36 of them. What is the total cost?',o:['£2,205','£7,350','£8,720','£8,820','£8,830'],a:3,w:'245 × 36 = 245 × 6 + 245 × 30 = 1470 + 7350 = <b>£8,820</b>.',c:'     245\n ×    36\n ───────\n    1470   ← 245 × 6\n    7350   ← 245 × 30\n ───────\n    8820'},
+{t:'Long division',q:'Work out 952 ÷ 8',o:['109','118','119','129','191'],a:2,w:'8 into 9 goes 1 r 1. Bring down 5: 8 into 15 goes 1 r 7. Bring down 2: 8 into 72 goes 9. Answer <b>119</b>. Check: 119 × 8 = 952.',c:'     1 1 9\n   ┌──────\n 8 │ 9 5 2\n     8\n     ─\n     1 5\n       8\n     ───\n       7 2\n       7 2\n       ───\n         0'},
+{t:'Long division',q:'What is 2345 ÷ 9? Give the remainder.',o:['26 r 5','250 r 5','260 r 3','260 r 5','261 r 4'],a:3,w:'9 into 23 goes 2 r 5. Bring down 4: 9 into 54 goes 6 r 0. Bring down 5: 9 into 5 goes 0 r 5. So <b>260 r 5</b>. Do not forget the 0! Check: 260 × 9 = 2340, + 5 = 2345.'},
+{t:'Long division',q:'1,092 footballs are shared equally between 42 teams. How many footballs does each team get?',o:['24','26','28','36','206'],a:1,w:'42 into 109 goes 2 (84), remainder 25. Bring down 2: 252. 42 into 252 goes 6 (252). Answer <b>26</b>. Check: 42 × 26 = 1092.',c:'        2 6\n    ┌────────\n 42 │ 1 0 9 2\n        8 4     ← 42 × 2\n      ─────\n        2 5 2\n        2 5 2   ← 42 × 6\n        ─────\n            0'},
+{t:'Fractions',q:'Which fraction is <b>not</b> equal to {3/4}?',o:['{6/8}','{9/12}','{15/20}','{10/14}','{12/16}'],a:3,w:'Check each one simplifies to {3/4}: {6/8}, {9/12}, {15/20} and {12/16} all do. {10/14} simplifies to <b>{5/7}</b>, so it is the odd one out.'},
+{t:'Fractions',q:'Work out 1{2/3} + 2{3/4}',o:['3{5/7}','3{5/12}','4{1/12}','4{5/12}','4{7/12}'],a:3,w:'Add the wholes: 1 + 2 = 3. Add the fractions with denominator 12: {8/12} + {9/12} = {17/12} = 1{5/12}. Total: 3 + 1{5/12} = <b>4{5/12}</b>.'},
+{t:'Fractions',q:'Work out {5/6} − {1/4}',o:['{4/12}','{1/2}','{7/12}','{2/3}','{4/2}'],a:2,w:'Common denominator 12: {5/6} = {10/12}, {1/4} = {3/12}. {10/12} − {3/12} = <b>{7/12}</b>.'},
+{t:'Fractions',q:'Work out {3/4} × {2/9}. Give your answer in its simplest form.',o:['{5/13}','{1/6}','{6/13}','{1/3}','{2/3}'],a:1,w:'Tops × tops, bottoms × bottoms: {3/4} × {2/9} = {6/36}. Divide top and bottom by 6: <b>{1/6}</b>.'},
+{t:'Fractions',q:'Work out 1{1/2} ÷ {3/4}',o:['{1/2}','1{1/8}','2','2{1/4}','3'],a:2,w:'Make it improper: 1{1/2} = {3/2}. Keep, change, flip: {3/2} × {4/3} = {12/6} = <b>2</b>. Check: two lots of {3/4} make 1{1/2}.'},
+{t:'Fractions',q:'There are 840 fans at a match. {5/12} of them support the away team. How many support the home team?',o:['70','350','420','490','600'],a:3,w:'{1/12} of 840 = 840 ÷ 12 = 70. Away fans: 5 × 70 = 350. Home fans: 840 − 350 = <b>490</b>. (Or {7/12} × 840 = 7 × 70 = 490.)'},
+{t:'Decimals',q:'Which of these is the smallest?',o:['0.405','0.45','0.054','0.504','0.54'],a:2,w:'Give them all 3 decimal places: 0.405, 0.450, <b>0.054</b>, 0.504, 0.540. Only 0.054 has 0 tenths, so it is the smallest.'},
+{t:'Decimals',q:'Work out 8.2 − 5.67',o:['2.47','2.53','2.63','3.47','3.53'],a:1,w:'Write 8.2 as 8.20 so both have 2 decimal places, then subtract.',c:'   8.20\n − 5.67\n ──────\n   2.53'},
+{t:'Decimals',q:'Work out 3.06 × 1000',o:['306','3,006','3,060','3,600','30,600'],a:2,w:'Multiplying by 1000 moves every digit 3 places to the left (bigger). 3.06 → 30.6 → 306 → <b>3060</b>.'},
+{t:'Decimals',q:'28 children go to a match. Tickets cost £3.75 each. They pay with £120. How much change do they get?',o:['£14.50','£15','£16.25','£25','£105'],a:1,w:'Cost: £3.75 × 28. £3.75 × 4 = £15, and 28 = 4 × 7, so £15 × 7 = £105. Change: £120 − £105 = <b>£15</b>.'},
+{t:'Fractions and decimals',q:'Which list is in order from smallest to largest?',o:['0.32, {3/10}, 0.35, {1/3}, {2/5}','{3/10}, 0.32, {1/3}, 0.35, {2/5}','{3/10}, {1/3}, 0.32, 0.35, {2/5}','{2/5}, 0.35, {1/3}, 0.32, {3/10}','{3/10}, 0.32, 0.35, {1/3}, {2/5}'],a:1,w:'Change everything to decimals: {3/10} = 0.3, {1/3} = 0.333…, {2/5} = 0.4. In order: 0.3, 0.32, 0.333…, 0.35, 0.4, so <b>{3/10}, 0.32, {1/3}, 0.35, {2/5}</b>.'},
+{t:'Prime factors',q:'Which shows 84 as a product of prime factors?',o:['2 × 6 × 7','2 × 2 × 21','4 × 3 × 7','2 × 2 × 3 × 7','2 × 3 × 7'],a:3,w:'84 = 2 × 42 = 2 × 2 × 21 = <b>2 × 2 × 3 × 7</b>. 6, 21 and 4 are not prime, and 2 × 3 × 7 is only 42.',c:'   84\n  /  \\\n 2   42\n    /  \\\n   2   21\n      /  \\\n     3    7'},
+{t:'Prime factors',q:'How many prime numbers are there between 20 and 40?',o:['2','3','4','5','6'],a:2,w:'Check each odd number: 21 (3 × 7), <b>23</b>, 25 (5 × 5), 27 (3 × 9), <b>29</b>, <b>31</b>, 33 (3 × 11), 35 (5 × 7), <b>37</b>, 39 (3 × 13). That is <b>4</b> primes.'},
+{t:'HCF and LCM',q:'What is the highest common factor (HCF) of 42 and 70?',o:['2','7','14','35','210'],a:2,w:'42 = 2 × 3 × 7 and 70 = 2 × 5 × 7. The primes they share are 2 and 7, so the HCF is 2 × 7 = <b>14</b>.'},
+{t:'HCF and LCM',q:'What is the lowest common multiple (LCM) of 9 and 12?',o:['3','21','36','72','108'],a:2,w:'Multiples of 12: 12, 24, <b>36</b>. Multiples of 9: 9, 18, 27, <b>36</b>. The first one in both lists is <b>36</b>. (108 = 9 × 12 is a common multiple but not the lowest.)'},
+{t:'HCF and LCM',q:'At the stadium, the burger stand is restocked every 15 minutes and the drinks stand every 20 minutes. Both are restocked at 2:00 pm. When are they next restocked at the same time?',o:['2:35 pm','2:45 pm','3:00 pm','3:20 pm','5:00 pm'],a:2,w:'Find the LCM of 15 and 20. Multiples of 20: 20, 40, <b>60</b>. 60 is also a multiple of 15. So 60 minutes after 2:00 pm: <b>3:00 pm</b>.'},
+{t:'Word problem',q:'500 footballs are packed into boxes of 12. How many boxes can be filled completely?',o:['40','41','41 r 8','42','42 r 4'],a:1,w:'500 ÷ 12: 12 × 41 = 492, remainder 8. The question asks for <b>full</b> boxes, so the answer is <b>41</b> (the 8 left over do not fill a box).'}
+]}];
+// spread the answer letters around: rotate each question's options
+SETS.forEach((s,si)=>s.q.forEach((q,i)=>{const k=(i*3+si*2+1)%5;q.o=[...q.o.slice(k),...q.o.slice(0,k)];q.a=(q.a-k+5)%5}));
+const L='ABCDE',$=s=>document.querySelector(s),app=$('#app');
+const F=s=>String(s).replace(/\{(\d+)\/(\d+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+let best={};try{best=JSON.parse(localStorage.getItem('ff-best')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ff-best',JSON.stringify(best))}catch(e){}};
+let S={v:'home'};
+const SP=[[150,105],[155,205],[300,95],[445,205],[450,105]];
+function goal(i,shot){const sp=SP.map(([x,y],j)=>`<g class="tg ${shot&&shot.pick==j?'hit':''}"><circle cx="${x}" cy="${y}" r="20"/><text x="${x}" y="${y+1}">${L[j]}</text></g>`).join('');
+ let net='';for(let x=96;x<=504;x+=24)net+=`<line class="net" x1="${x}" y1="66" x2="${x}" y2="252"/>`;for(let y=72;y<=252;y+=22)net+=`<line class="net" x1="96" y1="${y}" x2="504" y2="${y}"/>`;
+ const crowd=Array.from({length:44},(_,k)=>`<circle cx="${8+k*14}" cy="${20+(k%3)*9}" r="7" fill="${['#e63946','#ffd23f','#ffffff','#1d3557'][k%4]}"/>`).join('');
+ return`<svg class="goal" viewBox="0 0 600 380" role="img" aria-label="${shot?(shot.ok?'Goal scored':'Penalty saved'):'A goal with five target spots, A to E'}">
+ <rect width="600" height="48" fill="#2b2d42"/><g class="crowd">${crowd}</g>
+ <rect y="252" width="600" height="128" class="grass"/><rect y="290" width="600" height="38" class="grass2"/>
+ <path d="M60 252h480M180 252l-40 128M420 252l40 128" stroke="#fff" stroke-width="4" opacity=".85"/>
+ ${net}<rect x="84" y="56" width="12" height="198" class="post"/><rect x="504" y="56" width="12" height="198" class="post"/><rect x="84" y="56" width="432" height="12" class="post"/>
+ ${sp}
+ <g id="keeper" class="mv"><rect x="272" y="150" width="56" height="70" rx="14" fill="#ff8c1a"/><circle cx="300" cy="132" r="18" fill="#f1c27d"/><rect x="230" y="156" width="44" height="14" rx="7" fill="#ff8c1a"/><rect x="326" y="156" width="44" height="14" rx="7" fill="#ff8c1a"/><circle cx="228" cy="163" r="10" fill="#2a9d8f"/><circle cx="372" cy="163" r="10" fill="#2a9d8f"/><rect x="278" y="218" width="16" height="36" fill="#1d3557"/><rect x="306" y="218" width="16" height="36" fill="#1d3557"/></g>
+ <ellipse cx="300" cy="352" rx="24" ry="6" fill="#000" opacity=".2"/>
+ <g id="ball" class="mv"><circle cx="300" cy="334" r="18" fill="#fff" stroke="#222" stroke-width="2.5"/><path d="M300 324l8 6-3 9h-10l-3-9z" fill="#222"/></g>
+ ${shot?`<text x="300" y="${shot.ok?236:236}" text-anchor="middle" font-family="Bungee" font-size="46" fill="${shot.ok?'#ffd23f':'#ff5d6c'}" stroke="#0b1d10" stroke-width="2" id="shout" opacity="0">${shot.ok?'GOAL!':'SAVED!'}</text>`:''}
+ </svg>`}
+function kick(pick,ok){const b=$('#ball'),k=$('#keeper'),sh=$('#shout');if(!b)return;const[x,y]=SP[pick];
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transform=`translate(${x-300}px,${y-334}px) scale(.62)`;
+  let kx=0,ky=0,r=0;if(ok){const o=SP[pick][0]<300?SP[3]:pick==2?SP[0]:SP[1];kx=o[0]-300;ky=o[1]-185;r=kx<0?-70:70}else{kx=x-300;ky=y-185;r=kx<0?-70:kx>0?70:0}
+  k.style.transform=`translate(${kx*.85}px,${ky*.6}px) rotate(${r}deg)`;if(sh)setTimeout(()=>sh.setAttribute('opacity','1'),550)}))}
+function hud(){const h=$('#hud');if(S.v=='play'||S.v=='done'){const g=S.p.filter((p,i)=>p==SETS[S.s].q[i].a).length;h.innerHTML=`Goals <b>${g}</b> · Saved <b>${S.p.length-g}</b>`}else h.innerHTML='SEAG-style practice'}
+function vHome(){return`<div class="hero"><div><h2>Penalty shoot-out</h2>
+ <p>Every question is a penalty. Pick A, B, C, D or E: the right answer is a goal, a wrong one gets saved by the keeper. After each kick you see the full working.</p></div>
+ <div>${goal()}</div></div>
+ <h2 class="pick">Choose your set</h2>
+ <div class="sets">${SETS.map((s,i)=>{const tp=[...new Set(s.q.map(q=>q.t))];return`<div class="card set"><div class="sh"><span class="badge">${s.id}</span><div><h3>${s.name}</h3><p>26 questions · answers A to E</p></div></div>
+ <ul>${tp.map(t=>`<li>${t}</li>`).join('')}</ul>
+ ${best[s.id]!=null?`<p class="best">Best score so far: ${best[s.id]} out of 26</p>`:'<p>Not played yet</p>'}
+ <div class="btns"><button class="go" data-a="start" data-s="${i}">Play ${s.name}</button><button class="sec" data-a="key" data-s="${i}">Answer key</button></div></div>`}).join('')}</div>`}
+function vPlay(){const s=SETS[S.s],q=s.q[S.i],done=S.p.length>S.i,pick=S.p[S.i],ok=pick==q.a;
+ const dots=s.q.map((qq,i)=>`<i class="${i<S.p.length?(S.p[i]==qq.a?'g':'s'):''} ${i==S.i?'c':''}"></i>`).join('');
+ const opts=q.o.map((o,j)=>{let c='';if(done)c=j==q.a?'ok':j==pick?'no':'dim';return`<button class="op ${c}" data-a="ans" data-j="${j}" ${done?'disabled':''}><b>${L[j]}</b><span>${F(o)}</span></button>`}).join('');
+ const fb=done?`<div class="fb ${ok?'':'no'}" role="status"><h3>${ok?'Goal!':'Saved!'}</h3>${ok?'':`<p><b>The answer is ${L[q.a]}: ${F(q.o[q.a])}</b></p>`}<p>${F(q.w)}</p>${q.c?`<pre>${esc(q.c)}</pre>`:''}<div class="btns" style="margin-top:12px"><button class="go" data-a="next" id="nx">${S.i==25?'Final whistle':'Next penalty'}</button></div></div>`:'';
+ return`<div class="bar"><button class="ghost" data-a="home">Back to sets</button><h2>${s.name} · penalty ${S.i+1} of 26</h2><div class="dots" aria-hidden="true">${dots}</div></div>
+ <div class="play"><div class="card"><p class="qn">Question ${S.i+1} <span class="tag">${q.t}</span></p><h2 class="q">${F(q.q)}</h2><div class="opts">${opts}</div>${fb}</div>
+ <div class="side">${goal(S.i,done?{pick,ok}:null)}<p class="hint">Tip: press A to E on the keyboard to shoot, and Enter for the next penalty.</p></div></div>`}
+function review(s,picks,onlyWrong){return`<ol class="rev">${s.q.map((q,i)=>{const p=picks?picks[i]:null,ok=!picks||p==q.a;if(onlyWrong&&ok)return'';
+ return`<li class="card ${ok?'':'x'}"><p class="qn">Question ${i+1} <span class="tag">${q.t}</span></p><div style="font-weight:800">${F(q.q)}</div>
+ <p class="ans">${picks&&!ok?`<span class="bad">You said ${L[p]}: ${F(q.o[p])}</span> · `:''}<span class="good">Answer ${L[q.a]}: ${F(q.o[q.a])}</span></p>
+ ${picks?'':`<p style="margin:4px 0;color:var(--mut)">${q.o.map((o,j)=>`${L[j]} ${F(o)}`).join(' &nbsp; ')}</p>`}
+ <p style="margin:4px 0">${F(q.w)}</p>${q.c?`<pre>${esc(q.c)}</pre>`:''}</li>`}).join('')}</ol>`}
+function vDone(){const s=SETS[S.s],g=S.p.filter((p,i)=>p==s.q[i].a).length,mins=Math.max(1,Math.round((S.t1-S.t0)/60000));
+ const msg=g>=24?'World class!':g>=20?'Premier League form':g>=15?'Solid performance':g>=10?'Good effort, keep training':'Back to the training ground';
+ const tp={};s.q.forEach((q,i)=>{const k=q.t;tp[k]=tp[k]||[0,0];tp[k][1]++;if(S.p[i]==q.a)tp[k][0]++});
+ return`<div class="done"><div class="card"><p class="qn">${s.name} · full time</p><div class="big">${g} – ${26-g}</div><h2 style="margin:10px 0 6px">${msg}</h2>
+ <p>You scored <b>${g} goals out of 26</b> (${Math.round(g/26*100)}%) in about ${mins} minute${mins==1?'':'s'}.${best[s.id]!=null?` Best for this set: <b>${best[s.id]}/26</b>.`:''}</p>
+ <div class="btns"><button class="go" data-a="start" data-s="${S.s}">Play again</button><button class="sec" data-a="start" data-s="${1-S.s}">Try ${SETS[1-S.s].name}</button><button class="sec" data-a="home">Back to sets</button></div></div>
+ <div class="card"><h3 style="font-size:20px">By topic</h3><div class="rows">${Object.entries(tp).map(([k,[a,n]])=>`<div class="row"><span>${k}</span><span class="trk"><span style="width:${a/n*100}%"></span></span><em>${a}/${n}</em></div>`).join('')}</div></div></div>
+ <h2 class="ttl">Match review</h2><label class="tg2"><input type="checkbox" id="ow" ${S.ow?'checked':''}> Show only the ones that were saved</label>${review(s,S.p,S.ow)}`}
+function vKey(){const s=SETS[S.s];return`<div class="bar"><button class="ghost" data-a="home">Back to sets</button><h2>${s.name} answer key</h2></div>
+ <p class="hint">Answers: ${s.q.map((q,i)=>`${i+1} ${L[q.a]}`).join(' · ')}</p>${review(s,null)}`}
+function render(){app.innerHTML={home:vHome,play:vPlay,done:vDone,key:vKey}[S.v]();hud();
+ if(S.v=='play'&&S.p.length>S.i&&!S.anim){S.anim=1;kick(S.p[S.i],S.p[S.i]==SETS[S.s].q[S.i].a);const n=$('#nx');n&&n.focus({preventScroll:true})}}
+function act(a,d){if(a=='home'){S={v:'home'};render();scrollTo(0,0)}
+ else if(a=='key'){S={v:'key',s:+d.s};render();scrollTo(0,0)}
+ else if(a=='start'){S={v:'play',s:+d.s,i:0,p:[],t0:Date.now()};render();scrollTo(0,0)}
+ else if(a=='ans'&&S.v=='play'&&S.p.length==S.i){S.p.push(+d.j);S.anim=0;render()}
+ else if(a=='next'&&S.v=='play'){if(S.i==25){S.t1=Date.now();const g=S.p.filter((p,i)=>p==SETS[S.s].q[i].a).length,id=SETS[S.s].id;if(best[id]==null||g>best[id])best[id]=g;save();S.v='done';render();scrollTo(0,0)}else{S.i++;S.anim=0;render();if(innerWidth<820)scrollTo(0,0)}}}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,b.dataset)});
+app.addEventListener('change',e=>{if(e.target.id=='ow'){S.ow=e.target.checked;render()}});
+addEventListener('keydown',e=>{if(S.v!='play'||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toUpperCase(),j=L.indexOf(k);
+ if(j>=0&&k.length==1&&S.p.length==S.i){act('ans',{j})}else if(e.key=='Enter'&&S.p.length>S.i&&document.activeElement?.id!='nx'){e.preventDefault();act('next',{})}});
+render();
+}
+</script>
+<script src="../../assets/results.js" defer></script>
+</body>
+</html>
