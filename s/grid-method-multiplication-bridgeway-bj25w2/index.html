@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid method multiplication</title>
+<meta name="claude:search" content="A step-by-step animated walkthrough of multiplying with the grid method, also called the box or partition method. Numbers are split by place value, placed along the top and side of a grid, each box is multiplied, and the boxes are added for the answer. Viewers can play, pause, step back and forward, and type their own numbers. Includes a short teaching script and common mistakes for tutors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131c);--ink:light-dark(#14213d,#eef1f8);--mute:light-dark(#55607a,#a7b0c4);--blue:#1f43c4;--band:light-dark(#1f43c4,#18246b);--card:light-dark(#ffffff,#1a2030);--line:light-dark(#d5dbea,#323a50);--a:light-dark(#dfe7ff,#26336b);--aI:light-dark(#1f43c4,#b9c8ff);--b:light-dark(#ffe6cf,#5a3110);--bI:light-dark(#b34a00,#ffc28a);--hot:#ffd23f;--acc:#ff7a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+button,input{font:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fff;padding:28px 0 36px}
+.top h1{font-size:clamp(30px,5vw,48px);font-weight:800}
+.top p{margin:8px 0 22px;max-width:60ch;color:#dbe3ff}
+.stage{background:var(--card);color:var(--ink);border-radius:18px;padding:20px;display:grid;gap:16px;box-shadow:0 10px 30px #0003}
+.q{font-size:clamp(34px,7vw,56px);font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.parts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;min-height:44px}
+.pl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:600;font-size:18px;opacity:0;transform:translateY(8px);transition:.45s}
+.pl.on{opacity:1;transform:none}
+.chip{padding:4px 12px;border-radius:999px;font-variant-numeric:tabular-nums}
+.ca{background:var(--a);color:var(--aI)}.cb{background:var(--b);color:var(--bI)}
+.board{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:640px){.board{grid-template-columns:minmax(0,1fr)}}
+table.g{border-collapse:separate;border-spacing:6px;margin:0 auto;opacity:0;transform:scale(.96);transition:.45s}
+table.g.on{opacity:1;transform:none}
+.g th,.g td{min-width:64px;height:58px;padding:4px 8px;border-radius:10px;text-align:center;font-size:clamp(17px,3.4vw,24px);font-variant-numeric:tabular-nums;transition:.35s}
+.g .x{background:var(--ink);color:var(--bg)}
+.g th.ta{background:var(--a);color:var(--aI)}.g th.tb{background:var(--b);color:var(--bI)}
+.g th.hi{box-shadow:0 0 0 3px var(--acc)}
+.g td{border:2px dashed var(--line);color:transparent;font-weight:600}
+.g td.on{border:2px solid var(--line);color:var(--ink)}
+.g td.now{background:var(--hot);border-color:var(--hot);color:#14213d;transform:scale(1.06)}
+.sum{opacity:0;transition:.45s;justify-self:center;font-variant-numeric:tabular-nums;font-size:clamp(19px,3.6vw,24px);text-align:right;min-width:150px}
+.sum.on{opacity:1}
+.sum h3{font-size:15px;color:var(--mute);text-align:left;font-weight:600;margin-bottom:6px}
+.sum div{padding:2px 6px}
+.sum .tot{border-top:3px solid var(--ink);margin-top:6px;padding-top:6px;font-weight:800;opacity:0;transition:.45s}
+.sum .tot.on{opacity:1;background:var(--hot);color:#14213d;border-radius:8px}
+.cap{margin:0;min-height:76px;background:light-dark(#f1f4fc,#121827);border-left:5px solid var(--acc);border-radius:10px;padding:12px 16px;font-size:17px}
+.cap b{color:var(--acc)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button,.mine button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
+.ctl #play{background:var(--blue);border-color:var(--blue);color:#fff;min-width:110px}
+.ctl button:disabled{opacity:.4;cursor:default}
+.meter{flex:1 1 140px;display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.mine{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.mine label{font-size:14px;color:var(--mute);width:100%}
+.mine input{width:88px;min-height:44px;font-size:18px;padding:0 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-align:center}
+.mine .pre{border-style:dashed}
+.err{color:#d33;font-size:14px;width:100%;margin:0;min-height:1em}
+</style>
+<section class="top">
+ <div class="wrap">
+  <h1>Multiplying with the grid method</h1>
+  <p>Split both numbers by place value, multiply each pair in a grid, then add the boxes. Press play, or step through it at your own pace.</p>
+  <div class="stage">
+   <div class="q" id="q"></div>
+   <div class="parts"><div class="pl" id="pa"></div><div class="pl" id="pb"></div></div>
+   <div class="board">
+    <table class="g" id="grid"></table>
+    <div class="sum" id="sum"></div>
+   </div>
+   <p class="cap" id="cap" aria-live="polite"></p>
+   <div class="ctl">
+    <button id="back" aria-label="Previous step">◀ Back</button>
+    <button id="play">▶ Play</button>
+    <button id="next" aria-label="Next step">Next ▶</button>
+    <button id="restart">↺ Restart</button>
+    <div class="meter"><span id="cnt"></span><div class="bar"><i id="fill"></i></div></div>
+   </div>
+   <form class="mine" id="f">
+    <label for="ia">Try your own numbers (up to 999 × 99)</label>
+    <input id="ia" type="number" inputmode="numeric" min="1" max="999" value="34" aria-label="First number">
+    <span>×</span>
+    <input id="ib" type="number" inputmode="numeric" min="1" max="99" value="27" aria-label="Second number">
+    <button type="submit">Show it</button>
+    <button type="button" class="pre" data-a="23" data-b="4">23 × 4</button>
+    <button type="button" class="pre" data-a="34" data-b="27">34 × 27</button>
+    <button type="button" class="pre" data-a="146" data-b="35">146 × 35</button>
+    <p class="err" id="err"></p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<style>
+.notes{padding:40px 0 56px}
+.notes h2{font-size:clamp(26px,4vw,36px);margin-bottom:18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.notes h3{font-size:19px;margin-bottom:10px;color:var(--blue)}
+:root[data-theme=dark] .notes h3{color:#9fb3ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .notes h3{color:#9fb3ff}}
+.notes ol,.notes ul{margin:0;padding-left:22px}
+.notes li{margin-bottom:8px;max-width:62ch}
+.notes li b{color:var(--acc)}
+</style>
+<section class="notes">
+ <div class="wrap">
+  <h2>Notes for teachers</h2>
+  <div class="cols">
+   <div>
+    <h3>What to say, step by step</h3>
+    <ol>
+     <li><b>Partition.</b> “What is 34 made of? 3 tens and 4 ones, so 30 and 4.”</li>
+     <li><b>Draw the grid.</b> One number across the top, the other down the side. One box for every pair.</li>
+     <li><b>Multiply each box.</b> Use known facts: 30 × 20 is 3 × 2 = 6, made 100 times bigger, so 600.</li>
+     <li><b>Add the boxes.</b> Write them in a column, lined up by place value, and add.</li>
+     <li><b>Check.</b> Estimate first: 34 × 27 is about 30 × 30 = 900, so 918 makes sense.</li>
+    </ol>
+   </div>
+   <div>
+    <h3>Common slips to watch for</h3>
+    <ul>
+     <li>Writing 3 instead of 30 when partitioning, so the tens lose their value.</li>
+     <li>Dropping a zero: 30 × 20 written as 60 instead of 600.</li>
+     <li>Forgetting a box, often the ones × ones box in the corner.</li>
+     <li>Adding the boxes out of line, with tens under hundreds.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Tips for the session</h3>
+    <ul>
+     <li>Start with 2-digit × 1-digit (23 × 4) before moving to 2-digit × 2-digit.</li>
+     <li>Let students build the grid with place-value counters or base-ten blocks first.</li>
+     <li>Ask students to say each box out loud before writing it.</li>
+     <li>Once secure, show how the grid links to the short and long written methods.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let A=34,B=27,steps=[],i=0,timer=null;
+const parts=n=>{const s=String(n),L=s.length;return [...s].map((d,k)=>+d*10**(L-1-k)).filter(v=>v>0)};
+const zeros=n=>{let z=0;while(n>0&&n%10===0){n/=10;z++}return z};
+const chips=(n,p,c)=>`<span>${n} =</span>`+p.map(v=>`<span class="chip ${c}">${v}</span>`).join('<span>+</span>');
+let pa,pb;
+function build(){
+ pa=parts(A);pb=parts(B);steps=[];
+ steps.push({k:'q',c:`We want to work out <b>${A} × ${B}</b>. The grid method breaks it into small multiplications we already know.`});
+ steps.push({k:'pa',c:pa.length>1?`Partition <b>${A}</b> by place value: ${pa.join(' + ')}.`:`<b>${A}</b> is a single digit, so it stays as it is.`});
+ steps.push({k:'pb',c:pb.length>1?`Partition <b>${B}</b> by place value: ${pb.join(' + ')}.`:`<b>${B}</b> is a single digit, so it stays as it is.`});
+ steps.push({k:'grid',c:`Draw a grid. The parts of ${A} go across the top, the parts of ${B} go down the side. We need one box for every pair.`});
+ pb.forEach((r,ri)=>pa.forEach((c,ci)=>{
+  const z=zeros(c)+zeros(r),core=(c/10**zeros(c))*(r/10**zeros(r)),p=c*r;
+  const tip=z?` Think ${c/10**zeros(c)} × ${r/10**zeros(r)} = ${core}, then make it ${z===1?'10':z===2?'100':'1000'} times bigger.`:'';
+  steps.push({k:'cell',ri,ci,c:`<b>${c} × ${r} = ${p}</b>.${tip}`});
+ }));
+ steps.push({k:'sum',c:`Now add up every box. Line the numbers up by place value.`});
+ steps.push({k:'ans',c:`So <b>${A} × ${B} = ${A*B}</b>. Check with an estimate: does it look about right?`});
+ $('q').textContent=`${A} × ${B}`;
+ $('pa').innerHTML=chips(A,pa,'ca');$('pb').innerHTML=chips(B,pb,'cb');
+ $('grid').innerHTML=`<tr><th class="x">×</th>${pa.map((v,ci)=>`<th class="ta" id="h${ci}">${v}</th>`).join('')}</tr>`+
+  pb.map((r,ri)=>`<tr><th class="tb" id="v${ri}">${r}</th>${pa.map((c,ci)=>`<td id="c${ri}_${ci}">${c*r}</td>`).join('')}</tr>`).join('');
+ const prods=pb.flatMap(r=>pa.map(c=>c*r));
+ $('sum').innerHTML=`<h3>Add the boxes</h3>${prods.map(p=>`<div>${p}</div>`).join('')}<div class="tot" id="tot">${A*B}</div>`;
+ i=0;render();
+}
+function render(){
+ const s=steps[i],cellIdx=steps.findIndex(x=>x.k==='cell');
+ $('pa').classList.toggle('on',i>=1);$('pb').classList.toggle('on',i>=2);
+ $('grid').classList.toggle('on',i>=3);
+ document.querySelectorAll('.g .hi').forEach(e=>e.classList.remove('hi'));
+ pb.forEach((r,ri)=>pa.forEach((c,ci)=>{
+  const n=cellIdx+ri*pa.length+ci,el=$(`c${ri}_${ci}`);
+  el.classList.toggle('on',i>=n);el.classList.toggle('now',i===n);
+ }));
+ if(s.k==='cell'){$('h'+s.ci).classList.add('hi');$('v'+s.ri).classList.add('hi')}
+ $('sum').classList.toggle('on',s.k==='sum'||s.k==='ans');
+ $('tot').classList.toggle('on',s.k==='ans');
+ $('cap').innerHTML=s.c;
+ $('cnt').textContent=`Step ${i+1} of ${steps.length}`;
+ $('fill').style.width=(i/(steps.length-1)*100)+'%';
+ $('back').disabled=i===0;$('next').disabled=i===steps.length-1;
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function go(d){i=Math.max(0,Math.min(steps.length-1,i+d));render();if(i===steps.length-1)stop()}
+$('next').onclick=()=>{stop();go(1)};
+$('back').onclick=()=>{stop();go(-1)};
+$('restart').onclick=()=>{stop();i=0;render()};
+$('play').onclick=()=>{
+ if(timer){stop();return}
+ if(i===steps.length-1){i=0;render()}
+ $('play').textContent='❚❚ Pause';
+ timer=setInterval(()=>go(1),2800);
+};
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight'){stop();go(1)}
+ if(e.key==='ArrowLeft'){stop();go(-1)}
+});
+function load(a,b){
+ if(!Number.isInteger(a)||!Number.isInteger(b)||a<1||b<1||a>999||b>99){$('err').textContent='Use whole numbers: the first from 1 to 999, the second from 1 to 99.';return}
+ $('err').textContent='';stop();A=a;B=b;$('ia').value=a;$('ib').value=b;build();
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();load(+$('ia').value,+$('ib').value)});
+document.querySelectorAll('.pre').forEach(b=>b.onclick=()=>load(+b.dataset.a,+b.dataset.b));
+build();
+}
+</script>
+<script src="../../assets/results.js" defer></script>
+</body>
+</html>
