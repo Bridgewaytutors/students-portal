@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bus stop division</title>
+<meta name="claude:search" content="An animated, step-by-step walkthrough of short division using the bus stop method, with a practice game. The divisor sits outside the bus stop, each digit is divided in turn, and remainders are carried to the next digit. Viewers can watch it play, type their own numbers, or switch to a game where students enter each digit and earn stars.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121116);--ink:light-dark(#1b1b24,#f2f0f4);--mute:light-dark(#5d5d6e,#aeacb8);--red:#d8232a;--band:light-dark(#d8232a,#7a1418);--card:light-dark(#ffffff,#1d1c24);--soft:light-dark(#f6f3f1,#16151c);--line:light-dark(#dcd8d6,#383642);--hot:#ffd23f;--car:light-dark(#d8232a,#ff7b80);--q:light-dark(#1546b8,#9fb6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+button,input,select{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fff;padding:28px 0 36px}
+.top h1{font-size:clamp(30px,5vw,48px);font-weight:800}
+.top p{margin:8px 0 18px;max-width:60ch;color:#ffe3e3}
+.tabs{display:flex;gap:6px;margin-bottom:-2px}
+.tabs button{min-height:44px;padding:0 20px;border:0;border-radius:12px 12px 0 0;background:#0003;color:#fff;font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink)}
+.stage{background:var(--card);color:var(--ink);border-radius:0 18px 18px 18px;padding:20px;display:grid;gap:16px;box-shadow:0 10px 30px #0003}
+.q{font-size:clamp(26px,5vw,40px);font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.bs{display:grid;justify-content:center;font-size:clamp(34px,8vw,60px);font-weight:600;font-variant-numeric:tabular-nums;padding:10px 0 4px;overflow-x:auto}
+.bs>div{display:flex}
+.bs span{width:1.05em;height:1.3em;display:grid;place-items:center;position:relative;transition:.35s;border-radius:8px}
+.bs .qd{color:var(--q);opacity:0;transform:translateY(10px)}
+.bs .qd.on{opacity:1;transform:none}
+.bs .qd.z{opacity:.35}
+.bs .rm{width:auto;padding:0 .2em;color:var(--q);font-size:.75em;opacity:0}
+.bs .rm.on{opacity:1}
+.bs .dv{color:var(--mute)}
+.bs .dg{border-top:5px solid var(--ink)}
+.bs .dg.first{border-left:5px solid var(--ink);border-top-left-radius:0}
+.bs .dg.now{background:var(--hot);color:#1b1b24}
+.bs .dg.past{color:var(--mute)}
+.bs sup{position:absolute;left:-.12em;top:.1em;font-size:.38em;color:var(--car);font-weight:800;opacity:0;transition:.35s}
+.bs sup.on{opacity:1}
+.cap{margin:0;min-height:76px;background:var(--soft);border-left:5px solid var(--red);border-radius:10px;padding:12px 16px;font-size:17px}
+.cap b{color:var(--red)}
+:root[data-theme=dark] .cap b{color:#ff7b80}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cap b{color:#ff7b80}}
+.ctl,.mine,.ask{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button,.mine button,.ask button,.mine select{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
+.ctl .go,.ask .go{background:var(--red);border-color:var(--red);color:#fff;min-width:110px}
+.ctl button:disabled{opacity:.4;cursor:default}
+.meter{flex:1 1 140px;display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
+.mine{border-top:1px solid var(--line);padding-top:14px}
+.mine label{font-size:14px;color:var(--mute);width:100%}
+.mine input,.ask input{width:100px;min-height:44px;font-size:18px;padding:0 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-align:center}
+.ask input{width:90px;font-size:22px}
+.ask label{font-weight:600;font-size:18px}
+.err{color:#d33;font-size:14px;width:100%;margin:0;min-height:1em}
+.stars{font-size:22px;letter-spacing:2px;color:var(--hot);text-shadow:0 1px 0 #0004}
+.score{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.score b{font-size:20px}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+[hidden]{display:none!important}
+</style>
+<section class="top">
+ <div class="wrap">
+  <h1>Short division: the bus stop method</h1>
+  <p>Divide one digit at a time from left to right. Whatever is left over gets carried to the next digit. Watch it, then play it.</p>
+  <div class="tabs" role="tablist">
+   <button role="tab" id="tw" aria-selected="true">Watch it</button>
+   <button role="tab" id="tp" aria-selected="false">Your turn (game)</button>
+  </div>
+  <div class="stage">
+   <div class="score" id="sc" hidden><span>Level <select id="lv" aria-label="Level" style="min-height:40px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px"><option value="1">Easy</option><option value="2">Medium</option><option value="3">Tricky</option></select></span><span>Score <b id="pts">0</b></span><span class="stars" id="st" aria-label="Stars"></span></div>
+   <div class="q" id="q"></div>
+   <div class="bs" id="bs"></div>
+   <p class="cap" id="cap" aria-live="polite"></p>
+
+   <div id="watch">
+    <div class="ctl">
+     <button id="back" aria-label="Previous step">◀ Back</button>
+     <button id="play" class="go">▶ Play</button>
+     <button id="next" aria-label="Next step">Next ▶</button>
+     <button id="restart">↺ Restart</button>
+     <div class="meter"><span id="cnt"></span><div class="bar"><i id="fill"></i></div></div>
+    </div>
+    <form class="mine" id="f" style="margin-top:14px">
+     <label for="ia">Try your own numbers (up to 99,999 ÷ 12)</label>
+     <input id="ia" type="number" inputmode="numeric" min="1" max="99999" value="7452" aria-label="Number to divide">
+     <span>÷</span>
+     <input id="ib" type="number" inputmode="numeric" min="2" max="12" value="6" aria-label="Divide by" style="width:76px">
+     <button type="submit">Show it</button>
+     <button type="button" class="pre" data-a="84" data-b="4">84 ÷ 4</button>
+     <button type="button" class="pre" data-a="7452" data-b="6">7452 ÷ 6</button>
+     <button type="button" class="pre" data-a="365" data-b="7">365 ÷ 7</button>
+     <button type="button" class="pre" data-a="2706" data-b="8">2706 ÷ 8</button>
+     <p class="err" id="err"></p>
+    </form>
+   </div>
+
+   <div id="game" hidden>
+    <form class="ask" id="af">
+     <label for="ans" id="al"></label>
+     <input id="ans" type="number" inputmode="numeric" min="0" max="99" autocomplete="off">
+     <button class="go" type="submit" id="chk">Check</button>
+     <button type="button" id="hint">Hint</button>
+     <button type="button" id="new">New sum</button>
+    </form>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.notes{padding:40px 0 56px}
+.notes h2{font-size:clamp(26px,4vw,36px);margin-bottom:18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.notes h3{font-size:19px;margin-bottom:10px;color:var(--red)}
+.notes ol,.notes ul{margin:0;padding-left:22px}
+.notes li{margin-bottom:8px;max-width:62ch}
+.notes li b{color:var(--red)}
+</style>
+<section class="notes">
+ <div class="wrap">
+  <h2>Notes for teachers</h2>
+  <div class="cols">
+   <div>
+    <h3>What to say, step by step</h3>
+    <ol>
+     <li><b>Set up the bus stop.</b> The number we divide by waits outside; the number being shared sits under the shelter.</li>
+     <li><b>Start on the left.</b> “How many 6s go into 7? One, with 1 left over.”</li>
+     <li><b>Carry the remainder.</b> Write the 1 small, just before the next digit, so 4 becomes 14.</li>
+     <li><b>Repeat</b> for every digit, writing each answer on the roof above it.</li>
+     <li><b>Finish.</b> Anything left at the end is the remainder, written as r.</li>
+    </ol>
+   </div>
+   <div>
+    <h3>Common slips to watch for</h3>
+    <ul>
+     <li>Starting from the right, as in addition.</li>
+     <li>Forgetting to carry, so 14 is treated as just 4.</li>
+     <li>Not writing 0 when the divisor doesn't fit, so digits on the roof slip out of place.</li>
+     <li>A remainder bigger than the divisor, which means the answer digit was too small.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Tips for the session</h3>
+    <ul>
+     <li>Check times tables first: every step is a “how many ×?” question.</li>
+     <li>Start with sums that don't need carrying (84 ÷ 4), then add carrying.</li>
+     <li>Use place-value counters to show that carrying 1 really means 10 of the next column.</li>
+     <li>Check answers by multiplying back: 1242 × 6 = 7452.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let N=7452,V=6,rows=[],steps=[],i=0,timer=null,mode='watch',done=0,pts=0,stars=0,tries=0;
+function calc(){
+ rows=[];let c=0;
+ for(const ch of String(N)){const d=+ch,cur=c*10+d,q=Math.floor(cur/V),r=cur%V;rows.push({d,cin:c,cur,q,r});c=r}
+}
+function board(dn,focus,end){
+ const n=rows.length,rem=rows[n-1].r;
+ const top=`<div><span></span>${rows.map((x,k)=>`<span class="qd ${k<dn?'on':''} ${x.q===0&&k===0?'z':''}">${x.q}</span>`).join('')}<span class="rm ${end&&rem?'on':''}">r${rem}</span></div>`;
+ const bot=`<div><span class="dv">${V}</span>${rows.map((x,k)=>`<span class="dg ${k===0?'first':''} ${k===focus?'now':k<dn?'past':''}"><sup class="${x.cin&&k<=dn?'on':''}">${x.cin}</sup>${x.d}</span>`).join('')}</div>`;
+ $('bs').innerHTML=top+bot;
+ $('q').textContent=`${N} ÷ ${V}`+(end?` = ${Math.floor(N/V)}${rem?' r'+rem:''}`:'');
+}
+function say(x,k){
+ const last=k===rows.length-1;
+ const fit=x.q===0?`${V} doesn't go into ${x.cur}, so write <b>0</b> on the roof`:`How many ${V}s go into ${x.cur}? <b>${x.q}</b> (${V} × ${x.q} = ${V*x.q})`;
+ const left=x.r===0?(last?'. Nothing left over.':'. Nothing left over, so nothing to carry.'):last?`. ${x.r} is left over: that's the <b>remainder</b>.`:`. ${x.cur} − ${V*x.q} = ${x.r} left over, so <b>carry ${x.r}</b> to make ${x.r*10+rows[k+1].d}.`;
+ return fit+left;
+}
+function buildWatch(){
+ calc();steps=[{c:`Set up the bus stop. <b>${V}</b> waits outside, <b>${N}</b> sits under the shelter. We work from the <b>left</b>.`}];
+ rows.forEach((x,k)=>steps.push({c:say(x,k)}));
+ const rem=rows[rows.length-1].r;
+ steps.push({c:`Read the answer off the roof: <b>${N} ÷ ${V} = ${Math.floor(N/V)}${rem?' remainder '+rem:''}</b>. Check: ${Math.floor(N/V)} × ${V}${rem?' + '+rem:''} = ${N}.`});
+ i=0;renderWatch();
+}
+function renderWatch(){
+ const n=rows.length;
+ if(i===0)board(0,-1,false);else if(i<=n)board(i,i-1,false);else board(n,-1,true);
+ $('cap').innerHTML=steps[i].c;
+ $('cnt').textContent=`Step ${i+1} of ${steps.length}`;
+ $('fill').style.width=(i/(steps.length-1)*100)+'%';
+ $('back').disabled=i===0;$('next').disabled=i===steps.length-1;
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function go(d){i=Math.max(0,Math.min(steps.length-1,i+d));renderWatch();if(i===steps.length-1)stop()}
+$('next').onclick=()=>{stop();go(1)};
+$('back').onclick=()=>{stop();go(-1)};
+$('restart').onclick=()=>{stop();i=0;renderWatch()};
+$('play').onclick=()=>{
+ if(timer){stop();return}
+ if(i===steps.length-1){i=0;renderWatch()}
+ $('play').textContent='❚❚ Pause';timer=setInterval(()=>go(1),3200);
+};
+function load(a,b){
+ if(!Number.isInteger(a)||!Number.isInteger(b)||a<1||a>99999||b<2||b>12){$('err').textContent='Use whole numbers: up to 99,999, divided by 2 to 12.';return}
+ $('err').textContent='';stop();N=a;V=b;$('ia').value=a;$('ib').value=b;buildWatch();
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();load(+$('ia').value,+$('ib').value)});
+document.querySelectorAll('.pre').forEach(b=>b.onclick=()=>load(+b.dataset.a,+b.dataset.b));
+
+/* game */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function newSum(){
+ const lv=+$('lv').value;
+ if(lv===1){V=R(2,5);N=V*R(Math.ceil(100/V),Math.floor(999/V))}
+ else if(lv===2){V=R(3,9);N=V*R(Math.ceil(1000/V),Math.floor(9999/V))}
+ else{V=R(3,12);do{N=R(1000,9999)}while(N%V===0)}
+ calc();done=0;tries=0;ask();
+}
+function ask(){
+ const n=rows.length;
+ if(done>=n){
+  board(n,-1,true);
+  const rem=rows[n-1].r;
+  $('cap').innerHTML=`Brilliant! <b>${N} ÷ ${V} = ${Math.floor(N/V)}${rem?' r'+rem:''}</b>. Press <b>New sum</b> for another.`;
+  $('af').querySelectorAll('input,#chk,#hint').forEach(e=>e.disabled=true);
+  stars++;$('st').textContent='★'.repeat(stars%10||10);
+  return;
+ }
+ $('af').querySelectorAll('input,#chk,#hint').forEach(e=>e.disabled=false);
+ const x=rows[done];
+ board(done,done,false);
+ $('al').textContent=`How many ${V}s in ${x.cur}?`;
+ $('cap').innerHTML=done===0?`Start on the left. Type how many <b>${V}</b>s fit into <b>${x.cur}</b>. If none fit, type 0.`:`The carried ${x.cin} makes <b>${x.cur}</b>. How many <b>${V}</b>s fit?`;
+ $('ans').value='';$('ans').focus({preventScroll:true});
+}
+$('af').addEventListener('submit',e=>{
+ e.preventDefault();
+ const x=rows[done],v=$('ans').value;
+ if(v==='')return;
+ if(+v===x.q){
+  pts+=tries?5:10;$('pts').textContent=pts;tries=0;
+  done++;
+  if(done<rows.length&&x.r){board(done,-1,false);$('cap').innerHTML=`Yes! ${V} × ${x.q} = ${V*x.q}. <b>${x.r}</b> left over, so carry it to the next digit.`;setTimeout(ask,1600)}
+  else ask();
+ }else{
+  tries++;
+  $('bs').classList.remove('shake');void $('bs').offsetWidth;$('bs').classList.add('shake');
+  $('cap').innerHTML=+v*V>x.cur?`Too many: ${V} × ${v} = ${+v*V}, which is more than ${x.cur}. Try a smaller number.`:`Not quite: ${V} × ${v} = ${+v*V}, and ${x.cur} − ${+v*V} = ${x.cur-+v*V}, which still has room for another ${V}. Try a bigger number.`;
+ }
+});
+$('hint').onclick=()=>{
+ const x=rows[done],q=x.q;
+ const t=[q-1,q,q+1].filter(k=>k>=0).map(k=>`${V} × ${k} = ${V*k}`).join(', ');
+ $('cap').innerHTML=`Count up in ${V}s: ${t}. Which is the biggest that is not more than <b>${x.cur}</b>?`;
+};
+$('new').onclick=newSum;
+$('lv').onchange=newSum;
+function setMode(m){
+ mode=m;stop();
+ $('tw').setAttribute('aria-selected',m==='watch');$('tp').setAttribute('aria-selected',m==='game');
+ $('watch').hidden=m!=='watch';$('game').hidden=m!=='game';$('sc').hidden=m!=='game';
+ if(m==='game')newSum();else{N=+$('ia').value||7452;V=+$('ib').value||6;buildWatch()}
+}
+$('tw').onclick=()=>setMode('watch');$('tp').onclick=()=>setMode('game');
+document.addEventListener('keydown',e=>{
+ if(mode!=='watch'||e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight'){stop();go(1)}
+ if(e.key==='ArrowLeft'){stop();go(-1)}
+});
+buildWatch();
+}
+</script>
+<script src="../../assets/results.js" defer></script>
+</body>
+</html>
