@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>Division summit game</title>
+<meta name="claude:search" content="A 45-minute division game for Year 7 maths. The player helps a climber up a mountain through six timed camps: divisibility rules, division patterns with zeros, word problems, estimating quotients, and long division by two-digit and three-digit numbers. It gives hints, step-by-step long division and a final report for each topic. Illustrated dawn mountain scene; a division practice quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;900&display=swap">
+<style>
+:root{color-scheme:light;--deep:#0b2d33;--pine:#0f3f47;--mid:#1d6170;--sun:#ffd35c;--orange:#ff8a3d;--ink:#12262a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pine);color:#fff;font:700 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:400 32px/1.1 "Lilita One",Nunito,system-ui,sans-serif;margin:0}
+button{font:900 17px/1.2 Nunito,system-ui,sans-serif;min-height:48px;border:0;border-radius:12px;padding:10px 18px;cursor:pointer;color:var(--ink);background:#fff}
+button:disabled{cursor:default}.go{background:var(--sun)}
+:focus-visible{outline:4px solid var(--orange);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);padding:10px max(16px,calc(50vw - 440px));display:flex;gap:6px 18px;align-items:center}
+header h1{font-size:28px;margin-right:auto}
+header button{min-height:44px;padding:8px 14px}
+.stat{white-space:nowrap;flex:none}.stat b{font-size:20px;color:var(--sun)}
+nav{background:var(--deep);padding:0 max(16px,calc(50vw - 440px)) 10px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+nav button{padding:4px 2px;min-height:44px;font-size:14px;background:var(--mid);color:#fff}
+nav button[aria-current=true]{background:var(--sun);color:var(--ink)}
+nav span{display:none}
+@media(min-width:680px){nav span{display:inline}}
+@media(max-width:480px){header{gap:6px 10px}header h1{font-size:20px}.stat{font-size:14px}.stat b{font-size:17px}header button{padding:8px 10px;font-size:15px}}
+</style>
+<header><h1>Division Summit</h1><span class="stat"><b id="clock">6:00</b> left</span><span class="stat"><b id="pts">0</b> pts</span><button id="pause">Pause</button></header>
+<nav id="nav" aria-label="Topics"></nav>
+
+<style>
+#scene{background:linear-gradient(#ff9d73,#ffe6bd 78%);overflow:hidden}
+#scene svg{display:block;margin:auto;width:100%;height:min(370px,54vw);overflow:visible}
+#climber{transition:transform .9s ease-in-out}
+#bob.hop{animation:hop .5s}@keyframes hop{40%{transform:translateY(-22px)}}
+#bob.slip{animation:slip .4s}@keyframes slip{30%{transform:translateX(-9px)}70%{transform:translateX(9px)}}
+</style>
+<div id="scene"><svg viewBox="0 -65 900 485" role="img" aria-label="A climber on a mountain path with six camps">
+<circle cx="735" cy="120" r="48" fill="#fff4d2"/>
+<path d="M-900 420V300L-620 190L-420 300L-190 170L60 290L210 200L380 310L700 230L860 160L1040 280L1260 180L1500 290L1800 200V420z" fill="#e79a86"/>
+<path d="M-900 420V350L-560 260L-300 350L-40 250L200 350L720 330L980 230L1200 340L1500 260L1800 350V420z" fill="#b96f70"/>
+<path d="M30 420L250 238L300 250L430 118L520 42L600 116L668 168L712 232L772 262L970 420z" fill="#27788a"/>
+<path d="M520 42L600 116L668 168L712 232L772 262L970 420H640L596 300L622 236L560 160z" fill="#1b5b6a"/>
+<path d="M520 42L430 118L456 134L478 116L500 142L528 118L560 146L578 122L612 126L600 116z" fill="#fff"/><path d="M520 42L528 118L560 146L578 122L612 126L600 116z" fill="#cfe3ea"/>
+<path d="M150 398L330 340L600 306L420 246L590 202L475 146L520 52" fill="none" stroke="#ffe6bd" stroke-width="6" stroke-dasharray="4 13" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="camps"></g>
+<path d="M-900 420V396Q-500 372-200 398T300 402T760 398T1300 388T1800 400V460H-900z" fill="#0f3f47"/>
+<g fill="#0b2d33"><path id="pine" d="M40 412L62 340L84 412zM46 384L62 322L78 384z"/><use href="#pine" x="-70" y="6"/><use href="#pine" x="780" y="4"/><use href="#pine" x="830" y="-4"/><use href="#pine" x="-190"/><use href="#pine" x="960" y="4"/></g>
+<g id="climber"><g id="bob">
+<ellipse cx="0" cy="0" rx="22" ry="4" fill="#0b2d33" opacity=".45"/>
+<path d="M-8-30L-13 0H-3L0-22L5 0H15L9-30z" fill="#2b3a67"/><path d="M-15-1H-1M3-1H18" stroke="#12262a" stroke-width="6" stroke-linecap="round"/>
+<rect x="-27" y="-64" width="17" height="33" rx="6" fill="#ffd35c"/><rect x="-27" y="-50" width="17" height="5" fill="#d9a92c"/>
+<path d="M-13-62Q0-70 12-62L11-28H-11z" fill="#d7323f"/><path d="M4-66Q10-65 12-62L11-28H3z" fill="#a9222e"/>
+<path d="M8-56L25-42" stroke="#d7323f" stroke-width="8" stroke-linecap="round"/><path d="M26-58L31 0" stroke="#12262a" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="-41" r="5" fill="#8d5636"/>
+<circle cx="1" cy="-78" r="13" fill="#8d5636"/><path d="M-13-79Q-13-96 1-96Q15-96 15-79z" fill="#fff"/><path d="M-14-82H16V-77H-14z" fill="#ff8a3d"/><circle cx="1" cy="-97" r="4" fill="#ff8a3d"/><circle cx="8" cy="-72" r="2" fill="#12262a"/>
+</g></g></svg></div>
+
+<style>
+main{max-width:912px;margin:auto;padding:18px 16px 40px}
+main h2{margin-bottom:8px}main p{margin:0 0 12px;max-width:66ch}
+.story{font-size:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:end}
+.row>button{flex:1 1 130px;max-width:260px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:520px;margin:12px 0}
+.six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:520px;margin:12px 0}
+.ten{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:520px;margin:12px 0}
+.opts button,.six button,.ten button{font-size:23px;padding:8px 4px}
+.pick{background:var(--sun)}.good{background:#bdf0c2}.bad{background:#ffc4bd}
+label{display:grid;gap:2px;font-size:15px}
+input{font:900 24px Nunito,sans-serif;width:150px;min-height:48px;border:0;border-radius:12px;padding:8px 14px;color:var(--ink);background:#fff}
+#fb,#hint{background:#fff;color:var(--ink);border-radius:12px;padding:12px 16px;margin:12px 0}
+#hint{background:#ffe6bd}
+#fb>b{font-size:20px}#fb ul{margin:4px 0 0;padding-left:20px}
+.ld{font:700 22px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#fff;color:var(--ink);border-radius:12px;padding:12px 18px;margin:12px 0;width:max-content;max-width:100%;overflow-x:auto;letter-spacing:4px}
+.ld .n{border-left:3px solid;border-top:3px solid;padding-left:2px;margin-left:-5px}.ld .q{color:#1a6d7e}.ld .s{color:#b3202f;border-bottom:2px solid var(--ink)}
+.mult{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 14px;background:var(--deep);border-radius:12px;padding:10px 16px;max-width:520px}
+.link{background:none;color:#fff;text-decoration:underline;padding:6px 0;margin-right:18px}
+.bar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 76px;gap:10px;align-items:center;margin:8px 0;line-height:1.2}
+.bar div{height:20px;border-radius:6px;background:var(--deep)}.bar i{display:block;height:100%;border-radius:6px;background:var(--sun)}
+</style>
+<main id="panel"></main>
+
+<script>
+{
+const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),one=a=>a[R(0,a.length-1)],mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const f=n=>n.toLocaleString('en-GB'),list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const T=[
+ {n:'Rules',t:'Divisibility rules',m:6,d:'Use the rules for 1 to 6 to tell whether a number divides exactly.',tip:'2 and 5: look at the last digit. 4: look at the last two digits. 3: add the digits. 6: it must pass for 2 and 3.'},
+ {n:'Zeros',t:'Division patterns with zeros',m:6,d:'Divide numbers that end in zeros in your head.',tip:'Cross off the same number of zeros from both numbers. Then use a times table fact.'},
+ {n:'Stories',t:'Word problems with zeros',m:8,d:'Read the story, choose the division and solve it. Some stories have two steps.',tip:'Find the total first. Divide the total by the other number, then read the question again.'},
+ {n:'Estimate',t:'Estimate quotients',m:6,d:'Find a sensible answer quickly, without working it out exactly.',tip:'Round the divisor to its first digit. Then choose a nearby dividend that divides easily.'},
+ {n:'2-digit',t:'Two-digit divisors',m:10,d:'Long division by a two-digit number. Have paper and a pencil ready. The first two questions go step by step.',tip:'Divide, multiply, subtract, bring down. Write a 0 in the answer when the divisor does not fit.'},
+ {n:'3-digit',t:'Three-digit divisors',m:9,d:'Long division by a three-digit number, all the way to the summit. The first two questions go step by step.',tip:'Round the divisor to the nearest hundred to guess each digit. Test the guess, then change it if you need to.'}];
+const KEY='division-summit-v1',P=[[150,398],[330,340],[600,306],[420,246],[590,202],[475,146],[520,52]];
+const z6=v=>Array(6).fill(v);
+const fresh=()=>({r:0,view:'intro',left:T.map(x=>x.m*60),pts:0,streak:0,best:0,st:T.map(()=>[0,0]),got:z6(0),cnt:z6(0),lv:z6(0),run:z6(0),log:[],q:null,paused:false});
+let S=fresh();
+
+$('camps').innerHTML=P.slice(1).map(([x,y],i)=>`<path d="M${x} ${y}v-44" stroke="#12262a" stroke-width="4"/><path d="M${x+1} ${y-46}h40l-9 13 9 13h-40z" fill="${i===5?'#ffd35c':'#ff8a3d'}"/><text x="${x+15}" y="${y-26}" font-size="20" font-weight="900" text-anchor="middle" fill="#12262a" font-family="Nunito,sans-serif">${i+1}</text>`).join('');
+
+function why(n,d){const s=String(n),l=+s.at(-1),sum=[...s].reduce((a,c)=>a+ +c,0),w=s.slice(-2),y=n%d===0;
+ return d===1?'every whole number divides by 1.':d===2?`it ends in ${l}, so it is ${y?'even':'odd'}.`:d===5?`it ends in ${l}${y?'.':', not 0 or 5.'}`:d===3?`${[...s].join(' + ')} = ${sum}, which is ${y?'':'not '}a multiple of 3.`:d===4?`the last two digits are ${w}, ${y?`and ${+w} = 4 × ${w/4}.`:'not a multiple of 4.'}`:`it is ${n%2?'odd':'even'} and its digits add up to ${sum}, so it ${y?'passes':'does not pass'} for both 2 and 3.`}
+const size=l=>[[24,199],[200,999],[1000,9999]][l];
+
+// each question: kind 'multi' | 'opt' | 'num' | 'ld'
+function make(){const r=S.r,c=S.cnt[r]++,l=S.lv[r];let q;
+ do q=[rules,zeros,story,est,two,three][r](l,c);while(S.q&&S.q.title===q.title);
+ return{...q,tries:0,v:{}}}
+function rules(l,c){const[a,b]=size(l),k=c%3;
+ if(k===0){const m=one([12,30,60,15,20,6,4,10]),n=R(Math.ceil(a/m),Math.floor(b/m))*m,ok=[1,2,3,4,5,6].filter(d=>n%d===0);return{kind:'multi',title:`Tap every number that divides ${f(n)} exactly`,opts:[1,2,3,4,5,6],ok,pick:[],cls:'six',ex:[1,2,3,4,5,6].map(d=>[d,`${n%d?'Not ':''}${d}: ${why(n,d)}`]),hint:'Test 2, 3, 4 and 5 one at a time. Then use 2 and 3 to decide about 6. Do not forget 1.'}}
+ const d=one(k===1?[3,4,6]:[3,4,6,3,4]);
+ if(k===1){let g=R(a,b);while(g%d)g=R(a,b);const o=[g];while(o.length<4){const x=R(a,b);if(x%d&&!o.includes(x)&&(d===3||x%2===0||x%3===0))o.push(x)}return{kind:'opt',title:`Which number is divisible by ${d}?`,opts:mix(o),ans:g,ex:[`${f(g)} divides by ${d}: ${why(g,d)}`]}}
+ for(;;){const L=l+2+(l===0),g=[...Array(L)].map((_,i)=>R(i?0:1,9)),p=d===4?R(L-2,L-1):R(1,L-1),ok=[0,1,2,3,4,5,6,7,8,9].filter(x=>{const h=[...g];h[p]=x;return+h.join('')%d===0});if(!ok.length||ok.length>5)continue;
+  const h=[...g];h[p]=ok[0];const n=+h.join('');return{kind:'multi',title:`${g.map((x,i)=>i===p?'▢':x).join('')} is divisible by ${d}. Tap every digit that fits the box`,opts:[0,1,2,3,4,5,6,7,8,9],ok,pick:[],cls:'ten',ex:[`The digits that fit: ${list(ok)}.`,`Example, ${f(n)}: ${why(n,d)}`],hint:d===4?'Only the last two digits matter. Try each digit in the box.':d===3?'Add the digits you can see. What must you add to reach a multiple of 3?':'It must be even, and its digits must add up to a multiple of 3.'}}}
+function zeros(l,c){const b=R(3,9),k=R(2,9),p=R(1,2)+l,q=l===0?c%2:R(1,Math.min(p,3)),n=b*k*10**p,d=b*10**q,a=n/d,cz=q?`Cross off ${q} zero${q>1?'s':''} from each: ${f(n/10**q)} ÷ ${b} = ${f(a)}.`:`${b*k} ÷ ${b} = ${k}, then put back ${p} zero${p>1?'s':''}: ${f(a)}.`;
+ if(l&&c%4===3)return{kind:'num',title:`${f(n)} ÷ ? = ${f(a)}`,ask:'Missing number',ans:d,ex:[`${f(n)} ÷ ${f(a)} = ${f(d)}.`,`Check: ${f(a)} × ${f(d)} = ${f(n)}.`],hint:`Swap them round: ${f(n)} ÷ ${f(a)} gives the missing number.`};
+ return{kind:'num',title:`${f(n)} ÷ ${f(d)}`,ask:'Answer',ans:a,ex:[cz,`Check: ${f(a)} × ${f(d)} = ${f(n)}.`],hint:q?`Cross off the same number of zeros from each. What is ${f(n/10**q)} ÷ ${b}?`:`Start with ${b*k} ÷ ${b}, then put the zeros back.`}}
+function story(l,c){const d=l===2?one([120,150,200,240,250,300]):R(2,9)*10,a=R(2,9)*10,m=a*10,n=a*d,M=m*d,s=R(1,a/10-1)*10+5;
+ const A=[[`${f(n)} chairs are put in rows of ${d}. How many rows are there?`,n,a,'rows'],[`£${f(M)} is shared equally between ${d} clubs. How much does each club get?`,M,m,'£'],[`A printer prints ${d} pages a minute. How many minutes does it take to print ${f(n)} pages?`,n,a,'minutes'],[`A box holds ${d} pencils. How many boxes are needed for ${f(n)} pencils?`,n,a,'boxes'],[`A tank holds ${f(n)} litres of water. It empties at ${d} litres a minute. How many minutes until it is empty?`,n,a,'minutes'],[`${f(n)} books are shared equally between ${d} shelves. How many books go on each shelf?`,n,a,'books']];
+ const B=[[`A factory packs ${f(n)} bottles in crates of ${d}. It already has ${s} crates. How many more does it need?`,n,a,'crates',a-s,`${a} − ${s} = ${a-s}`,'Take away the crates it already has.'],[`£${f(M)} is shared equally between ${d} classes. Each class then spends £${s}. How much does each class have left?`,M,m,'£',m-s,`${m} − ${s} = ${m-s}`,'Take away what each class spends.'],[`${f(n)} books are shared equally between ${d} shelves. Then ${s} books are taken from one shelf. How many are left on it?`,n,a,'books',a-s,`${a} − ${s} = ${a-s}`,'Take away the books that were removed.'],[`Festival passes cost £${d}. A show takes £${f(n*2)} over 2 nights, with the same number of passes sold each night. How many passes were sold each night?`,n*2,a*2,"passes",a,`${f(a*2)} ÷ 2 = ${a}`,'Then share the passes between the 2 nights.']];
+ const x=one(l&&c%2?B:A),two=x.length>4,ans=two?x[4]:x[2],z=x[1]/10,y=d/10,u=x[3]==='£'?`£${f(ans)}`:`${f(ans)} ${x[3]}`;
+ return{kind:'num',title:x[0],story:1,ask:x[3]==='£'?'Answer in pounds':'Number of '+x[3],ans,ex:[`${f(x[1])} ÷ ${d} = ${f(z)} ÷ ${y} = ${f(x[2])}.`].concat(two?[`${x[5]}.`]:[],`The answer is ${u}.`),hint:`The total is ${f(x[1])}. Work out ${f(x[1])} ÷ ${d}.${two?' '+x[6]:''}`}}
+function est(l,c){const D=l===2?R(2,9)*100:R(3,9)*10,d=D+one([-3,-2,-1,1,2,3])*(l===2?4:1);
+ if(c%3===2){const q=R(11,89)*10+R(1,9),n=q*d,e=Math.max(1,Math.round(n/D/100))*100,ok=Math.random()<.5,cl=ok?q:one([q*10,Math.round(q/10)]);return{kind:'opt',title:`A calculator shows ${f(n)} ÷ ${d} = ${f(cl)}. Is that sensible?`,opts:['Yes','No'],ans:ok?'Yes':'No',ex:[`Estimate: ${f(e*D)} ÷ ${D} = ${e}.`,ok?`${f(cl)} is close to ${e}, so it is sensible.`:`${f(cl)} is far too ${cl>q?'big':'small'}. The real answer is ${q}.`]}}
+ const e=R(2,9)*10,n=Math.round(e*D*(1+R(-3,3)/100))+R(1,7),o=mix([e,e*10,e/10,e<=50?e+40:e-40]);
+ return{kind:'opt',title:`Which is the best estimate for ${f(n)} ÷ ${d}?`,opts:o,ans:e,ex:[`Use easy numbers: ${f(e*D)} ÷ ${D} = ${e}.`,`The real answer is about ${(n/d).toFixed(1)}.`]}}
+function long(d,q,rem,c){const n=q*d+rem,s=String(n),st=[];let cur=0;for(let i=0;i<s.length;i++){cur=cur*10+ +s[i];if(cur>=d||st.length){const k=Math.floor(cur/d);st.push({i,cur,k});cur-=k*d}}
+ return{kind:'ld',title:`${f(n)} ÷ ${d}`,n,d,ans:q,rem,st,dg:[],guided:c<2,miss:0,ex:[`${f(n)} ÷ ${d} = ${f(q)}${rem?` remainder ${rem}`:''}.`,`Check: ${f(q)} × ${d}${rem?` + ${rem}`:''} = ${f(n)}.`]}}
+const quo=l=>l===0?R(12,49):l===1?R(21,98):one([R(1,8)*100+R(1,9),R(112,489)]);
+function two(l,c){return long(l===0?R(12,39):R(21,96),quo(l),l===0||c%3===0?0:R(1,11),c)}
+function three(l,c){const d=l===0?R(112,299):R(125,689);return long(d,l===0?(c%2?R(12,39):R(3,9)):l===1?one([R(12,79),R(2,9)*10]):one([R(21,98),R(1,4)*100+R(1,9)]),l===0||c%3===0?0:R(5,110),c)}
+
+function work(q,k){// long division layout after k digits of the answer
+ const s=String(q.n),pad=String(q.d).length+1,a=q.st[0].i,L=[];
+ for(let j=0;j<k;j++){const x=q.st[j],p=x.k*q.d,nx=q.st[j+1];if(x.k)L.push([String(p),x.i,1]);else if(nx)L.pop();if(nx)L.push([String(nx.cur),nx.i]);else if(x.k)L.push([String(x.cur-p),x.i])}
+ const dg=q.st.slice(0,k).map(x=>x.k).join('');
+ return`<pre class="ld" role="img" aria-label="Long division working"><span class="q">${' '.repeat(pad+a)}${dg||' '}</span>\n${q.d} <span class="n">${s}</span>${L.map(([t,e,sub])=>{const at=pad+e-t.length+1;return'\n'+(sub?' '.repeat(at-1)+`−<span class="s">${t}</span>`:' '.repeat(at)+t)}).join('')}</pre>`}
+
+function end(ok,first){const q=S.q,r=S.r;q.done=true;q.good=ok;q.gain=0;S.st[r][1]++;
+ if(ok){q.gain=(first?10:5)+(first?Math.min(S.streak,5)*2:0);S.pts+=q.gain;S.got[r]++}
+ if(ok&&first){S.st[r][0]++;S.streak++;S.best=Math.max(S.best,S.streak);if(++S.run[r]>=3&&S.lv[r]<2){S.lv[r]++;S.run[r]=0;q.up=true}}
+ else{S.streak=0;S.run[r]=Math.min(S.run[r],0)-1;if(S.run[r]<=-2&&S.lv[r]>0){S.lv[r]--;S.run[r]=0}S.log.push([r,q.title,(q.kind==='multi'&&q.cls==='six'?`Answer: ${list(q.ok)}.`:q.ex.join(' '))]);if(S.log.length>60)S.log.shift()}
+ draw();move(ok);$('next')?.focus({preventScroll:true});$('next')?.scrollIntoView({block:'nearest'});save()}
+function move(ok){const b=$('bob');b.classList.remove('hop','slip');void b.getBoundingClientRect();b.classList.add(ok?'hop':'slip')}
+function retry(h){S.q.tries++;S.q.hintNow=h;draw();move(false);focus();save()}
+const num=i=>{const t=($(i)?.value??'').replace(/[£,\s]/g,'');return/^\d{1,9}$/.test(t)?+t:null};
+function check(x){const q=S.q;if(!q||q.done||S.paused)return;
+ if(q.kind==='multi'){if(!q.pick.length)return;const ok=q.pick.length===q.ok.length&&q.pick.every(p=>q.ok.includes(p));if(!ok&&!q.tries)return retry('Not quite. '+q.hint);if(q.cls==='six')q.ex=q.ex.filter(e=>Array.isArray(e)).filter(([d])=>ok||q.pick.includes(d)!==q.ok.includes(d)).map(e=>e[1]);return end(ok,!q.tries)}
+ if(q.kind==='opt'){q.said=x;return end(x===q.ans,true)}
+ if(q.kind==='num'){const v=num('a1');if(v===null)return;if(v!==q.ans&&!q.tries){q.v={};return retry(`${f(v)} is not right. ${q.hint}`)}q.said=v;return end(v===q.ans,!q.tries)}
+ if(q.guided){const v=num('a1'),s=q.st[q.dg.length];if(v===null)return;q.v={};
+  if(v!==s.k){q.miss++;const p=v*q.d;return retry(p>s.cur?`${v} × ${q.d} = ${f(p)}, which is bigger than ${f(s.cur)}. Try a smaller digit.`:`${v} × ${q.d} = ${f(p)}, which leaves ${f(s.cur-p)}. Another ${q.d} still fits. Try a bigger digit.`)}
+  q.dg.push(v);q.hintNow='';if(q.dg.length===q.st.length)return end(true,!q.miss);draw();focus();return save()}
+ const v=num('a1'),r=num('a2')??0;if(v===null)return;const ok=v===q.ans&&r===q.rem;
+ if(!ok&&!q.tries){const t=v*q.d+r;return retry(t===q.n?`The remainder must be smaller than ${q.d}. Another ${q.d} still fits.`:`Check it: ${f(v)} × ${q.d}${r?` + ${f(r)}`:''} = ${f(t)}, but it should be ${f(q.n)}. Your answer is too ${t>q.n?'big':'small'}.`)}
+ end(ok,!q.tries)}
+function focus(){$('a1')?.focus({preventScroll:true})}
+function next(){if(S.left[S.r]<=0){S.view='end';S.q=null}else{S.q=make();S.view='play'}draw();focus();save()}
+function jump(r){S.r=r;S.view='intro';S.q=null;S.paused=false;draw();save()}
+
+const inp=(i,l)=>`<label for="${i}">${l}<input id="${i}" inputmode="numeric" autocomplete="off" maxlength="11" value="${S.q.v[i]??''}"></label>`;
+function ask(){const q=S.q,x=q.done?'disabled':'';let h=q.story?`<p class="story">${q.title}</p>`:`<h2>${q.title}</h2>`;
+ if(q.kind==='multi')return h+`<div class="${q.cls}">${q.opts.map(o=>`<button data-p="${o}" ${x} aria-pressed="${q.pick.includes(o)}" class="${q.done?(q.ok.includes(o)?'good':q.pick.includes(o)?'bad':''):q.pick.includes(o)?'pick':''}">${o}</button>`).join('')}</div>${q.done?'':'<div class="row"><button class="go" id="chk">Check</button></div>'}`;
+ if(q.kind==='opt')return h+`<div class="opts">${q.opts.map((o,i)=>`<button data-o="${i}" ${x} class="${q.done?(o===q.ans?'good':o===q.said?'bad':''):''}">${typeof o==='number'?f(o):o}</button>`).join('')}</div>`;
+ if(q.kind==='num')return h+(q.done?'':`<form class="row">${inp('a1',q.ask)}<button class="go">Check</button></form>`);
+ if(q.done)return h+work(q,q.st.length);
+ if(q.guided){const s=q.st[q.dg.length];return h+work(q,q.dg.length)+`<p>${q.dg.length?'Bring down the next digit. ':''}How many ${q.d}s fit into ${f(s.cur)}?</p><form class="row">${inp('a1','Next digit (0 to 9)')}<button class="go">Check digit</button></form>`}
+ return h+`<form class="row">${inp('a1','Answer')}${inp('a2','Remainder (0 if none)')}<button class="go">Check</button></form>`}
+function help(){const q=S.q;let h='';
+ if(q.kind==='ld'){if(!q.guided)h+='<button class="link" id="steps">Do it in steps</button>';h+=`<button class="link" id="mul">${q.mul?'Hide':'Show'} multiples of ${q.d}</button>`;if(q.mul)h+=`<div class="mult">${[1,2,3,4,5,6,7,8,9].map(k=>`<span>${k} × = ${f(k*q.d)}</span>`).join('')}</div>`}
+ h+=`<button class="link" id="tip">${q.tip?'Hide':'Show'} the method</button>`;if(q.tip)h+=`<p>${T[S.r].tip}</p>`;return`<div>${h}</div>`}
+function panel(){const t=T[S.r],l=S.left[S.r];
+ if(S.view==='report'){const a=S.st.reduce((x,y)=>[x[0]+y[0],x[1]+y[1]],[0,0]);return`<h2>${a[1]?`${Math.round(a[0]/a[1]*100)}% right first time`:'No answers yet'}</h2><p>${S.pts} points. Best streak ${S.best}. ${a[1]} questions answered.</p>${T.map((x,i)=>`<div class="bar"><span>${x.t}</span><div><i style="width:${S.st[i][1]?S.st[i][0]/S.st[i][1]*100:0}%"></i></div><span>${S.st[i][0]} of ${S.st[i][1]}</span></div>`).join('')}${S.log.length?`<h2 style="margin-top:22px">Go over these together</h2><ul>${S.log.slice(-12).map(x=>`<li>${x[1]} <br>${x[2]}</li>`).join('')}</ul>`:''}<div class="row"><button class="go" id="copy">Copy report</button><button id="again">Start a new game</button></div>`}
+ if(S.view==='intro')return`<h2>Camp ${S.r+1}: ${t.t}</h2><p>${t.d}</p><p>${t.tip}</p><div class="row"><button class="go" id="start">${l>0&&l<t.m*60?'Continue':'Start'} (${Math.ceil(l/60)||t.m} minutes)</button></div>${S.r?'<button class="link" id="rep">See the report so far</button>':'<p>Six camps, 45 minutes in all. Questions get harder after three right in a row. Most questions give a hint and a second try.</p>'}`;
+ if(S.view==='end')return`<h2>${S.r<5?`Camp ${S.r+1} reached`:'You reached the summit'}</h2><p>${S.st[S.r][0]} of ${S.st[S.r][1]} right first time. You have ${S.pts} points.</p><div class="row"><button class="go" id="on">${S.r<5?'Go to camp '+(S.r+2):'See the report'}</button></div>`;
+ if(S.paused)return'<h2>Paused</h2><p>The clock has stopped and the question is waiting.</p><div class="row"><button class="go" id="res">Carry on</button></div>';
+ const q=S.q;return ask()+(q.done?`<div id="fb" role="status"><b>${q.good?`Correct, ${q.gain} points`:'Not this time'}</b>${q.good&&S.streak>1?` · ${S.streak} in a row`:''}<ul>${q.ex.map(e=>`<li>${e}</li>`).join('')}</ul>${q.up?'<p style="margin:6px 0 0">Three in a row. The next questions are harder.</p>':''}</div><div class="row"><button class="go" id="next">${l<=0?'Finish camp':'Next question'}</button></div>`:(q.hintNow?`<div id="hint" role="status">${q.hintNow}</div>`:'')+help())}
+function clock(){const s=S.left[S.r];$('clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function draw(){const play=S.view==='play'&&S.q,r=S.r;
+ $('nav').innerHTML=T.map((x,i)=>`<button data-r="${i}" aria-label="Camp ${i+1}: ${x.t}" aria-current="${i===r&&S.view!=='report'}">${i+1}<span> ${x.n}</span></button>`).join('');
+ $('pts').textContent=S.pts;clock();$('pause').hidden=!play;$('pause').textContent=S.paused?'Carry on':'Pause';
+ const u=S.view==='end'||S.view==='report'&&r===5?1:Math.min(S.got[r]/12,.9),[a,b]=[P[r],P[r+1]];$('climber').style.transform=`translate(${a[0]+(b[0]-a[0])*u}px,${a[1]+(b[1]-a[1])*u}px)`;
+ $('panel').innerHTML=panel()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+document.addEventListener('input',e=>{if(S.q&&e.target.id)S.q.v[e.target.id]=e.target.value.replace(/[^\d£,\s]/g,'')});
+document.addEventListener('submit',e=>{e.preventDefault();check()});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,q=S.q;
+ if(d.r)return jump(+d.r);if(d.o)return check(q.opts[+d.o]);
+ if(d.p){const v=+d.p,i=q.pick.indexOf(v);i<0?q.pick.push(v):q.pick.splice(i,1);draw();return document.querySelector(`[data-p="${v}"]`).focus({preventScroll:true})}
+ switch(b.id){
+  case'chk':return check();case'next':return next();
+  case'start':if(S.left[S.r]<=0)S.left[S.r]=T[S.r].m*60;return next();
+  case'on':if(S.r<5)jump(S.r+1);else{S.view='report';draw();save()}return scrollTo(0,0);
+  case'rep':S.view='report';return draw();
+  case'pause':case'res':S.paused=!S.paused;draw();return save();
+  case'steps':q.guided=true;q.miss=1;q.v={};q.hintNow='';draw();return focus();
+  case'mul':q.mul=!q.mul;return draw();case'tip':q.tip=!q.tip;return draw();
+  case'again':S=fresh();draw();scrollTo(0,0);return save();
+  case'copy':{const x='Division Summit report\n'+T.map((t,i)=>`${i+1}. ${t.t}: ${S.st[i][0]} of ${S.st[i][1]} right first time`).join('\n')+(S.log.length?'\n\nTo go over:\n'+S.log.slice(-12).map(l=>`${l[1]} - ${l[2]}`).join('\n'):'');try{await navigator.clipboard.writeText(x);b.textContent='Copied'}catch{b.textContent='Copy was blocked'}}}});
+setInterval(()=>{if(S.view==='play'&&!S.paused&&!document.hidden&&S.left[S.r]>0){S.left[S.r]--;clock();if(S.left[S.r]%5===0)save();if(!S.left[S.r]&&S.q?.done&&$('next'))$('next').textContent='Finish camp'}},1000);
+const hot=window.claude?.hot;hot?.snapshot(()=>S);
+function boot(d){let o=d?.st?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY));if(o?.view==='play')o.paused=true}catch{}if(o?.st&&o.left)S={...fresh(),...o};draw()}
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+<script src="../../assets/results.js" defer></script>
+</body>
+</html>
