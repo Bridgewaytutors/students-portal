@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8">
+<title>Ryan's Undo Train</title>
+<meta name="claude:search" content="A maths game for a Year 3 child about inverse operations: addition and subtraction undo each other. The player drives a train along a number line through four parts: undo it, fact families, missing numbers and checking sums. Each finished part lights up a letter of the name RYAN on the train. Bright railway picture with big buttons, and 30 minute or 1 hour modes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#8fd6f5,#12304f);--sky2:light-dark(#dff4fb,#28577d);--hill:light-dark(#8fcf6a,#235a3d);--hill2:light-dark(#5fae4a,#17442e);--card:light-dark(#ffffff,#10263c);--ink:light-dark(#17293d,#f3f8fc);--red:#d92d27;--sun:#ffcf33;--line:light-dark(#c9dbe6,#3c5a75);--good:light-dark(#1b7a3a,#7fe09b);--soft:light-dark(#eaf5fb,#1b3852)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--hill2);color:var(--ink);font:500 18px/1.45 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+button{font:700 18px/1.2 "Baloo 2","Trebuchet MS",sans-serif;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:14px;min-height:52px;padding:8px 16px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+button[aria-pressed=true]{background:var(--sun);border-color:#d79a00;color:#17293d}
+.go{background:var(--red);border-color:#a31c18;color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#scene{background:linear-gradient(var(--sky),var(--sky2));padding-top:14px}
+#scene header{max-width:900px;margin:auto;padding:0 16px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0;font-weight:800}
+#stat{font-weight:700;font-variant-numeric:tabular-nums}
+#scene svg{display:block;width:100%;height:clamp(170px,34vw,290px)}
+.w{fill:#6f8494;transition:fill .5s}.w.on{fill:var(--sun)}
+.l{fill:#fff;font:800 40px "Baloo 2",sans-serif;text-anchor:middle}.on+.l{fill:#17293d}
+@keyframes puff{from{opacity:.9;transform:translate(0,0)}to{opacity:0;transform:translate(-34px,-34px)}}
+.p{animation:puff 2.4s linear infinite}.p2{animation-delay:1.2s}
+@keyframes roll{50%{transform:translateX(26px)}}
+.cheer{animation:roll 1.1s ease-in-out 2}
+</style>
+<section id="scene">
+<header><h1>Ryan's Undo Train</h1><div id="stat"></div></header>
+<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A red steam train pulling four wagons that spell RYAN">
+<circle cx="668" cy="52" r="30" fill="#ffcf33"/>
+<g fill="#fff" opacity=".85"><ellipse cx="190" cy="50" rx="46" ry="15"/><ellipse cx="218" cy="38" rx="28" ry="17"/><ellipse cx="480" cy="34" rx="36" ry="11"/></g>
+<path d="M-200 200Q0 90 220 170T560 140T1000 180V260H-200Z" fill="var(--hill)"/>
+<path d="M-200 226Q200 186 460 216T1000 206V260H-200Z" fill="var(--hill2)"/>
+<path d="M-200 232H1000" stroke="#5b4636" stroke-width="10" stroke-dasharray="14 12"/><path d="M-200 225H1000" stroke="#b9c4cc" stroke-width="5"/>
+<g id="train">
+<path d="M150 200H650" stroke="#2b3946" stroke-width="7"/>
+<g id="wagons"></g>
+<g><circle class="p" cx="632" cy="92" r="12" fill="#fff"/><circle class="p p2" cx="632" cy="92" r="9" fill="#fff"/>
+<rect x="556" y="112" width="56" height="86" rx="6" fill="#b3211c"/><rect x="567" y="124" width="34" height="30" rx="4" fill="#dff4fb"/><rect x="549" y="103" width="70" height="12" rx="6" fill="#2b3946"/>
+<rect x="608" y="144" width="76" height="54" rx="14" fill="#d92d27"/><rect x="608" y="180" width="76" height="18" rx="6" fill="#a31c18"/><rect x="616" y="150" width="54" height="6" rx="3" fill="#f58a80"/>
+<path d="M624 146V116H618V106H648V116H642V146Z" fill="#2b3946"/><circle cx="686" cy="166" r="8" fill="#ffcf33"/><path d="M680 198H704L690 212H676Z" fill="#2b3946"/>
+<g fill="#2b3946" stroke="#ffcf33" stroke-width="4"><circle cx="580" cy="207" r="16"/><circle cx="624" cy="209" r="13"/><circle cx="660" cy="209" r="13"/></g></g>
+</g></svg>
+</section>
+<style>
+#play{background:var(--hill2);padding:0 16px 40px}
+.card{max-width:760px;margin:auto;background:var(--card);border-radius:0 0 24px 24px;padding:20px clamp(16px,4vw,34px) 26px}
+h2{font-size:28px;line-height:1.1;margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}.row.mid{justify-content:center}
+.lab{font-weight:700;margin:0}
+#q{font-size:clamp(20px,4.6vw,25px);font-weight:700;margin:6px 0 10px}
+#sum{font-size:clamp(32px,9vw,50px);font-weight:800;text-align:center;line-height:1.15;margin:8px 0}
+#opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#opts button{font-size:26px;min-height:68px}
+#opts button.ok{border-color:#1b7a3a;background:#c9f2d3;color:#12391f}
+#opts button.no{opacity:.45}
+#say{min-height:58px;margin:14px 0;font-weight:700}#say.good{color:var(--good)}
+#nl svg{width:100%;display:block;height:120px}
+#nl text{fill:var(--ink);font:700 16px "Baloo 2",sans-serif;text-anchor:middle}
+.bar{display:grid;gap:4px;text-align:center;font-weight:800;font-size:28px;margin:8px 0 14px;color:#17293d}
+.bar div{border-radius:8px;padding:4px}.bar b{display:flex;gap:4px}.bar b div{flex:1}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.facts span{border:3px dashed var(--line);border-radius:12px;text-align:center;font-weight:700;font-size:20px;padding:6px 2px;min-height:48px}
+.facts .f{border-style:solid;border-color:#1b7a3a}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+</style>
+<main id="play"><div class="card">
+<section id="start">
+<h2>All aboard, Ryan!</h2>
+<p>Adding moves the train forward. Taking away brings it back. They <strong>undo</strong> each other! Finish four jobs to light up <strong>R Y A N</strong>.</p>
+<p class="lab">How long is today's lesson?</p><div class="row" id="len"></div>
+<p class="lab">How big are the numbers?</p><div class="row" id="big"></div>
+<p class="lab">Pick a job, or start at R</p><div class="row" id="jobs"></div>
+<button class="go" id="begin">Start the train</button>
+</section>
+<section id="game" hidden>
+<h2 id="title"></h2><p id="q"></p><div id="nl"></div><div id="sum"></div><div id="opts"></div>
+<p id="say" aria-live="polite"></p>
+<div class="foot"><button id="home">Station menu</button><button id="read">Read it to me</button><button id="next" class="go">Next</button></div>
+</section>
+</div></main>
+<script>{
+const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),M='−';
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const J=[['R','Undo it'],['Y','Fact family'],['A','Secret station'],['N','Ticket inspector']];
+const MIN={30:[5,6,5,5],60:[10,12,10,10]},CNT={30:[6,3,6,6],60:[12,6,12,12]};
+let S={len:30,max:20,job:0,n:0,stars:0,done:[0,0,0,0],on:0,left:0,cur:null},tries=0,found=[],locked=0;
+const hot=window.claude?.hot;hot?.snapshot(()=>({...S,found,tries}));
+$('wagons').innerHTML=J.map(([c],i)=>{const x=536-(i<4?(4-i)*98:0);return`<rect class="w" id="w${i}" x="${x}" y="138" width="86" height="58" rx="8"/><text class="l" x="${x+43}" y="181">${c}</text><g fill="#2b3946" stroke="#ffcf33" stroke-width="3"><circle cx="${x+20}" cy="208" r="12"/><circle cx="${x+66}" cy="208" r="12"/></g>`}).join('');
+function stat(){
+ J.forEach((_,i)=>$('w'+i).classList.toggle('on',!!S.done[i]));
+ const s=Math.max(0,S.left);
+ $('stat').textContent=S.on?`Stars ${S.stars}  ·  ${S.left>0?Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' left':'Time to move on'}`:`Stars ${S.stars}`}
+setInterval(()=>{if(S.on&&S.left>0){S.left--;stat()}},1000);
+const pick=(el,list,key)=>{$(el).innerHTML=list.map(([v,t])=>`<button data-v="${v}" aria-pressed="${S[key]===v}">${t}</button>`).join('')};
+function menu(){S.on=0;$('start').hidden=false;$('game').hidden=true;
+ pick('len',[[30,'30 minutes'],[60,'1 hour']],'len');pick('big',[[10,'Up to 10'],[20,'Up to 20'],[100,'Up to 100']],'max');
+ pick('jobs',J.map(([c,t],i)=>[i,`${c}: ${t}${S.done[i]?' (done)':''}`]),'job');stat()}
+for(const[e,k]of[['len','len'],['big','max'],['jobs','job']])$(e).onclick=x=>{const b=x.target.closest('button');if(b){S[k]=+b.dataset.v;menu()}};
+function job(i){S.job=i;S.n=0;S.on=1;S.left=MIN[S.len][i]*60;make()}
+$('begin').onclick=()=>job(S.job);$('home').onclick=()=>{hush();menu()};
+// a + b = c, always within the chosen size
+function trio(){const m=S.max;let a,b,c,k=0;do{c=R(m===10?5:m===20?8:30,m);b=m===100?R(3,Math.min(40,c-5)):R(2,c-2);a=c-b}while((a===b||a<1||a+','+b===S.last)&&k++<50);S.last=a+','+b;return[a,b,c]}
+function make(){const[a,b,c]=trio(),add=Math.random()<.5,j=S.job;let q={a,b,c,add};found=[];
+ if(j===0){const s=add?a:c,e=add?c:a,x=add?M:'+',y=add?'+':M;q={...q,s,e,ans:`${x} ${b}`,opts:mix([`${x} ${b}`,`${y} ${b}`,`${x} ${b+1}`,`${y} ${b+1}`])}}
+ if(j===1)q.opts=mix([`${a} + ${b}`,`${b} + ${a}`,`${c} ${M} ${a}`,`${c} ${M} ${b}`,`${a} ${M} ${c}`,`${c} + ${b}`]);
+ if(j===2){const ans=add?a:c,trap=add?c+b:Math.abs(a-b),o=new Set([ans,trap]);while(o.size<4){const v=ans+R(-4,4);if(v>=0)o.add(v)}q={...q,ans:String(ans),opts:mix([...o].map(String))}}
+ if(j===3){const right=Math.random()<.5,real=add?c:a;let off=right?0:mix(S.max===100?[1,-1,10]:[1,-1,2])[0];if(real+off<0)off=1;q={...q,right,real,shown:real+off,ans:right?'Right':'Wrong',opts:['Right','Wrong']}}
+ S.cur=q;tries=0;show()}
+function show(){const q=S.cur,{a,b,c,add}=q,j=S.job;locked=0;$('start').hidden=true;$('game').hidden=false;$('next').hidden=true;
+ $('title').textContent=`${J[j][0]}: ${J[j][1]} (${S.n+1} of ${CNT[S.len][j]})`;$('say').textContent='';$('say').className='';$('nl').innerHTML='';
+ if(j===0){$('q').textContent=`Ryan's train starts at ${q.s}. It goes ${add?'forward':'back'} ${b} and stops at ${q.e}. Which ticket brings it home?`;$('sum').textContent=`${q.s} ${add?'+':M} ${b} = ${q.e}`;line(q.s,q.e,0)}
+ if(j===1){$('q').textContent='Find the four facts that are true for this family.';fam()}
+ if(j===2){$('q').textContent=`I am at a secret station. I ${add?'add':'take away'} ${b} and get to ${add?c:a}. Where did I start?`;$('sum').textContent=`☐ ${add?'+':M} ${b} = ${add?c:a}`}
+ if(j===3){const s=add?a:c;$('q').textContent='Is this ticket right or wrong? Undo it to check. Do you get back to the first number?';$('sum').textContent=`${s} ${add?'+':M} ${b} = ${q.shown}`}
+ $('opts').innerHTML=q.opts.map(o=>`<button data-o="${o}">${o}</button>`).join('');
+ found.forEach(f=>mark(f,'ok'));stat()}
+const mark=(o,k)=>{const b=[...$('opts').children].find(x=>x.dataset.o===o);if(b){b.classList.add(k);b.disabled=true}};
+function fam(){const{a,b,c}=S.cur;$('sum').innerHTML=`<div class="bar"><div style="background:#ffcf33">${c}</div><b><div style="background:#8fd6f5">${a}</div><div style="background:#ffb3a8">${b}</div></b></div><div class="facts">${[0,1,2,3].map(i=>found[i]?`<span class="f">${found[i]} = ${val(found[i])}</span>`:'<span></span>').join('')}</div>`}
+const val=f=>{const[x,o,y]=f.split(' ');return o==='+'?+x+ +y:x-y};
+function line(s,e,back){const w=Math.max(280,$('nl').clientWidth),lo=Math.min(s,e),hi=Math.max(s,e),p=Math.max(1,Math.round((hi-lo)*.25)),x=v=>30+(v-lo+p)/(hi-lo+2*p)*(w-60),A=x(s),B=x(e),m=(A+B)/2;
+ const arc=(f,t,y,col,txt,ty)=>`<path d="M${f} 74Q${m} ${y} ${t} 74" fill="none" stroke="${col}" stroke-width="5" marker-end="url(#h${back})"/><text x="${m}" y="${ty}">${txt}</text>`;
+ const sg=s<e?'+':M,un=s<e?M:'+',d=hi-lo;
+ $('nl').innerHTML=`<svg role="img" aria-label="Number line from ${s} to ${e}"><defs><marker id="h${back}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${back?'#d92d27':'#1f7fb5'}"/></marker></defs><path d="M10 80H${w-10}" stroke="var(--ink)" stroke-width="4"/>${[s,e].map(v=>`<circle cx="${x(v)}" cy="80" r="8" fill="#ffcf33" stroke="var(--ink)" stroke-width="3"/><text x="${x(v)}" y="108">${v}</text>`).join('')}${back?arc(B,A,4,'#d92d27',`${un} ${d}  back home!`,26):arc(A,B,4,'#1f7fb5',`${sg} ${d}`,26)}</svg>`}
+function why(){const{a,b,c,add,shown,right,real}=S.cur,j=S.job;
+ if(j===0)return`${S.cur.e} ${S.cur.ans} = ${S.cur.s}. Back home!`;
+ if(j===2)return add?`Undo + ${b} with ${M} ${b}. ${c} ${M} ${b} = ${a}.`:`Undo ${M} ${b} with + ${b}. ${a} + ${b} = ${c}.`;
+ const s=add?a:c,u=add?shown-b:shown+b;return`${shown} ${add?M:'+'} ${b} = ${u}. ${right?`We are back at ${s}, so it is right.`:`We wanted ${s}, so it is wrong. The answer is ${real}.`}`}
+function hint(){const{b,add,shown}=S.cur;return['Which ticket goes the other way by the same number?','Try again. Start with the whole when you take away.',`Try again. ${add?`It added ${b}, so take ${b} away.`:`It took away ${b}, so add ${b} back.`}`,`Try again. Work out ${shown} ${add?M:'+'} ${b}.`][S.job]}
+$('opts').onclick=e=>{const x=e.target.closest('button');if(!x||x.disabled||locked)return;const o=x.dataset.o,q=S.cur,j=S.job;
+ if(j===1){const{a,b,c}=q,ok=[`${a} + ${b}`,`${b} + ${a}`,`${c} ${M} ${a}`,`${c} ${M} ${b}`].includes(o);
+  if(ok){found.push(o);mark(o,'ok');fam();if(found.length===4)win('All four! They use the same three numbers.');else tell(`Yes! ${o} = ${val(o)}. ${4-found.length} more to find.`,1)}
+  else{tries++;mark(o,'no');tell(hint())}return}
+ if(o===q.ans){mark(o,'ok');win(why())}
+ else{tries++;mark(o,'no');
+  if(j===3||tries>1){mark(q.ans,'ok');end(`Let's look together. ${why()}`)}else tell(hint())}};
+const tell=(t,g)=>{$('say').textContent=t;$('say').className=g?'good':''};
+function win(t){if(!tries)S.stars++;tell((tries?'Good fixing, Ryan! ':mix(['Brilliant, Ryan! ','Super, Ryan! ','You did it, Ryan! '])[0])+t,1);end()}
+function end(t){locked=1;if(t)tell(t);if(S.job===0)line(S.cur.s,S.cur.e,1);
+ if(S.n+1>=CNT[S.len][S.job]){S.done[S.job]=1;const all=S.done.every(Boolean);$('train').classList.remove('cheer');void $('train').getBoundingClientRect();$('train').classList.add('cheer');
+  $('say').textContent+=all?` RYAN is all lit up! You earned ${S.stars} stars.`:` You lit up the letter ${J[S.job][0]}!`;$('next').textContent=all?'Finish':'Next job'}
+ else $('next').textContent='Next';
+ $('next').hidden=false;stat();$('next').focus({preventScroll:true})}
+$('next').onclick=()=>{hush();if(S.n+1>=CNT[S.len][S.job]){const k=[1,2,3,4].map(d=>(S.job+d)%4).find(i=>!S.done[i]);if(k===undefined){S.job=0;menu();S.done=[0,0,0,0];S.stars=0}else job(k)}else{S.n++;make()}};
+const hush=()=>{try{speechSynthesis.cancel()}catch{}};
+if(!('speechSynthesis' in window))$('read').hidden=true;
+$('read').onclick=()=>{try{hush();const t=[$('q').textContent,S.job===1?'':$('sum').textContent,$('say').textContent].join('. ').replaceAll(M,' take away ').replaceAll('+',' add ').replaceAll('☐','what number').replaceAll('=',' equals ');const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}catch{}};
+function boot(d){if(d&&d.cur){({found=[],tries=0}=d);const{found:_,tries:__,...r}=d;S={...S,...r};if(S.on){show();return}}menu()}
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script><script src="../../assets/results.js" defer></script>
+</body></html>
