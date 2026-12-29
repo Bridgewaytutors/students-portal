@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rounding decimals lesson</title>
+<meta name="claude:search" content="An interactive two-hour Year 4 maths lesson on rounding decimals to the nearest whole number. The child rolls a ball down a hill to the nearest whole number, taps and types answers, plays Stand or Sit and a dice race, and finishes with a ten-question badge test. Bright sky-blue, green and yellow pages with a star counter, a timer and a teacher panel that copies the results.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#8fd6f7;--deep:#0f3b66;--ink:#12304d;--sun:#ffd23f;--coral:#e8432e;--grass:#3fa34d;--ok:#1d7a3a;--okl:#d8f3de;--nol:#ffe0db;--pale:#eaf7fe}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--sky);color:var(--ink);font:600 18px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,6vw,52px);max-width:16ch}h2{font-size:clamp(28px,4.5vw,40px)}h3{font-size:22px}
+p{margin:8px 0;max-width:66ch}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border:0;border-radius:14px;padding:10px 20px;font:600 19px/1.2 Fredoka,Nunito,sans-serif;background:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:4px solid var(--deep);outline-offset:2px}
+.go{background:var(--coral);color:#fff}.dark{background:var(--deep);color:#fff}.sun{background:var(--sun)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);color:#fff;padding:10px max(3vw,16px);display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+header .f{font-size:20px}#stars{color:var(--sun)}#timer{background:#ffffff22;color:#fff;min-height:44px;padding:6px 14px}
+#where{flex:1;min-width:140px}
+#steps{display:flex;gap:6px;overflow-x:auto;padding:10px max(3vw,16px);background:#0b2e51}
+#steps button{flex:none;min-height:44px;font-size:16px;padding:6px 14px;background:#ffffff1c;color:#fff}
+#steps button[aria-current=step]{background:var(--sun);color:var(--ink)}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,40px) 16px 24px;min-height:60vh}
+.card{background:#fff;border-radius:24px;padding:clamp(18px,3vw,32px);margin-top:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.mid{justify-content:center;text-align:center}
+.hill{display:block;width:100%;height:auto;max-height:46vh}
+.big{font:700 clamp(56px,11vw,92px)/1 Fredoka,sans-serif;text-align:center;margin:8px 0}
+.q{font:600 clamp(22px,3.4vw,30px)/1.25 Fredoka,sans-serif;text-align:center;margin:8px auto 18px;max-width:28ch}
+.opt{background:var(--pale);border:3px solid #a9d8ef;font-size:22px;min-width:104px}
+.opt.r{background:var(--okl);border-color:var(--ok)}.opt.w{background:var(--nol);border-color:var(--coral)}
+input[type=text]{width:130px;height:60px;border:3px solid var(--deep);border-radius:14px;text-align:center;font:600 28px Fredoka,sans-serif;background:#fff}
+.fb{min-height:32px;text-align:center;margin:16px auto 0}.fb.y{color:var(--ok)}.fb.n{color:#b32a18}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.dots i{width:16px;height:16px;border-radius:50%;background:#d5e4ee}.dots .y{background:var(--ok)}.dots .n{background:var(--coral)}.dots .c{outline:3px solid var(--deep)}
+.digits{display:flex;justify-content:center;align-items:end;gap:4px;font:700 100px/1 Fredoka,sans-serif}.digits button{font:inherit;padding:6px 18px}.digits .on{background:var(--sun)}
+input[type=range]{width:100%;height:44px;accent-color:var(--coral)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px;margin:16px 0}.tiles button{padding:8px 4px;background:var(--pale);font-size:22px}.tiles .r{background:var(--ok);color:#fff}.tiles .w{background:var(--nol)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.pl{border-radius:18px;padding:14px 18px;background:var(--pale)}.pl.on{background:var(--sun)}
+.bar{height:20px;border-radius:10px;background:#fff;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral);transition:width .5s}
+.die{width:84px;height:84px}
+.bq{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-top:2px solid #dcecf5}.bq b{font:600 24px Fredoka,sans-serif}.bq .fb{text-align:left;margin:6px 0 0}
+footer{padding:0 16px 40px;max-width:1040px;margin:auto}.nav{display:flex;justify-content:space-between;gap:12px;margin-bottom:28px}
+details{background:#ffffffcc;border-radius:18px;padding:6px 18px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:600 18px Fredoka}
+textarea{width:100%;min-height:90px;border:2px solid #7fb4d1;border-radius:12px;padding:10px;background:#fff}
+ol li,ul li{margin:5px 0}
+</style>
+<header><span class="f" id="where">Rounding decimals</span><button id="timer" aria-label="Activity timer, tap to start or pause">10:00</button><span class="f" id="stars">0 stars</span></header>
+<nav id="steps" aria-label="Lesson activities"></nav>
+<main id="main"></main>
+<footer>
+<div class="nav"><button id="back">Back</button><button id="next" class="go">Next</button></div>
+<details id="teach"><summary>Teacher panel</summary>
+<p id="tip"></p><h3>Results so far</h3><ul id="res"></ul>
+<label for="note"><b>Your notes on this lesson</b></label><textarea id="note"></textarea>
+<div class="row" style="margin:12px 0"><button class="dark" id="copy">Copy results and notes</button><button id="reset">Start the lesson again</button><span id="msg" role="status"></span></div>
+</details>
+</footer>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const f1=n=>n.toFixed(1),ten=n=>Math.round(n*10)%10,fl=n=>Math.floor(Math.round(n*10)/10),rd=n=>fl(n)+(ten(n)>4?1:0);
+const why=n=>{const o=fl(n),t=ten(n);return t===0?`${f1(n)} is already the whole number ${o}.`:`${f1(n)} is between ${o} and ${o+1}. The tenths digit is ${t}, so `+(t===5?`it is halfway, and halfway goes up to ${o+1}.`:t>5?`it goes up to ${o+1}.`:`the ones digit stays the same: ${o}.`)};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R=(n,q)=>({n,a:rd(n),big:f1(n),q:q||'Round to the nearest whole number'});
+const W=(n,q,u)=>({n,a:rd(n),q,u});
+const UP='Stand: it goes up',ST='Sit: it stays';
+const Q={
+ warm:[{q:'Round 47 to the nearest 10',a:50,h:'47 is between 40 and 50. Which is nearer?'},{q:'Round 132 to the nearest 10',a:130,h:'Look at the ones digit. It is 2.'},{q:'Round 65 to the nearest 10',a:70,h:'65 is halfway. Halfway goes up.'},{q:'Which digit is in the tenths place in 5.8?',a:8,h:'Tenths is the first digit after the decimal point.'},{q:'What is 0.1 more than 3.9?',a:4,dec:1,h:'Add one tenth to 9 tenths. Now you have 10 tenths, which makes a whole.'},{q:'Which is bigger?',opts:['2.7','2.4'],a:'2.7',h:'Both have 2 ones. Compare the tenths.'}],
+ near:[6.2,8.9,1.4,5.5].map(n=>({n,big:f1(n),q:'Which whole number does it roll to?',opts:[''+fl(n),''+(fl(n)+1)],a:''+rd(n)})),
+ prac:[2.1,5.5,8.7,1.9,3.4,7.5,6.2,4.6].map((n,i)=>R(n,(i<3?'Together: ':'On your own: ')+'round to the nearest whole number')),
+ game:[5.1,2.8,9.3,6.5,4.4,7.9,1.2,3.6,8.5,.7].flatMap(n=>[{n,big:f1(n),q:'Stand or sit?',opts:[UP,ST],a:ten(n)>4?UP:ST},R(n,'Now shout the answer and type it')]),
+ trick:[9.6,.4,.8,10.3,19.5,29.9,99.7,12].map(n=>R(n)),
+ word:[W(14.6,'A pencil is 14.6 cm long. How long is it to the nearest centimetre?','cm'),W(4.3,'A cat weighs 4.3 kg. What is that to the nearest kilogram?','kg'),W(2.5,'Megan walks 2.5 km to the beach. What is that to the nearest kilometre?','km'),W(11.4,'It is 11.4 °C in Cardiff. What is that to the nearest degree?','°C'),{q:'A rope is 9.8 m and a ribbon is 3.2 m. Round each one, then estimate the total.',a:13,u:'m',h:'9.8 rounds to 10 and 3.2 rounds to 3. Now add them.'},{q:'Tom runs one race in 18.7 seconds and another in 17.5 seconds. Round each time, then estimate the total.',a:37,u:'seconds',h:'18.7 rounds to 19 and 17.5 rounds to 18. Now add them.'}],
+ det:[{q:'What is the smallest number with one decimal place that rounds to 8?',a:7.5,dec:1,h:'It is less than 8 and exactly halfway.'},{q:'What is the largest number with one decimal place that rounds to 8?',a:8.4,dec:1,h:'8.5 would go up to 9. What is just before it?'},{q:'I round to 3. My tenths digit is 9. What am I?',a:2.9,dec:1,h:'A tenths digit of 9 goes up, so the ones digit is one less than 3.'},{q:'I am less than 10 but I round to 10. My tenths digit is 5. What am I?',a:9.5,dec:1,h:'Which ones digit goes up to 10?'},{q:'4.5 rounds to 4. True or false?',opts:['True','False'],a:'False',h:'What happens at halfway?'}]};
+const B=[R(2.3),R(8.6),R(5.5),R(.9),R(14.2),R(39.8),{q:'Which of these rounds to 7?',opts:['6.4','7.5','6.9','7.8'],a:'6.9',h:'6.9 goes up to 7. The others round to 6, 8 and 8.'},{n:3.4,a:3,q:'A parcel weighs 3.4 kg. What is that to the nearest kilogram?',u:'kg'},{q:'What is the smallest number with one decimal place that rounds to 5?',a:4.5,dec:1,h:'4.5 is halfway between 4 and 5, so it goes up to 5.'},{q:'Ali says 6.3 rounds to 5. What went wrong?',opts:['He took 1 away. The 6 should stay the same.','Nothing. He is right.','He should have gone up to 7.'],a:'He took 1 away. The 6 should stay the same.',h:'The tenths digit is 3, so the ones digit stays the same: 6.'}];
+const T=[
+['Start',2,'Welcome Joan, then press Roll it a few times and ask where he thinks the ball will go. This page follows your written notes, which hold all the answers.'],
+['Warm-up',8,'If he misses the last three questions, spend a few more minutes on tenths: 1 whole = 10 tenths.'],
+['Rounding hill',15,'Say: "This number lives between two whole numbers. Which two? Which is closer?" Ask him to predict before each roll.'],
+['The rule',10,'Say "stays the same", not "rounds down". Children who hear "down" often turn 4.3 into 3. You do 4.3 and 6.8 aloud, then let him do the rest.'],
+['Practice',10,'The first three are together, the last five are his alone. If he gets fewer than 4 of his 5 right, go back to the hill.'],
+['Stand or Sit',10,'He really stands or sits before clicking. At the end, swap roles and get one wrong on purpose.'],
+['Break',5,'Water, stretch, star jumps.'],
+['Tricky ones',10,'Let him try each one before you explain. Zero is a whole number, and one more than 9 is 10.'],
+['Real life',15,'He reads the problem aloud and says the answer in a full sentence with the unit.'],
+['Detective',10,'First find every number that rounds to 6, then answer the clues.'],
+['Dice Dash',10,'You are Player 2. Ask him to explain why he chose his number.'],
+['Badge test',10,'No help until the end. 9 or 10: secure. 6 to 8: redo the missed ones on the hill. 0 to 5: repeat the hill and the rule next class.'],
+['Finish',5,'Ask him to teach the rule back to you using 7.5. The home practice answers are in your written notes.']];
+const QN={warm:'Warm-up',near:'Rounding hill',prac:'Practice',game:'Stand or Sit',trick:'Tricky ones',word:'Real life',det:'Detective'};
+const fresh=()=>({step:0,q:{},b:{a:{},done:false},tiles:[],d:{s:[0,0],t:0,dice:null,pick:null},note:''});
+let S=fresh();
+const KEY='round-dec-1',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}head()};
+
+/* hill */
+const hx=t=>80+480*t,hy=t=>232-150*Math.sin(Math.PI*t)**1.3;
+let hp='M0 232H80';for(let i=0;i<=40;i++)hp+=`L${hx(i/40).toFixed(1)} ${hy(i/40).toFixed(1)}`;hp+='H640V300H0Z';
+const hillSVG=()=>`<svg class="hill" viewBox="0 0 640 300" role="img" aria-label="A hill between two whole numbers with a ball on it"><circle cx="570" cy="52" r="32" fill="#ffd23f"/><path d="M60 62q8-24 32-18q14-22 38-6q26-2 24 24z" fill="#fff"/><path d="${hp}" fill="#3fa34d"/><path d="M320 78V44" stroke="#12304d" stroke-width="4"/><path d="M320 44l34 11l-34 11z" fill="#e8432e"/><g stroke="#fff" stroke-width="3">${[...Array(11)].map((_,i)=>`<path d="M${hx(i/10)} 243v${i%5?10:16}"/>`).join('')}</g><g font-family="Fredoka,sans-serif" font-weight="600" fill="#fff" text-anchor="middle"><text class="lo" x="80" y="288" font-size="30"></text><text class="md" x="320" y="286" font-size="24"></text><text class="hi" x="560" y="288" font-size="30"></text></g><g class="ball"><circle r="29" fill="#e8432e" stroke="#fff" stroke-width="4"/><text text-anchor="middle" y="8" font-family="Fredoka,sans-serif" font-weight="600" font-size="24" fill="#fff"></text></g></svg>`;
+const put=(svg,t)=>$('.ball',svg).setAttribute('transform',`translate(${hx(t)} ${hy(t)-31})`);
+function setHill(svg,n,roll){const o=fl(n),t=ten(n)/10,k=svg.k=(svg.k||0)+1;$('.lo',svg).textContent=o;$('.hi',svg).textContent=o+1;$('.md',svg).textContent=o+'.5';$('.ball text',svg).textContent=f1(n);put(svg,t);
+ if(!roll)return;const e=t>=.5?1:0;if(calm){put(svg,e);return}
+ const s=performance.now(),go=now=>{if(svg.k!==k||!svg.isConnected)return;const p=Math.min(1,Math.max(0,(now-s)/900));put(svg,t+(e-t)*p*p);if(p<1)requestAnimationFrame(go)};requestAnimationFrame(go)}
+
+/* one-at-a-time quiz */
+function quiz(box,key,hook){
+ const qs=Q[key],st=S.q[key]||(S.q[key]={i:0,r:[]});
+ const draw=focus=>{
+  const dots=`<div class="dots" aria-hidden="true">${qs.map((_,j)=>`<i class="${j<st.r.length?(st.r[j]?'y':'n'):''} ${j===st.i?'c':''}"></i>`).join('')}</div>`;
+  if(st.i>=qs.length){const n=st.r.filter(Boolean).length;box.innerHTML=dots+`<p class="q">${n} out of ${qs.length} right first time</p><div class="row mid"><button class="sun" data-again>Do these again</button></div>`;$('[data-again]',box).onclick=()=>{S.q[key]=null;delete S.q[key];save();quiz(box,key,hook)};return}
+  const q=qs[st.i];let tries=0,over=false;
+  box.innerHTML=dots+(q.big?`<div class="big">${q.big}</div>`:'')+`<p class="q">${q.q}</p><form class="row mid">${q.opts?q.opts.map(o=>`<button type="button" class="opt" value="${o}">${o}</button>`).join(''):`<input type="text" id="a-${key}" inputmode="decimal" autocomplete="off" aria-label="Your answer">${q.u?`<span class="f">${q.u}</span>`:''}<button class="dark">Check</button>`}</form><p class="fb" role="status"></p><div class="help"></div><div class="row mid"><button class="go" data-n hidden>${st.i+1<qs.length?'Next question':'See my score'}</button></div>`;
+  const fb=$('.fb',box),nx=$('[data-n]',box),inp=$('input',box);
+  const say=(c,t)=>{fb.className='fb '+c;fb.textContent=t};
+  const show=roll=>{if(q.n==null)return;if(hook)return hook(q.n,roll);const h=$('.help',box);if(!h.firstChild)h.innerHTML=hillSVG();setHill(h.firstChild,q.n,roll)};
+  const mark=(ok,b)=>{if(over)return;tries++;if(tries===1){st.r[st.i]=ok;save()}
+   if(ok){over=true;b&&b.classList.add('r');say('y',(tries===1?'Yes! ':'You got there. ')+(q.n!=null?why(q.n):''));hook&&show(true)}
+   else if(tries<2&&!(q.opts&&q.opts.length<3)){b&&b.classList.add('w');say('n','Not yet. '+(q.h||'Look at the tenths digit. Is it 5 or more?'));show(false)}
+   else{over=true;b&&b.classList.add('w');$$('.opt',box).forEach(x=>x.value===''+q.a&&x.classList.add('r'));say('n',`The answer is ${q.a}${q.u?' '+q.u:''}. `+(q.n!=null?why(q.n):q.h));show(true)}
+   if(over){nx.hidden=false;$$('form button,form input',box).forEach(x=>x.disabled=true);nx.focus({preventScroll:true})}};
+  $$('.opt',box).forEach(b=>b.onclick=()=>mark(b.value===''+q.a,b));
+  $('form',box).onsubmit=e=>{e.preventDefault();if(!inp||over)return;const v=inp.value.trim().replace(',','.');if(!/^\d*\.?\d+$/.test(v))return say('n','Type a number first.');if(!q.dec&&v.includes('.'))return say('n','Write a whole number, with no decimal point.');mark(+v===q.a);if(!over)inp.select()};
+  nx.onclick=()=>{st.i++;save();draw(true)};
+  if(hook&&q.n!=null)hook(q.n,false);
+  if(focus&&inp)inp.focus({preventScroll:true})};
+ if(st.r.length>st.i)st.i=st.r.length;draw(false)}
+const quizPage=(key,h,p)=>m=>{m.innerHTML=`<h2>${h}</h2><p>${p}</p><section class="card"></section>`;quiz($('.card',m),key)};
+
+const V=[
+m=>{m.innerHTML=`<h1>Where will the ball roll, Joan?</h1><p>Every decimal sits on a hill between two whole numbers. Today you will find out which way it rolls.</p>${hillSVG()}<div class="row mid" style="margin-top:14px"><button class="go" id="roll">Roll it</button><button id="new">New number</button></div><p class="fb f" id="hs" role="status"></p>`;let n=3.7;const s=$('.hill',m);setHill(s,n);$('#roll').onclick=()=>{setHill(s,n,true);$('#hs').textContent=`${f1(n)} rolls to ${rd(n)}.`};$('#new').onclick=()=>{let x;do x=(Math.floor(Math.random()*9)*10+1+Math.floor(Math.random()*9))/10;while(x===n);n=x;setHill(s,n);$('#hs').textContent='Which way will it go?'}},
+quizPage('warm','Warm-up','Six quick ones to wake up your brain.'),
+m=>{m.innerHTML=`<h2>The rounding hill</h2><p>Slide the ball, guess where it will go, then roll it. The flag marks halfway.</p>${hillSVG()}<div class="card"><div class="row"><button id="dn" class="sun" aria-label="Lower whole number">− 1</button><label for="sl" style="flex:1 1 200px">Move the ball by tenths<input type="range" id="sl" min="0" max="9" step="1" value="2"></label><button id="up" class="sun" aria-label="Higher whole number">+ 1</button><button class="go" id="roll">Roll it</button></div><p class="fb" id="hs" role="status"></p></div><section class="card" id="nq"></section>`;
+ const s=$('.hill',m);let o=3;const n=()=>o+ +$('#sl').value/10,set=()=>{setHill(s,n());$('#hs').textContent=ten(n())?`${f1(n())}: ${ten(n())} jumps back to ${o}, ${10-ten(n())} jumps on to ${o+1}`:`${f1(n())} is already a whole number`};
+ $('#sl').oninput=set;$('#dn').onclick=()=>{o=Math.max(0,o-1);set()};$('#up').onclick=()=>{o=Math.min(98,o+1);set()};$('#roll').onclick=()=>{setHill(s,n(),true);$('#hs').textContent=why(n())};
+ quiz($('#nq'),'near',(x,r)=>setHill(s,x,r));set()},
+m=>{m.innerHTML=`<h2>The tenths rule</h2><div class="two" style="margin-top:16px"><div class="pl on"><h3>0, 1, 2, 3, 4</h3>The ones digit stays the same.</div><div class="pl on"><h3>5, 6, 7, 8, 9</h3>The ones digit goes up by 1.</div></div><section class="card"><div class="row mid" id="pick"></div><div id="mach"></div></section>`;
+ const L=[4.3,6.8,7.6,2.5,9.1];const run=n=>{$('#pick').innerHTML='<span>Choose a number:</span>'+L.map(x=>`<button class="${x===n?'sun':'opt'}" value="${x}">${f1(x)}</button>`).join('');$$('#pick button').forEach(b=>b.onclick=()=>run(+b.value));
+ const k=$('#mach');k.innerHTML=`<p class="q" id="ask">Tap the digit that decides</p><div class="digits"><button data-d="o">${fl(n)}</button><span>.</span><button data-d="t">${ten(n)}</button></div><div class="row mid" id="ch" style="margin-top:18px"></div><p class="fb" role="status"></p>`;
+ const fb=$('.fb',k),say=(c,t)=>{fb.className='fb '+c;fb.textContent=t};
+ $('[data-d=o]',k).onclick=()=>say('n','That is the ones digit. Look just after the decimal point.');
+ $('[data-d=t]',k).onclick=e=>{e.currentTarget.classList.add('on');$$('.digits button',k).forEach(b=>b.disabled=true);say('y',`Yes, ${ten(n)} is the tenths digit.`);$('#ask').textContent=`What does ${ten(n)} tell the ${fl(n)} to do?`;
+  $('#ch').innerHTML='<button class="opt" value="0">Stay the same</button><button class="opt" value="1">Go up by 1</button>';
+  $$('#ch button').forEach(b=>b.onclick=()=>{if(+b.value!==(ten(n)>4?1:0)){b.classList.add('w');return say('n','Check the yellow boxes above.')}
+   $('#ch').innerHTML='';$('#ask').textContent=`${f1(n)} rounds to`;$('.digits',k).innerHTML=`<span style="color:var(--coral)">${rd(n)}</span>`;say('y','Say it: '+why(n))})}};run(4.3)},
+quizPage('prac','Your turn','Look at the tenths digit, decide, then type the whole number.'),
+quizPage('game','Stand or Sit','Stand up if the ones digit goes up. Stay sitting if it stays the same. One star for the move and one for the answer.'),
+m=>{m.innerHTML=`<h2>Brain break</h2><p>Get a drink, have a stretch, then do ten star jumps.</p><section class="card" style="text-align:center"><div class="big" id="j">0</div><button class="sun" id="jump">Count a star jump</button><p class="fb y" id="jf" role="status"></p></section>`;let c=0;$('#jump').onclick=()=>{c++;$('#j').textContent=c;$('#jf').textContent=c>=10?'Ten done! Ready for the second hour.':''}},
+quizPage('trick','Tricky ones','The rule is the same, but these numbers try to catch you out.'),
+quizPage('word','Rounding in real life','Read each problem aloud and find the decimal.'),
+m=>{m.innerHTML=`<h2>Rounding detective</h2><section class="card"><h3>The answer is 6. Find every number that rounds to it.</h3><div class="tiles">${[...Array(20)].map((_,i)=>`<button value="${50+i}">${f1((50+i)/10)}</button>`).join('')}</div><p class="fb" id="tf" role="status"></p></section><section class="card" id="dq"></section>`;
+ const ok=v=>v>=55&&v<=64,tell=()=>{const n=S.tiles.length;$('#tf').className='fb y';$('#tf').textContent=n===10?'All ten found: from 5.5 up to 6.4.':`${n} of 10 found`};
+ $$('.tiles button').forEach(b=>{const v=+b.value;if(S.tiles.includes(v))b.classList.add('r');b.onclick=()=>{if(ok(v)){if(!S.tiles.includes(v))S.tiles.push(v);b.classList.add('r');save();tell()}else{b.classList.add('w');$('#tf').className='fb n';$('#tf').textContent=why(v/10)}}});tell();quiz($('#dq'),'det')},
+dash,badge,
+m=>{const n=stars();m.innerHTML=`<h2>${n} stars. Well done, Joan!</h2><section class="card"><h3>Remember</h3><ul><li>Look at the tenths digit, just after the decimal point.</li><li>0, 1, 2, 3 or 4: the ones digit stays the same. 6.2 rounds to 6.</li><li>5, 6, 7, 8 or 9: the ones digit goes up by 1. 6.8 rounds to 7.</li><li>Halfway goes up. 6.5 rounds to 7.</li></ul></section>
+ <section class="card"><h3>Home practice</h3><p>Write your answers on paper.</p><p><b>A. Round to the nearest whole number</b></p><p>1.4, &nbsp;3.8, &nbsp;7.1, &nbsp;9.5, &nbsp;6.6, &nbsp;0.3, &nbsp;25.7, &nbsp;49.9</p><p><b>B. Which of these round to 4?</b></p><p>3.4, &nbsp;3.5, &nbsp;4.4, &nbsp;4.5, &nbsp;3.9, &nbsp;4.1</p><p><b>C. Solve</b></p><ol><li>A hamster runs 5.6 m. What is that to the nearest metre?</li><li>A bottle holds 1.5 litres. What is that to the nearest litre?</li><li>Two planks are 2.7 m and 4.2 m long. Round each one, then estimate the total length.</li></ol><p><b>D. Challenge</b></p><p>Write all ten numbers with one decimal place that round to 9.</p></section>`}];
+
+const pip={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const die=v=>`<svg class="die" viewBox="0 0 84 84" role="img" aria-label="Dice showing ${v}"><rect x="3" y="3" width="78" height="78" rx="16" fill="#fff" stroke="#12304d" stroke-width="4"/>${pip[v].map(p=>`<circle cx="${20+p%3*22}" cy="${20+Math.floor(p/3)*22}" r="7.5" fill="#e8432e"/>`).join('')}</svg>`;
+function dash(m){const d=S.d,N=['Joan','Player 2'],win=d.s.findIndex(x=>x>=30);
+ m.innerHTML=`<h2>Dice Dash</h2><p>Roll two dice and choose your decimal. Its rounded number is your score. First to 30 wins.</p><div class="two" style="margin-top:14px">${N.map((x,i)=>`<div class="pl ${win<0&&d.t===i?'on':''}"><h3>${x}: ${d.s[i]}</h3><div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,d.s[i]/30*100)}%"></i></div></div>`).join('')}</div><section class="card" style="text-align:center" id="t"></section>`;
+ const t=$('#t'),re=()=>{save();dash(m)};
+ if(win>=0){t.innerHTML=`<p class="q">${N[win]} wins!</p><button class="sun">Play again</button>`;$('button',t).onclick=()=>{S.d=fresh().d;re()};return}
+ if(!d.dice){t.innerHTML=`<p class="q">${N[d.t]}, it is your turn</p><button class="go">Roll the dice</button>`;$('button',t).onclick=()=>{d.dice=[0,0].map(()=>1+Math.floor(Math.random()*6));re();$('#t button').focus({preventScroll:true})};return}
+ const [a,b]=d.dice,dice=`<div class="row mid">${die(a)}${die(b)}</div>`;
+ if(d.pick==null){t.innerHTML=dice+`<p class="q">Which number will you make?</p><div class="row mid">${[...new Set([a*10+b,b*10+a])].map(v=>`<button class="opt" value="${v}">${f1(v/10)}</button>`).join('')}</div>`;$$('button',t).forEach(x=>x.onclick=()=>{d.pick=+x.value;re()});return}
+ const n=d.pick/10;t.innerHTML=dice+`<p class="q">What does ${f1(n)} round to?</p><div class="row mid">${[fl(n),fl(n)+1].map(v=>`<button class="opt" value="${v}">${v}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+ $$('button',t).forEach(x=>x.onclick=()=>{if(+x.value!==rd(n)){x.classList.add('w');$('.fb',t).className='fb n';$('.fb',t).textContent='Try again. '+why(n);return}d.s[d.t]+=rd(n);d.t=1-d.t;d.dice=d.pick=null;re()})}
+
+const good=(q,v)=>v!=null&&v!==''&&(q.opts?v===q.a:+(''+v).replace(',','.')===q.a);
+const bscore=()=>B.filter((q,i)=>good(q,S.b.a[i])).length;
+function badge(m){const b=S.b;let warned=false;
+ m.innerHTML=`<h2>Badge test</h2><p>Ten questions, all on your own. You will see your score at the end.</p><form class="card" id="bf">${b.done?`<p class="q">${bscore()} out of 10. ${bscore()>8?'You earned the rounding badge!':bscore()>5?'Nearly there. Look at the ones in red.':'Good effort. We will practise these again.'}</p>`:''}${B.map((q,i)=>{const g=good(q,b.a[i]);return `<div class="bq"><b>${i+1}</b><div><div>${q.big?'Round '+q.big+' to the nearest whole number':q.q}</div><div class="row" style="margin-top:8px">${q.opts?q.opts.map((o,j)=>`<button type="button" class="opt ${b.done?(o===q.a?'r':b.a[i]===o?'w':''):b.a[i]===o?'sun':''}" data-i="${i}" data-j="${j}" aria-pressed="${b.a[i]===o}" ${b.done?'disabled':''}>${o}</button>`).join(''):`<input type="text" id="b${i}" data-i="${i}" inputmode="decimal" autocomplete="off" aria-label="Answer ${i+1}" ${b.done?'disabled':''}>${q.u||''}`}</div>${b.done?`<p class="fb ${g?'y':'n'}">${g?'Correct. ':`Answer: ${q.a}. `}${q.n!=null?why(q.n):q.h}</p>`:''}</div></div>`}).join('')}<p class="fb n" id="bm" role="status"></p><div class="row mid">${b.done?'<button type="button" class="sun" id="ba">Take the test again</button>':'<button class="go">Finish the test</button>'}</div></form>`;
+ $$('input',m).forEach(x=>{x.value=b.a[x.dataset.i]??'';x.oninput=()=>{b.a[x.dataset.i]=x.value.trim();save()}});
+ $$('.opt',m).forEach(x=>x.onclick=()=>{b.a[x.dataset.i]=B[x.dataset.i].opts[x.dataset.j];$$(`[data-i="${x.dataset.i}"]`,m).forEach(y=>{y.classList.toggle('sun',y===x);y.setAttribute('aria-pressed',y===x)});save()});
+ $('#bf').onsubmit=e=>{e.preventDefault();if(b.done)return;const n=B.filter((_,i)=>!b.a[i]).length;if(n&&!warned){warned=true;$('#bm').textContent=`${n} still blank. Fill them in, or press Finish again.`;return}b.done=true;save();badge(m);scrollTo(0,0)};
+ const r=$('#ba');if(r)r.onclick=()=>{S.b=fresh().b;save();badge(m);scrollTo(0,0)}}
+
+const stars=()=>Object.values(S.q).reduce((a,x)=>a+x.r.filter(Boolean).length,0)+(S.b.done?bscore():0);
+const lines=()=>[...Object.keys(QN).filter(k=>S.q[k]&&S.q[k].r.length).map(k=>{const r=S.q[k].r,miss=r.flatMap((ok,i)=>ok?[]:[(Q[k][i].big?Q[k][i].big+': ':'')+Q[k][i].q]);return `${QN[k]}: ${r.filter(Boolean).length} of ${r.length} right first time${r.length<Q[k].length?` (${Q[k].length} in all)`:''}${miss.length?'. Missed: '+miss.join('; '):''}`}),...(S.b.done?[`Badge test: ${bscore()} of 10${bscore()<10?'. Missed questions '+B.map((q,i)=>good(q,S.b.a[i])?0:i+1).filter(Boolean).join(', '):''}`]:[])];
+function head(){const n=stars();$('#stars').textContent=n+(n===1?' star':' stars');const l=lines();$('#res').innerHTML=(l.length?l:['No questions answered yet']).map(x=>`<li>${x}</li>`).join('')}
+
+let left=0,end=0,tick=0;
+const clock=()=>{const s=end?Math.max(0,Math.round((end-Date.now())/1000)):left;$('#timer').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`+(end?'':s?' start':' done');if(end&&!s){left=0;stop()}};
+const stop=()=>{clearInterval(tick);end=0;clock()};
+$('#timer').onclick=()=>{if(end){left=Math.max(0,Math.round((end-Date.now())/1000));stop()}else{if(!left)left=T[S.step][1]*60;end=Date.now()+left*1000;clearInterval(tick);tick=setInterval(clock,500);clock()}};
+
+function show(i,top){S.step=Math.max(0,Math.min(T.length-1,i));const t=T[S.step];$('#where').textContent=t[0];$('#tip').textContent=t[2];left=t[1]*60;stop();
+ $('#steps').innerHTML=T.map((x,j)=>`<button data-s="${j}" ${j===S.step?'aria-current="step"':''}>${x[0]}</button>`).join('');$$('#steps button').forEach(b=>b.onclick=()=>show(+b.dataset.s,1));
+ const c=$('#steps [aria-current]'),w=$('#steps');w.scrollLeft=c.offsetLeft-w.clientWidth/2+c.offsetWidth/2;
+ $('#back').style.visibility=S.step?'visible':'hidden';$('#next').style.visibility=S.step<T.length-1?'visible':'hidden';if(S.step<T.length-1)$('#next').textContent='Next: '+T[S.step+1][0];
+ V[S.step]($('#main'));save();if(top)scrollTo(0,0)}
+$('#back').onclick=()=>show(S.step-1,1);$('#next').onclick=()=>show(S.step+1,1);
+$('#note').oninput=e=>{S.note=e.target.value;save()};
+$('#copy').onclick=async()=>{const x=['Joan: rounding decimals to the nearest whole number',...lines(),S.note&&'Notes: '+S.note].filter(Boolean).join('\n');try{await navigator.clipboard.writeText(x);$('#msg').textContent='Copied'}catch(e){$('#note').value=S.note=x;$('#note').select();save();$('#msg').textContent='Could not copy. The text is in the notes box, ready to select.'}};
+let sure=0;$('#reset').onclick=e=>{if(!sure){sure=1;e.target.textContent='Tap again to clear all answers';setTimeout(()=>{sure=0;e.target.textContent='Start the lesson again'},4000);return}sure=0;e.target.textContent='Start the lesson again';S=fresh();$('#note').value='';show(0,1)};
+const start=d=>{let o=d&&d.q?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o&&o.q)S={...fresh(),...o};$('#note').value=S.note;show(S.step)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+<script src="../../assets/results.js" defer></script>
+</body>
+</html>
