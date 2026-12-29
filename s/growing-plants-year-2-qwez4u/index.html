@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growing plants</title>
+<meta name="claude:search" content="A colourful, game-based Year 2 science lesson about plants. Children tap the parts of a plant, sort seeds and bulbs, put a bean's growing steps in order, run a plant-growing experiment with water, light and warmth, and play plant doctor. Includes a teacher's notes page with objectives, vocabulary and a lesson plan. Part 2 of a primary environment series, like an interactive science worksheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ec,#1d1a10);--card:light-dark(#fff,#2b2616);--ink:light-dark(#2c2410,#f6efdc);--soft:light-dark(#6b5d3a,#c9bb94);--leaf:light-dark(#2f8f46,#4cc16a);--soil:#8a5a2b;--sky:light-dark(#ffe39a,#4a3d14);--sun:#ffb020;--berry:#e8465a;--line:light-dark(#f0e2c0,#40381f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sky)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end;padding-top:22px}
+header h1{font-size:clamp(36px,7vw,54px);color:light-dark(#3d2a05,#fff3cf)}
+.part{display:inline-block;background:var(--leaf);color:#fff;font-weight:800;border-radius:99px;padding:4px 12px;font-size:14px;margin-bottom:8px}
+header p{margin:8px 0 0;font-weight:700;color:light-dark(#5a4310,#f0dfae)}
+.stars{display:inline-flex;gap:8px;align-items:center;margin:14px 0 20px;background:var(--card);padding:8px 16px;border-radius:99px;font-weight:800;font-size:18px}
+header svg{width:100%;height:auto;display:block}
+@media(max-width:620px){header .wrap{grid-template-columns:1fr}header svg{max-height:210px}}
+</style>
+<header>
+  <div class="wrap">
+    <div>
+      <span class="part">Part 2</span>
+      <h1>Growing plants</h1>
+      <p>Year 2 science: how seeds and bulbs grow, and what plants need</p>
+      <div class="stars"><span aria-hidden="true">⭐</span> <span id="starCount">0</span> stars</div>
+    </div>
+    <svg viewBox="0 0 400 230" role="img" aria-label="A sun shining and rain falling on a row of plants growing from seed to flower">
+      <circle cx="340" cy="45" r="28" fill="#ffb020"/>
+      <ellipse cx="90" cy="40" rx="42" ry="16" fill="#fff"/><ellipse cx="118" cy="32" rx="26" ry="15" fill="#fff"/>
+      <g stroke="#4fb3e0" stroke-width="4" stroke-linecap="round"><path d="M70 66l-5 12M95 66l-5 12M120 66l-5 12M83 88l-5 12M108 88l-5 12"/></g>
+      <rect x="0" y="178" width="400" height="52" fill="#8a5a2b"/>
+      <ellipse cx="50" cy="188" rx="9" ry="6" fill="#e9c27a"/>
+      <path d="M130 178v-18" stroke="#2f8f46" stroke-width="5"/><ellipse cx="122" cy="158" rx="9" ry="5" fill="#4cc16a"/><ellipse cx="138" cy="158" rx="9" ry="5" fill="#4cc16a"/>
+      <path d="M130 178v18M130 190l-8 8M130 190l8 8" stroke="#f3e2b5" stroke-width="2"/>
+      <path d="M215 178v-50" stroke="#2f8f46" stroke-width="6"/><ellipse cx="200" cy="150" rx="15" ry="7" fill="#4cc16a" transform="rotate(-20 200 150)"/><ellipse cx="230" cy="140" rx="15" ry="7" fill="#4cc16a" transform="rotate(20 230 140)"/>
+      <path d="M310 178v-85" stroke="#2f8f46" stroke-width="7"/><ellipse cx="292" cy="140" rx="18" ry="8" fill="#4cc16a" transform="rotate(-20 292 140)"/><ellipse cx="328" cy="125" rx="18" ry="8" fill="#4cc16a" transform="rotate(20 328 125)"/>
+      <g fill="#ffcf33"><circle cx="310" cy="72" r="13"/><circle cx="310" cy="96" r="13"/><circle cx="298" cy="84" r="13"/><circle cx="322" cy="84" r="13"/></g><circle cx="310" cy="84" r="10" fill="#7a4a12"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--leaf)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px}
+nav button{flex:none;border:0;border-radius:99px;padding:10px 16px;min-height:44px;background:rgba(255,255,255,.2);color:#fff;font-weight:800}
+nav button[aria-selected=true]{background:var(--sun);color:#3a2a00}
+main{padding-block:22px 40px}
+section[hidden]{display:none}
+.learn{background:var(--card);border-radius:22px;padding:20px;border:3px solid var(--line);margin-bottom:18px}
+.learn h2{font-size:clamp(28px,5vw,38px);color:var(--leaf);margin-bottom:8px}
+.learn p{margin:6px 0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.facts span{background:var(--bg);border-radius:14px;padding:8px 12px;font-weight:700}
+.game{background:var(--card);border-radius:22px;padding:20px;border:3px solid var(--sun)}
+.game h3{font-size:26px;margin-bottom:4px}
+.hint{color:var(--soft);margin:0 0 12px}
+.big{font-size:clamp(70px,16vw,110px);text-align:center;line-height:1.1;margin:6px 0 0}
+.name{text-align:center;font-weight:800;font-size:24px;margin-bottom:14px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.choices button{border:3px solid var(--line);background:var(--bg);border-radius:18px;padding:12px 8px;min-height:60px;font-weight:800;font-size:17px;transition:transform .15s}
+.choices button:hover{transform:translateY(-2px)}
+.choices button .e{display:block;font-size:32px}
+.choices button[aria-pressed=true]{border-color:var(--leaf);background:light-dark(#dcf5d9,#1d4a26)}
+.fb{min-height:56px;margin-top:14px;padding:12px 14px;border-radius:16px;font-weight:700}
+.fb.ok{background:light-dark(#dcf5d9,#1d4a26)}.fb.no{background:light-dark(#ffe1e4,#4a1d24)}
+.fb:empty{background:none;padding:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.prog{color:var(--soft);font-weight:700}
+.next{border:0;background:var(--leaf);color:#fff;border-radius:99px;padding:12px 22px;min-height:48px;font-weight:800}
+.done{text-align:center;padding:20px 0}
+.done .big{font-size:80px}
+.pop{position:fixed;left:50%;top:40%;font-size:60px;pointer-events:none;animation:pop 1s ease-out forwards;z-index:9}
+@keyframes pop{0%{transform:translate(-50%,0) scale(.5);opacity:1}100%{transform:translate(-50%,-120px) scale(1.4);opacity:0}}
+.plant{display:block;width:100%;max-width:340px;margin:0 auto}
+.plant [data-p]{cursor:pointer}
+.plant [data-p]:hover{filter:brightness(1.15)}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:620px){.sim{grid-template-columns:1fr}}
+.found{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.found span{border-radius:12px;padding:6px 10px;background:var(--bg);font-weight:700;opacity:.45}
+.found span.on{opacity:1;background:light-dark(#dcf5d9,#1d4a26)}
+</style>
+<nav aria-label="Lesson parts"><div class="wrap" id="tabs" role="tablist"></div></nav>
+
+<main class="wrap" id="main">
+
+<section id="s-parts" data-label="1 Plant parts">
+  <div class="learn">
+    <h2>Parts of a plant</h2>
+    <p>Every part of a plant has a job to do.</p>
+    <div class="facts"><span>🟤 Roots drink water and hold the plant in the soil</span><span>🟢 The stem carries water up and holds the plant tall</span><span>🍃 Leaves use sunlight to make food</span><span>🌼 Flowers make seeds</span></div>
+  </div>
+  <div class="game" id="g-parts"></div>
+</section>
+
+<section id="s-seed" data-label="2 Seed or bulb?" hidden>
+  <div class="learn">
+    <h2>Seeds and bulbs</h2>
+    <p>New plants can grow from a <b>seed</b> or from a <b>bulb</b>.</p>
+    <p>A <b>seed</b> is small and hard, with a baby plant and its food inside. A <b>bulb</b> is bigger and round, made of layers, like an onion. Bulbs store food under the ground over winter.</p>
+  </div>
+  <div class="game" id="g-seed"></div>
+</section>
+
+<section id="s-grow" data-label="3 Bean's journey" hidden>
+  <div class="learn">
+    <h2>How a seed grows</h2>
+    <p>When a seed gets water and warmth it starts to grow. This is called <b>germination</b>.</p>
+    <p>First the <b>root</b> grows down, then the <b>shoot</b> grows up towards the light. A small young plant is called a <b>seedling</b>. When it is fully grown it can make flowers and new seeds.</p>
+  </div>
+  <div class="game" id="g-grow"></div>
+</section>
+
+<section id="s-sim" data-label="4 Grow it!" hidden>
+  <div class="learn">
+    <h2>What do plants need?</h2>
+    <p>To grow and stay healthy, plants need <b>water</b>, <b>light</b> and the right <b>temperature</b> (not too cold).</p>
+    <p>Let's do an experiment! Choose what the plant gets, then grow it for a week and see what happens.</p>
+  </div>
+  <div class="game" id="g-sim"></div>
+</section>
+
+<section id="s-doc" data-label="5 Plant doctor" hidden>
+  <div class="learn">
+    <h2>Be a plant doctor</h2>
+    <p>Sick plants show us what they are missing. Droopy plants need <b>water</b>. Pale, yellow plants need <b>light</b>. Seeds that won't grow may be too <b>cold</b>.</p>
+  </div>
+  <div class="game" id="g-doc"></div>
+</section>
+
+<style>
+.notes{background:var(--card);border-radius:22px;padding:20px;border:3px solid var(--line)}
+.notes h2{font-size:34px;color:var(--leaf)}
+.notes h3{font-size:22px;margin:18px 0 6px}
+.notes ul,.notes ol{margin:0;padding-left:22px}
+.notes li{margin:4px 0}
+.plan{display:grid;gap:8px}
+.plan div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;background:var(--bg);border-radius:12px;padding:10px 12px}
+.plan b{color:var(--leaf)}
+</style>
+<section id="s-notes" data-label="Teacher's notes" hidden>
+  <div class="notes">
+    <h2>Teacher's notes</h2>
+    <p>England National Curriculum, Year 2 science: <b>Plants</b>. Part 2 of the environment series, after <i>Our living world</i>. About 2 hours.</p>
+
+    <h3>Learning objectives</h3>
+    <ul>
+      <li>Observe and describe how seeds and bulbs grow into mature plants.</li>
+      <li>Find out and describe how plants need water, light and a suitable temperature to grow and stay healthy.</li>
+      <li>Recap from Year 1: name the basic parts of a plant (roots, stem, leaves, flower).</li>
+    </ul>
+
+    <h3>Key words</h3>
+    <p>seed, bulb, root, stem, leaf, flower, germinate, shoot, seedling, healthy, wilt, light, water, temperature</p>
+
+    <h3>Lesson plan</h3>
+    <div class="plan">
+      <div><b>10 min</b><span>Warm-up recap from Part 1: "Is a plant alive? How do you know?" (It grows, needs water, makes seeds.)</span></div>
+      <div><b>15 min</b><span>Game 1: Plant parts. Ask her to point to the same parts on a real plant or a picture.</span></div>
+      <div><b>15 min</b><span>Game 2: Seed or bulb. If you have them, show a real bean, an onion and a garlic clove to touch.</span></div>
+      <div><b>20 min</b><span>Game 3: Bean's journey. Then she draws the steps as a 4-picture strip with arrows.</span></div>
+      <div><b>20 min</b><span>Game 4: Grow it! Ask her to predict before each test: "What will happen with no light?"</span></div>
+      <div><b>15 min</b><span>Game 5: Plant doctor. She explains each answer in a full sentence: "The plant needs ___ because ___."</span></div>
+      <div><b>15 min</b><span>Start the real experiment (below) and count her stars.</span></div>
+    </div>
+
+    <h3>Real experiment to start in class</h3>
+    <p>Put a dry bean on wet cotton wool or kitchen paper in a clear cup or zip bag, so she can watch the root and shoot. Set up a second one with no water. Check both each class and draw what you see.</p>
+
+    <h3>Questions to check understanding</h3>
+    <ol>
+      <li>Which part of the plant drinks the water?</li>
+      <li>How is a bulb different from a seed?</li>
+      <li>Which grows first from a bean: the root or the shoot?</li>
+      <li>What three things does a plant need to grow well?</li>
+      <li>What would happen to a plant left in a dark cupboard?</li>
+    </ol>
+
+    <h3>Watch out for</h3>
+    <ul>
+      <li>Many children think plants need soil to grow. Seeds can germinate on wet cotton wool, because the seed has its own food inside at first.</li>
+      <li>Plants don't "eat" soil. They make their own food in their leaves using sunlight.</li>
+      <li>Seeds don't need light to germinate, but the seedling needs light to keep growing healthily.</li>
+    </ul>
+
+    <h3>Homework idea</h3>
+    <p>Look for 3 plants at home or outside. Draw one and label its roots (if you can see them), stem, leaves and flower.</p>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const S={stars:0,done:{}};
+const $=id=>document.getElementById(id);
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+let actx;
+function tone(f,t0,dur,vol,type){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type=type;g.gain.setValueAtTime(vol,actx.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+t0+dur);o.connect(g).connect(actx.destination);o.start(actx.currentTime+t0);o.stop(actx.currentTime+t0+dur)}
+function beep(ok){try{actx=actx||new AudioContext();if(ok){tone(660,0,.3,.15,'triangle');tone(880,.12,.33,.12,'triangle')}else tone(200,0,.3,.15,'sine')}catch(e){}}
+function star(){S.stars++;$('starCount').textContent=S.stars;const p=document.createElement('div');p.className='pop';p.textContent='⭐';document.body.appendChild(p);setTimeout(()=>p.remove(),1000)}
+function finish(key,el,msg){S.done[key]=1;drawTabs();el.innerHTML=`<div class="done"><div class="big">🏆</div><h3>${msg}</h3><p class="hint">You have ${S.stars} stars so far!</p><button class="next" data-again>Play again</button></div>`;el.querySelector('[data-again]').onclick=()=>games[key]()}
+
+const secs=[...document.querySelectorAll('main section')];
+let cur='s-parts';
+function drawTabs(){$('tabs').innerHTML=secs.map(s=>`<button role="tab" aria-selected="${s.id===cur}" data-s="${s.id}">${s.dataset.label}${S.done[s.id]?' ✅':''}</button>`).join('')}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.s;secs.forEach(s=>s.hidden=s.id!==cur);drawTabs();window.scrollTo({top:$('main').offsetTop-70,behavior:'smooth'})});
+
+function quiz(key,el,title,hint,items,opts,checkMsg,doneMsg){
+  const list=shuffle(items);let i=0,answered=false;
+  function show(){
+    if(i>=list.length)return finish(key,el,doneMsg);
+    const it=list[i];answered=false;
+    el.innerHTML=`<h3>${title}</h3><p class="hint">${hint}</p><div class="big" aria-hidden="true">${it.e}</div><div class="name">${it.n}</div>
+    <div class="choices">${opts.map(o=>`<button data-v="${o.v}"><span class="e">${o.e}</span>${o.t}</button>`).join('')}</div>
+    <div class="fb" id="fb-${key}" aria-live="polite"></div>
+    <div class="row"><span class="prog">${i+1} of ${list.length}</span><button class="next" id="nx-${key}" hidden>Next ➜</button></div>`;
+    el.querySelector('.choices').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;const fb=$('fb-'+key);
+      if(b.dataset.v===it.a){answered=true;beep(1);star();b.style.borderColor='var(--leaf)';fb.className='fb ok';fb.textContent='Well done! '+it.why;$('nx-'+key).hidden=false;$('nx-'+key).focus()}
+      else{beep(0);b.style.opacity=.4;fb.className='fb no';fb.textContent=checkMsg}};
+    $('nx-'+key).onclick=()=>{i++;show()};
+  }
+  show();
+}
+
+const games={};
+
+/* 1 plant parts */
+const plantSVG=`<svg class="plant" viewBox="0 0 300 340" role="img" aria-label="A plant with flower, leaves, stem and roots">
+<rect x="0" y="240" width="300" height="100" rx="16" fill="#8a5a2b"/>
+<g data-p="roots" stroke="#f3e2b5" stroke-width="5" fill="none" stroke-linecap="round"><path d="M150 240v70M150 265l-35 30M150 265l35 30M150 290l-25 35M150 290l25 35M150 250l-50 15M150 250l50 15"/><rect x="90" y="240" width="120" height="95" fill="transparent" stroke="none"/></g>
+<g data-p="stem"><rect x="141" y="95" width="18" height="150" rx="8" fill="#2f8f46"/></g>
+<g data-p="leaf" fill="#4cc16a"><ellipse cx="105" cy="170" rx="42" ry="17" transform="rotate(-25 105 170)"/><ellipse cx="195" cy="150" rx="42" ry="17" transform="rotate(25 195 150)"/><ellipse cx="110" cy="215" rx="34" ry="14" transform="rotate(-15 110 215)"/></g>
+<g data-p="flower"><g fill="#ff7aa8"><circle cx="150" cy="40" r="24"/><circle cx="150" cy="96" r="24"/><circle cx="122" cy="68" r="24"/><circle cx="178" cy="68" r="24"/></g><circle cx="150" cy="68" r="18" fill="#ffcf33"/></g>
+</svg>`;
+games['s-parts']=()=>{
+  const el=$('g-parts');
+  const qs=shuffle([
+   {p:'roots',n:'roots',why:'Roots grow under the soil. They drink water and hold the plant still in the wind.'},
+   {p:'stem',n:'stem',why:'The stem holds the plant up and carries water from the roots to the leaves.'},
+   {p:'leaf',n:'leaves',why:'Leaves catch sunlight and use it to make food for the plant.'},
+   {p:'flower',n:'flower',why:'The flower makes seeds. Bees visit flowers to drink nectar.'}
+  ]);let i=0,answered=false;
+  function show(){
+    if(i>=qs.length)return finish('s-parts',el,'Plant expert! You know every part!');
+    const q=qs[i];answered=false;
+    el.innerHTML=`<h3>Tap the ${q.n}!</h3><p class="hint">Find the part on the plant and tap it.</p>${plantSVG}
+    <div class="fb" id="fb-parts" aria-live="polite"></div><div class="row"><span class="prog">${i+1} of ${qs.length}</span><button class="next" id="nx-parts" hidden>Next ➜</button></div>`;
+    el.querySelector('svg').onclick=e=>{const g=e.target.closest('[data-p]');if(!g||answered)return;const fb=$('fb-parts');
+      if(g.dataset.p===q.p){answered=true;beep(1);star();g.style.filter='drop-shadow(0 0 8px #ffb020)';fb.className='fb ok';fb.textContent='Yes! '+q.why;$('nx-parts').hidden=false;$('nx-parts').focus()}
+      else{beep(0);fb.className='fb no';fb.textContent=`That is the ${g.dataset.p==='leaf'?'leaves':g.dataset.p}. Try again!`}};
+    $('nx-parts').onclick=()=>{i++;show()};
+  }
+  show();
+};
+
+/* 2 seed or bulb */
+games['s-seed']=()=>quiz('s-seed',$('g-seed'),'Seed or bulb?','Will this grow from a seed or a bulb?',[
+ {e:'🫘',n:'Bean',a:'seed',why:'A bean is a seed. A new bean plant grows from it.'},
+ {e:'🌻',n:'Sunflower',a:'seed',why:'Sunflowers grow from small stripy seeds.'},
+ {e:'🍎',n:'Apple tree',a:'seed',why:'Apple trees grow from the pips (seeds) inside an apple.'},
+ {e:'🌰',n:'Oak tree',a:'seed',why:'A big oak tree grows from a tiny acorn, which is a seed.'},
+ {e:'🎃',n:'Pumpkin',a:'seed',why:'Pumpkins grow from the flat seeds inside a pumpkin.'},
+ {e:'🧅',n:'Onion',a:'bulb',why:'An onion is a bulb. Cut one and you can see its layers!'},
+ {e:'🧄',n:'Garlic',a:'bulb',why:'Each garlic clove can grow into a new garlic bulb.'},
+ {e:'🌷',n:'Tulip',a:'bulb',why:'Tulip bulbs are planted in autumn and flower in spring.'},
+ {e:'🌼',n:'Daffodil',a:'bulb',why:'Daffodils grow from bulbs and are one of the first flowers of spring.'}
+],[{v:'seed',e:'🟤',t:'Seed'},{v:'bulb',e:'🧅',t:'Bulb'}],'Not quite. Seeds are small and hard. Bulbs are bigger, round and have layers.','Super gardener! Seeds and bulbs sorted!');
+
+/* 3 bean journey */
+games['s-grow']=()=>{
+  const el=$('g-grow');
+  const steps=[['🫘','Plant the bean seed in wet soil'],['🪱','A root grows down into the soil'],['🌱','A shoot pushes up towards the light'],['🪴','Leaves grow and it becomes a seedling'],['🌿','The plant grows tall and strong'],['🌸','Flowers open and make new seeds']];
+  const cards=shuffle(steps.map((s,i)=>({e:s[0],t:s[1],i})));let step=0;
+  el.innerHTML=`<h3>Bean's journey</h3><p class="hint">Tap the steps in the right order. What happens first?</p>
+  <div class="big" id="gbuilt" style="font-size:clamp(34px,8vw,54px);min-height:70px">❓</div>
+  <div class="choices" id="gcards">${cards.map(k=>`<button data-i="${k.i}"><span class="e">${k.e}</span>${k.t}</button>`).join('')}</div>
+  <div class="fb" id="fb-grow" aria-live="polite"></div><div class="row"><span class="prog" id="gprog">Step 1 of ${steps.length}</span></div>`;
+  $('gcards').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const fb=$('fb-grow');
+    if(+b.dataset.i===step){step++;b.disabled=true;b.style.opacity=.35;beep(1);star();
+      $('gbuilt').textContent=steps.slice(0,step).map(s=>s[0]).join(' ➜ ');
+      fb.className='fb ok';fb.textContent=`${step}. ${steps[step-1][1]}.`;
+      $('gprog').textContent=step<steps.length?`Step ${step+1} of ${steps.length}`:'All done!';
+      if(step===steps.length)setTimeout(()=>finish('s-grow',el,'The bean grew all the way!'),1500)}
+    else{beep(0);fb.className='fb no';fb.textContent=step===0?'Hmm. What do we need to do before anything can grow?':'Not yet. What happens after: "'+steps[step-1][1].toLowerCase()+'"?'}};
+};
+
+/* 4 simulator */
+function simPlant(r){
+  const pot=`<path d="M95 250h110l-14 70h-82z" fill="#c8693b"/><rect x="88" y="240" width="124" height="16" rx="5" fill="#d97a48"/><ellipse cx="150" cy="244" rx="56" ry="6" fill="#5a3a1a"/>`;
+  if(r==='cold')return `<svg class="plant" viewBox="0 0 300 330" role="img" aria-label="A pot with frost and a seed that has not grown">${pot}<ellipse cx="150" cy="240" rx="9" ry="6" fill="#e9c27a"/><text x="200" y="120" font-size="44">❄️</text><text x="70" y="160" font-size="30">❄️</text></svg>`;
+  const c={ok:['#2f8f46','#4cc16a'],dry:['#9a7b2e','#b89b45'],dark:['#c9c46a','#e6e08a']}[r];
+  const h=r==='dark'?190:r==='dry'?120:140, top=240-h;
+  const droop=r==='dry';
+  const leaves=r==='dark'?`<ellipse cx="135" cy="${top+60}" rx="14" ry="6" fill="${c[1]}"/><ellipse cx="165" cy="${top+100}" rx="14" ry="6" fill="${c[1]}"/>`
+   :droop?`<ellipse cx="118" cy="${top+70}" rx="30" ry="11" fill="${c[1]}" transform="rotate(50 118 ${top+70})"/><ellipse cx="182" cy="${top+60}" rx="30" ry="11" fill="${c[1]}" transform="rotate(-50 182 ${top+60})"/>`
+   :`<ellipse cx="112" cy="${top+60}" rx="36" ry="14" fill="${c[1]}" transform="rotate(-25 112 ${top+60})"/><ellipse cx="188" cy="${top+45}" rx="36" ry="14" fill="${c[1]}" transform="rotate(25 188 ${top+45})"/><ellipse cx="118" cy="${top+100}" rx="28" ry="11" fill="${c[1]}" transform="rotate(-15 118 ${top+100})"/>`;
+  const head=r==='ok'?`<g fill="#ff7aa8"><circle cx="150" cy="${top-18}" r="16"/><circle cx="150" cy="${top+18}" r="16"/><circle cx="132" cy="${top}" r="16"/><circle cx="168" cy="${top}" r="16"/></g><circle cx="150" cy="${top}" r="12" fill="#ffcf33"/><text x="215" y="60" font-size="40">☀️</text>`
+   :droop?`<circle cx="175" cy="${top+30}" r="13" fill="#8a6a3a"/><text x="210" y="60" font-size="36">🥵</text>`:`<text x="210" y="60" font-size="36">🌑</text>`;
+  const stem=droop?`<path d="M150 240 V${top+20} Q150 ${top} 175 ${top+20}" stroke="${c[0]}" stroke-width="10" fill="none" stroke-linecap="round"/>`:`<rect x="${r==='dark'?146:144}" y="${top}" width="${r==='dark'?8:12}" height="${h}" rx="5" fill="${c[0]}"/>`;
+  return `<svg class="plant" viewBox="0 0 300 330" role="img" aria-label="The plant after one week">${stem}${leaves}${head}${pot}</svg>`;
+}
+games['s-sim']=()=>{
+  const el=$('g-sim');const need={water:true,light:true,warm:true};const found={};
+  const results={ok:['🌸 Healthy!','Your plant got water, light and warmth. It is green, strong and has a flower!'],dry:['🥀 Wilted','No water! The leaves are droopy and brown. Plants need water to stay strong.'],dark:['💛 Pale and weak','No light! The plant is pale yellow and tall and thin, stretching to find light.'],cold:['🥶 Not growing','Too cold! The seed did not grow at all. Plants need the right temperature.']};
+  const tests=[['water','💧','Water'],['light','☀️','Light'],['warm','🌡️','Warmth']];
+  el.innerHTML=`<h3>Grow it!</h3><p class="hint">Turn things on or off, then press Grow. Can you find all 4 results?</p>
+  <div class="sim"><div><div class="choices" id="tg">${tests.map(t=>`<button aria-pressed="true" data-k="${t[0]}"><span class="e">${t[1]}</span>${t[2]}: on</button>`).join('')}</div>
+  <div class="row"><button class="next" id="growBtn">🌱 Grow for a week</button></div>
+  <div class="found" id="found">${Object.keys(results).map(k=>`<span data-r="${k}">${results[k][0]}</span>`).join('')}</div></div>
+  <div id="pot"></div></div>
+  <div class="fb" id="fb-sim" aria-live="polite"></div>`;
+  $('pot').innerHTML=`<svg class="plant" viewBox="0 0 300 330" role="img" aria-label="A pot with a seed planted"><path d="M95 250h110l-14 70h-82z" fill="#c8693b"/><rect x="88" y="240" width="124" height="16" rx="5" fill="#d97a48"/><ellipse cx="150" cy="244" rx="56" ry="6" fill="#5a3a1a"/><ellipse cx="150" cy="240" rx="9" ry="6" fill="#e9c27a"/></svg>`;
+  $('tg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;need[k]=!need[k];b.setAttribute('aria-pressed',need[k]);const t=tests.find(x=>x[0]===k);b.innerHTML=`<span class="e">${t[1]}</span>${t[2]}: ${need[k]?'on':'off'}`};
+  $('growBtn').onclick=()=>{const r=!need.warm?'cold':!need.water?'dry':!need.light?'dark':'ok';
+    $('pot').innerHTML=simPlant(r);const fb=$('fb-sim');fb.className=r==='ok'?'fb ok':'fb no';fb.textContent=results[r][1];
+    if(!found[r]){found[r]=1;beep(1);star();el.querySelector(`[data-r="${r}"]`).classList.add('on')}else beep(r==='ok');
+    if(Object.keys(found).length===4)setTimeout(()=>finish('s-sim',el,'Super scientist! Plants need water, light and warmth!'),2200)};
+};
+
+/* 5 plant doctor */
+games['s-doc']=()=>quiz('s-doc',$('g-doc'),'Plant doctor','What does this plant need?',[
+ {e:'🥀',n:'The leaves are droopy and the soil is dry',a:'water',why:'Give it a drink! Dry soil means the roots have no water.'},
+ {e:'🪴',n:'This plant lived in a dark cupboard and turned pale yellow',a:'light',why:'Put it by a sunny window. Leaves need light to make food.'},
+ {e:'❄️',n:'These seeds were planted in frozen ground and did not grow',a:'warm',why:'Seeds need warmth to germinate. Wait for spring or bring them inside.'},
+ {e:'🌵',n:'A forgotten plant on a hot shelf, wilting',a:'water',why:'Even strong plants need water to stay healthy.'},
+ {e:'🌱',n:'A seedling under a box is tall, thin and floppy',a:'light',why:'It is stretching to find light. Take the box off!'},
+ {e:'🧊',n:'A pot of beans left outside on a frosty night has stopped growing',a:'warm',why:'Frost is too cold for beans. Keep them somewhere warm.'}
+],[{v:'water',e:'💧',t:'Water'},{v:'light',e:'☀️',t:'Light'},{v:'warm',e:'🌡️',t:'Warmth'}],'Look for the clue! Droopy means water, pale means light, not growing in the cold means warmth.','Dr Plant to the rescue! Every plant is better!');
+
+function start(d){if(d&&d.stars){S.stars=d.stars;S.done=d.done||{};$('starCount').textContent=S.stars}drawTabs();Object.values(games).forEach(g=>g())}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script src="../../assets/results.js" defer></script>
+</body>
+</html>
